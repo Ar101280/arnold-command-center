@@ -1757,110 +1757,34 @@ try{renderSettings()}catch(e){}
 
 
 <script>
-// v5.4 unified cloud transport. Uses direct Supabase REST so sync does not
-// depend on the Supabase CDN being available inside a local file:// browser.
 (function(){
-  const BRK52='ar_big_rocks_v1';
-  function creds52(){
-    const urlEl=document.getElementById('sb-url-input'), keyEl=document.getElementById('sb-key-input');
-    let url=((urlEl&&urlEl.value)||localStorage.getItem('_sbUrl')||'').trim().replace(/\/+$/,'');
-    let key=((keyEl&&keyEl.value)||localStorage.getItem('_sbKey')||'').trim();
-    if(url&&key){localStorage.setItem('_sbUrl',url);localStorage.setItem('_sbKey',key);}
-    return {url,key};
-  }
-  function valid52(c){return /^https:\/\/[^/]+\.supabase\.co$/i.test(c.url)&&c.key.length>40;}
-  async function rest52(path,opts={}){
-    const c=creds52(); if(!valid52(c)) throw new Error('Missing or invalid saved connection');
-    const headers=Object.assign({'apikey':c.key,'Authorization':'Bearer '+c.key,'Content-Type':'application/json'},opts.headers||{});
-    const r=await fetch(c.url+'/rest/v1/'+path,Object.assign({},opts,{headers}));
-    const txt=await r.text(); let body=null; try{body=txt?JSON.parse(txt):null}catch(e){body=txt}
-    if(!r.ok) throw new Error((body&&body.message)||('Cloud request failed ('+r.status+')'));
-    return body;
-  }
-  async function load52(key){
-    const q='ar_data?select=value,updated_at&uid=eq.'+encodeURIComponent(SHARED_UID45)+'&key=eq.'+encodeURIComponent(key)+'&order=updated_at.desc&limit=1';
-    const rows=await rest52(q); if(!rows||!rows.length)return null;
-    let v=rows[0].value; if(typeof v==='string'){try{v=JSON.parse(v)}catch(e){}}
-    return v;
-  }
-  async function save52(key,value){
-    const q='ar_data?on_conflict=uid,key';
-    await rest52(q,{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({uid:SHARED_UID45,key:key,value:JSON.stringify(value),updated_at:new Date().toISOString()})});
-    return true;
-  }
-  async function verify52(){await rest52('ar_data?select=uid&limit=1');return true;}
-
-  // Make every existing cloud helper use the same transport.
-  window.cloudLoadForUid45=async function(key,uid){
-    if(uid&&uid!==SHARED_UID45){
-      const q='ar_data?select=value,updated_at&uid=eq.'+encodeURIComponent(uid)+'&key=eq.'+encodeURIComponent(key)+'&order=updated_at.desc&limit=1';
-      const rows=await rest52(q);if(!rows||!rows.length)return null;let v=rows[0].value;if(typeof v==='string'){try{v=JSON.parse(v)}catch(e){}}return v;
-    }
-    return load52(key);
-  };
-  window.cloudSaveForUid45=async function(key,value,uid){
-    if(uid&&uid!==SHARED_UID45){
-      await rest52('ar_data?on_conflict=uid,key',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({uid:uid,key:key,value:JSON.stringify(value),updated_at:new Date().toISOString()})});return true;
-    }
-    return save52(key,value);
-  };
-  window.verifyCloud46=async function(){try{await verify52();return {ok:true}}catch(e){return {ok:false,msg:e.message||'Cloud verification failed'}}};
-
-  // Push/pull all operational data AND Big Rocks through the same shared UID.
-  window.manualPush47=async function(){
-    const msg=document.getElementById('cloud-status-msg'),btn=document.getElementById('push-cloud-btn47');
-    if(btn){btn.disabled=true;btn.textContent='PUSHING…'}
-    try{
-      await verify52();
-      localStorage.setItem('ar_os_v41',JSON.stringify(os));localStorage.setItem('ar_os_v42',JSON.stringify(os42));localStorage.setItem('ar_plan_v3',JSON.stringify(app));
-      const keys=['ar_plan_v3','ar_notes_v1','ar_base_sched','ar_os_v41','ar_os_v42',BRK52];
-      for(const k of keys){const raw=localStorage.getItem(k);if(raw){let v;try{v=JSON.parse(raw)}catch(e){continue}await save52(k,v)}}
-      const check=await load52(BRK52);
-      if(msg){msg.style.color='#4CAF82';msg.textContent='✓ Push verified. This device is now saved to cloud'+(check?' including Big Rocks.':'.');}
-      if(btn){btn.textContent='PUSHED ✓';setTimeout(()=>btn.textContent='PUSH THIS DEVICE',1800)}
-    }catch(e){if(msg){msg.style.color='#E47C6C';msg.textContent='Push failed: '+(e.message||e)}if(btn)btn.textContent='TRY PUSH AGAIN'}
-    finally{if(btn)btn.disabled=false}
-  };
-  window.manualPull47=async function(){
-    if(syncBusy46)return;syncBusy46=true;syncBtn46('PULLING…',true);const msg=document.getElementById('cloud-status-msg');
-    try{
-      await verify52();
-      const keys=['ar_plan_v3','ar_notes_v1','ar_base_sched','ar_os_v41','ar_os_v42',BRK52];
-      const vals={};for(const k of keys)vals[k]=await load52(k);
-      if(vals.ar_plan_v3){localStorage.setItem('ar_plan_v3',JSON.stringify(vals.ar_plan_v3));app=vals.ar_plan_v3}
-      if(vals.ar_notes_v1)localStorage.setItem('ar_notes_v1',JSON.stringify(vals.ar_notes_v1));
-      if(vals.ar_base_sched)localStorage.setItem('ar_base_sched',JSON.stringify(vals.ar_base_sched));
-      if(vals.ar_os_v41){localStorage.setItem('ar_os_v41',JSON.stringify(vals.ar_os_v41));os=Object.assign({},DEFAULT_OS,vals.ar_os_v41)}
-      if(vals.ar_os_v42){localStorage.setItem('ar_os_v42',JSON.stringify(vals.ar_os_v42));os42=Object.assign({weeks:{},commitments:[],locks:{},reviewNotes:{},drifts:[],revenueLog:[],dayClosures:{}},vals.ar_os_v42)}
-      if(vals[BRK52])localStorage.setItem(BRK52,JSON.stringify(vals[BRK52]));
-      try{renderOS();renderOS42();renderToday();renderSettings()}catch(e){}
-      if(msg){msg.style.color='#4CAF82';msg.textContent='✓ Pull verified'+(vals[BRK52]?' including Big Rocks.':'. No Big Rocks record found.');}
-      syncBtn46('PULLED ✓',false);setTimeout(()=>syncBtn46('PULL FROM CLOUD',false),1800);
-    }catch(e){if(msg){msg.style.color='#E47C6C';msg.textContent='Pull failed: '+(e.message||e)}syncBtn46('TRY PULL AGAIN',false)}
-    finally{syncBusy46=false}
-  };
-
-  // Expose direct transport for the v5.1 Big Rocks modal.
-  window.ARCloud52={load:load52,save:save52,verify:verify52,creds:creds52};
-
-  // Override Big Rocks opener so every open rehydrates from cloud first.
-  const oldOpen=window.openBigRocks49;
-  window.openBigRocks49=async function(e){
-    if(e){e.preventDefault();e.stopPropagation();}
-    const m=document.getElementById('bigrocks-modal49');if(m)m.classList.add('open');
-    const st=document.getElementById('bigrocks-sync51');if(st){st.textContent='SYNCING FROM CLOUD…';st.style.color='#DCCE73'}
-    try{
-      const cloud=await load52(BRK52);
-      if(cloud&&cloud.weeks){localStorage.setItem(BRK52,JSON.stringify(cloud));if(st){st.textContent='CLOUD SYNCED ✓';st.style.color='#62D9B5'};if(oldOpen)return oldOpen(e);return;}
-      if(st){st.textContent='NO BIG ROCKS IN CLOUD';st.style.color='#F08070'}
-    }catch(err){if(st){st.textContent='CLOUD READ FAILED · '+err.message;st.style.color='#F08070'}}
-    if(oldOpen) return oldOpen(e);
-  };
-
-  // Rebind the card after overriding the opener.
-  setTimeout(()=>{const card=document.getElementById('outcomes-card43');if(card){card.onclick=null;card.addEventListener('click',window.openBigRocks49)}},0);
+const client=window.supabase.createClient('https://mjsyxnhagremaaxqtute.supabase.co',"sb_publishable_lFrBRJQc8tXlQB6SmWJUpg_RH123YoX",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const keys=['ar_plan_v3','ar_notes_v1','ar_base_sched','ar_os_v41','ar_os_v42','ar_big_rocks_v1'];
+let ready=false,busy=false;
+const gate=document.createElement('div');
+gate.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#111;color:#eee;display:grid;place-items:center;padding:24px';
+gate.innerHTML='<div style="max-width:420px;width:100%"><h1>STAR</h1><p>Turning conversations into action.</p><form><label for="star-email">Your authorized email</label><input id="star-email" type="email" required autocomplete="email" style="display:block;width:100%;padding:12px;margin:12px 0"><button type="submit" style="padding:12px">Send sign-in link</button></form><p id="star-auth-status" role="status"></p></div>';
+document.body.appendChild(gate);
+const status=t=>gate.querySelector('#star-auth-status').textContent=t;
+gate.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;try{const {error}=await client.auth.signInWithOtp({email:gate.querySelector('input').value.trim(),options:{shouldCreateUser:false,emailRedirectTo:'https://ar101280.github.io/arnold-command-center/'}});if(error)throw error;status('Check your email for the sign-in link.')}catch(err){status(err.message)}finally{b.disabled=false}};
+async function session(){const {data,error}=await client.auth.getUser();if(error||!data.user)throw Error('Sign in required');return data.user}
+async function load(k){await session();const {data,error}=await client.from('ar_data').select('value').eq('uid',SHARED_UID45).eq('key',k).maybeSingle();if(error)throw error;return data?JSON.parse(data.value):null}
+async function save(k,v){if(!ready)throw Error('Cloud not ready');await session();const {error}=await client.from('ar_data').upsert({uid:SHARED_UID45,key:k,value:JSON.stringify(v),updated_at:new Date().toISOString()},{onConflict:'uid,key'});if(error)throw error;return true}
+async function verify(){await session();if(!await load('ar_plan_v3'))throw Error('Authorized cloud data not found');return true}
+async function pull(){if(busy)return;busy=true;try{await verify();const vals=await Promise.all(keys.map(load));for(let i=0;i<keys.length;i++){if(vals[i]!==null){const old=localStorage.getItem(keys[i]);if(old!==null&&!localStorage.getItem('star_backup_'+keys[i]))localStorage.setItem('star_backup_'+keys[i],old);localStorage.setItem(keys[i],JSON.stringify(vals[i]))}}if(vals[0])app=vals[0];if(vals[3])os=Object.assign({},DEFAULT_OS,vals[3]);if(vals[4])os42=Object.assign({weeks:{},commitments:[],locks:{},reviewNotes:{},drifts:[],revenueLog:[],dayClosures:{}},vals[4]);renderOS();renderOS42();renderToday();ready=true;sb=client;gate.style.display='none';setSS('ok','Cloud synced','sync-today')}finally{busy=false}}
+window.cloudLoadForUid45=(k,u)=>{if(u&&u!==SHARED_UID45)throw Error('Legacy access disabled');return load(k)};
+window.cloudSaveForUid45=(k,v,u)=>{if(u&&u!==SHARED_UID45)throw Error('Legacy access disabled');return save(k,v)};
+window.cloudLoad=load;window.cloudSave=async(k,v)=>{try{return await save(k,v)}catch(e){setSS('er','Cloud save failed','sync-today');return false}};
+window.ARCloud52={load,save,verify};
+window.verifyCloud46=async()=>{try{await verify();return {ok:true}}catch(e){return {ok:false,msg:e.message}}};
+window.manualPull47=window.manualSync46=async()=>{try{await pull()}catch(e){setSS('er','Cloud pull failed','sync-today');status(e.message)}};
+window.manualPush47=()=>alert('Bulk overwrite disabled in STAR beta.');
+window.connectSupabase=()=>{gate.style.display='grid';status('Sign in with your authorized email.')};
+window.initSupabase=()=>{sb=ready?client:null;return ready};sb=null;
+const signout=document.createElement('button');signout.textContent='STAR sign out';signout.style.cssText='position:fixed;bottom:8px;right:8px;z-index:1000;padding:8px';signout.onclick=async()=>{ready=false;sb=null;gate.style.display='grid';await client.auth.signOut();status('Signed out.')};document.body.appendChild(signout);
+client.auth.onAuthStateChange((event,s)=>{if(!s){ready=false;sb=null;gate.style.display='grid'}else if(!ready)setTimeout(()=>pull().catch(e=>status(e.message)),0)});
+client.auth.getSession().then(({data})=>{if(data.session)pull().catch(e=>status(e.message))});
 })();
 </script>
-
 </body>
 </html>
