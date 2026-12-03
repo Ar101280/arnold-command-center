@@ -482,7 +482,7 @@ button:active{transform:scale(.96);}
   <!-- TODAY V4.1 -->
   <div class="panel active" id="panel-today">
     <div class="os-hero"><div class="os-day" id="os-day">SUNDAY</div><div class="os-date" id="os-date">09.20.26 · WEEK 01</div></div>
-    <div class="os-kicker">Today's primary outcome</div>
+    <details style="margin-bottom:16px"><summary class="os-kicker">Weekly plan · optional focus</summary>
     <div class="primary-card">
       <div class="primary-tag" id="primary-tag">COMMAND DAY</div>
       <div class="primary-project" id="primary-project">WEEKLY OPERATING SYSTEM</div>
@@ -490,22 +490,22 @@ button:active{transform:scale(.96);}
       <div class="primary-done" id="primary-done">Done means: one primary outcome is assigned to every workday before Monday begins.</div>
       <div class="focus-row"><div><div class="focus-time" id="focus-time">30 MIN</div><div class="focus-label">Focus block</div></div><button class="complete-primary" id="primary-btn" onclick="togglePrimary()">Mark complete</button></div>
     </div>
-    <div class="os-kicker">Today’s timeline</div><div class="timeline42" id="today-timeline42"></div>
+    </details><div class="os-kicker">Priority inbox</div><div class="park-box" id="star-priority-inbox"><div style="color:var(--muted);font-size:13px">Priority alerts currently arrive in ChatGPT. Inbox sync is not yet verified.</div></div><div class="os-kicker">Today’s commitments</div><div class="timeline42" id="today-timeline42"></div>
     <div class="os-kicker">Week at a glance</div>
     <div class="stats-grid">
-      <div class="stat-card action43" id="integrity-card43" onclick="openWeekFromStat43()"><div class="stat-num yellow" id="integrity-stat">0%</div><div class="stat-lbl">Plan integrity · tap to view</div></div>
-      <div class="stat-card action43" id="outcomes-card43" onclick="openBigRocks49()"><div class="stat-num" id="outcomes-stat">0/5</div><div class="stat-lbl">Weekly big rocks · tap to view</div></div>
+      <div class="stat-card action43" style="display:none" id="integrity-card43" onclick="openWeekFromStat43()"><div class="stat-num yellow" id="integrity-stat">0%</div><div class="stat-lbl">Plan integrity · tap to view</div></div>
+      <div class="stat-card action43" id="outcomes-card43" onclick="openBigRocks49()"><div class="stat-num" id="outcomes-stat">0/3</div><div class="stat-lbl">Weekly big rocks · tap to view</div></div>
       <div class="stat-card action43" id="revenue-card43" onclick="openRevenue43()"><div class="stat-num green" id="revenue-stat">$0</div><div class="stat-lbl">90-day collected · tap to log</div></div>
-      <div class="stat-card action43" id="workout-card43" onclick="openWorkouts43()"><div class="stat-num" id="workout-stat">0/3</div><div class="stat-lbl">Workouts · tap to log</div></div>
+      <div class="stat-card action43" id="workout-card43" onclick="openWorkouts43()"><div class="stat-num" id="workout-stat">0/4</div><div class="stat-lbl">Workouts · tap to log</div></div>
     </div>
     <div class="os-kicker">Daily anchors</div><div class="anchor-list" id="anchor-list"></div><button class="close-day43" id="close-day43" onclick="openCloseDay43()">Close day</button>
-    <div class="next42" id="next42"></div>
-    <div class="os-kicker">Idea parking lot</div>
-    <div class="park-box"><div style="font-size:13px;color:#aaa49d;line-height:1.5">Capture it. Don't reorganize the week for it.</div><input class="idea-input" id="idea-input" placeholder="New idea…"><button class="tiny-btn" onclick="parkIdea()">Park idea</button><div class="park-tags" id="idea-tags"></div></div>
+    <details><summary class="os-kicker">Tomorrow preview</summary><div class="next42" id="next42"></div></details>
+    <details><summary class="os-kicker">Idea parking lot</summary>
+    <div class="park-box"><div style="font-size:13px;color:#aaa49d;line-height:1.5">Capture it. Don't reorganize the week for it.</div><input class="idea-input" id="idea-input" placeholder="New idea…"><button class="tiny-btn" onclick="parkIdea()">Park idea</button><div class="park-tags" id="idea-tags"></div></div></details>
   </div>
 
   <!-- WEEK V4.1 -->
-  <div class="panel" id="panel-week">
+  <div class="panel" id="panel-week"><button class="add-commit42" onclick="openSundayReview()">Weekly review · plan integrity</button>
     <div class="week-intro"><div class="os-kicker">Sunday Arnold decides</div><div class="week-nav42"><button class="week-arrow42" onclick="shiftOSWeek(-1)">←</button><div class="week-center42"><div class="week-num42" id="week-num42">WEEK 01</div><div class="week-range42" id="week-range42">SEP 21–27</div></div><button class="week-arrow42" onclick="shiftOSWeek(1)">→</button></div><div class="week-sub">One primary outcome per workday. Commitments constrain the day; they do not become the priority.</div><button class="lock42" id="lock-week42" onclick="openSundayReview()">Sunday review · lock week</button></div>
     <div id="outcome-days"></div>
     <div class="park-box"><div class="q-label">Revenue scoreboard</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><label class="q-copy">Collected<input class="idea-input" id="rev-collected" type="number" min="0" onchange="saveRevenue()"></label><label class="q-copy">Contracted<input class="idea-input" id="rev-contracted" type="number" min="0" onchange="saveRevenue()"></label><label class="q-copy">Pipeline<input class="idea-input" id="rev-pipeline" type="number" min="0" onchange="saveRevenue()"></label><label class="q-copy">90-day target<input class="idea-input" id="rev-target" type="number" min="0" onchange="saveRevenue()"></label></div></div>
@@ -533,7 +533,7 @@ button:active{transform:scale(.96);}
   </div>
 
   <!-- SETTINGS -->
-  <div class="panel" id="panel-settings">
+  <div class="panel" id="panel-settings"><div class="os-kicker">STAR account</div><div id="star-account-settings"></div>
     <div style="margin:1rem 0 0.75rem;display:flex;align-items:center;gap:10px">
       <span style="font-family:monospace;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:-0.01em;color:#F0EDE8">Schedule</span>
       <span style="font-family:monospace;font-size:10px;color:#5A5550;flex:1;text-align:right">Default template</span>
@@ -578,7 +578,7 @@ button:active{transform:scale(.96);}
 <button class="fab42" onclick="openCapture42()" aria-label="Quick capture">+</button>
 <div class="modal42" id="capture-modal42" onclick="if(event.target===this)closeCapture42()"><div class="sheet42"><div class="sheet-title42" id="capture-title42">QUICK CAPTURE</div><div class="seg42" id="capture-seg42"><button class="active" onclick="setCaptureType42('commitment',this)">Commitment</button><button onclick="setCaptureType42('idea',this)">Idea</button><button onclick="setCaptureType42('note',this)">Note</button></div><div id="capture-fields42"></div><button class="save42" onclick="saveCapture42()">Save</button><button class="cancel42" onclick="closeCapture42()">Cancel</button></div></div>
 <div class="modal42" id="review-modal42" onclick="if(event.target===this)closeReview42()"><div class="sheet42"><div class="sheet-title42">SUNDAY REVIEW</div><div id="review-body42"></div><button class="save42" onclick="lockSelectedWeek42()">Lock this week</button><button class="cancel42" onclick="closeReview42()">Cancel</button></div></div>
-<div class="modal42" id="bigrocks-modal49" onclick="if(event.target===this)closeBigRocks49()"><div class="sheet42"><div class="sheet-title42">THIS WEEK'S BIG ROCKS</div><div class="bigrock-meta49" id="bigrocks-count49">0/5 COMPLETE</div><div class="bigrock-full49">Choose up to five outcomes that must be true by the end of this week. Daily Primary Outcomes should move these forward.</div><div class="bigrocks49" id="bigrocks-list49"></div><button class="bigrock-add49" id="bigrocks-add49" onclick="addBigRock49()">+ Add big rock</button><button class="save42" style="margin-top:12px" onclick="saveBigRocks49()">Done</button><button class="cancel42" onclick="closeBigRocks49()">Cancel</button></div></div>
+<div class="modal42" id="bigrocks-modal49" onclick="if(event.target===this)closeBigRocks49()"><div class="sheet42"><div class="sheet-title42">THIS WEEK'S BIG ROCKS</div><div class="bigrock-meta49" id="bigrocks-count49">0/3 COMPLETE</div><div class="bigrock-full49">Choose up to three outcomes that must be true by the end of this week. Daily Primary Outcomes should move these forward.</div><div class="bigrocks49" id="bigrocks-list49"></div><button class="bigrock-add49" id="bigrocks-add49" onclick="addBigRock49()">+ Add big rock</button><button class="save42" style="margin-top:12px" onclick="saveBigRocks49()">Done</button><button class="cancel42" onclick="closeBigRocks49()">Cancel</button></div></div>
 <div class="modal42" id="edit-commit43" onclick="if(event.target===this)closeEditCommit43()"><div class="sheet42"><div class="sheet-title42">EDIT ITEM</div><div id="edit-commit-body43"></div><button class="save42" onclick="saveEditCommit43()">Save changes</button><button class="cancel42 danger43" onclick="deleteEditCommit43()">Delete item</button><button class="cancel42" onclick="closeEditCommit43()">Cancel</button></div></div>
 <div class="modal42" id="workout-modal43" onclick="if(event.target===this)closeModal43('workout-modal43')"><div class="sheet42"><div class="sheet-title42">WORKOUTS</div><div id="workout-body43"></div><button class="cancel42" onclick="closeModal43('workout-modal43')">Done</button></div></div>
 <div class="modal42" id="revenue-modal43" onclick="if(event.target===this)closeModal43('revenue-modal43')"><div class="sheet42"><div class="sheet-title42">REVENUE</div><div id="revenue-body43"></div><button class="cancel42" onclick="closeModal43('revenue-modal43')">Done</button></div></div>
@@ -1303,7 +1303,7 @@ function saveOS(){localStorage.setItem(OSK,JSON.stringify(os));if(sb)cloudSave(O
 function osDate(d=new Date()){const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
 function osDow(d=new Date()){return DAYS_STR[d.getDay()]}
 function weekKey(d=new Date()){const x=new Date(d);const dow=x.getDay();x.setDate(x.getDate()-(dow===0?6:dow-1));return osDate(x)}
-function anchorDefs(d=new Date()){const arr=[['god','God before feed','Prayer / Scripture before recreational scrolling'],['primary','Primary work first','Complete the day’s primary focus before recreational scrolling']];if([1,3,5].includes(d.getDay()))arr.push(['workout','Train','Strength / cardio / mobility']);return arr}
+function anchorDefs(d=new Date()){const arr=[['god','God before feed','Prayer / Scripture before recreational scrolling'],['primary','Primary work first','Complete the day’s primary focus before recreational scrolling']];return arr}
 function togglePrimary(){const k=osDate();os.primaryDone[k]=!os.primaryDone[k];saveOS()}
 function toggleAnchor(k){const key=osDate()+'_'+k;os.anchors[key]=!os.anchors[key];if(k==='workout')os.workouts[osDate()]=os.anchors[key];saveOS()}
 function parkIdea(){const el=document.getElementById('idea-input');const t=el.value.trim();if(!t)return;os.ideas.unshift({text:t,date:osDate()});el.value='';saveOS()}
@@ -1323,7 +1323,7 @@ function renderOS(){
   document.getElementById('primary-done').textContent='Done means: '+plan.done;
   document.getElementById('focus-time').textContent=plan.focus;
   const pb=document.getElementById('primary-btn');pb.classList.toggle('done',!!os.primaryDone[dkey]);pb.textContent=os.primaryDone[dkey]?'Completed ✓':'Mark complete';
-  const wi=weeklyIntegrity();document.getElementById('integrity-stat').textContent=wi.pct+'%';document.getElementById('outcomes-stat').textContent=wi.done+'/'+wi.total;document.getElementById('revenue-stat').textContent=money(os.revenue.collected);document.getElementById('workout-stat').textContent=workoutCount()+'/3';
+  const wi=weeklyIntegrity();document.getElementById('integrity-stat').textContent=wi.pct+'%';document.getElementById('revenue-stat').textContent=money(os.revenue.collected);document.getElementById('workout-stat').textContent=workoutCount()+'/4';
   const al=document.getElementById('anchor-list');al.innerHTML='';anchorDefs(now).forEach(([k,n,s])=>{const done=!!os.anchors[dkey+'_'+k];al.innerHTML+=`<div class="anchor"><button class="anchor-check ${done?'done':''}" onclick="toggleAnchor('${k}')">${done?'✓':'○'}</button><div class="anchor-body"><div class="anchor-name">${n}</div><div class="anchor-sub">${s}</div></div></div>`});
   const tags=document.getElementById('idea-tags');tags.innerHTML=os.ideas.slice(0,6).map(i=>`<span class="park-tag">${i.text}</span>`).join('');
   renderOutcomeDays();renderQuarter();
@@ -1391,7 +1391,7 @@ function unfinishedBeforeToday43(){const today=date42(new Date());return os42.co
 
 function weekDates43(){const i=currentWeekIndex42(),start=weekStart42(i);return Array.from({length:7},(_,j)=>{const d=new Date(start);d.setDate(start.getDate()+j);return d})}
 function openWorkouts43(){renderWorkouts43();document.getElementById('workout-modal43').classList.add('open')}
-function renderWorkouts43(){const dates=weekDates43();const count=dates.filter(d=>os.workouts[date42(d)]).length;document.getElementById('workout-body43').innerHTML=`<div class="review-grid42"><div class="review-stat42"><b>${count}/3</b><span>This week</span></div><div class="review-stat42"><b>${Math.max(0,3-count)}</b><span>Remaining</span></div></div><div class="log-list43">${dates.map(d=>{const ds=date42(d),done=!!os.workouts[ds];return `<div class="log-row43"><button class="check43 ${done?'done':''}" onclick="toggleWorkout43('${ds}')">✓</button><div class="log-main43"><div class="log-title43">${d.toLocaleDateString('en-US',{weekday:'long'})}</div><div class="log-sub43">${d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div></div></div>`}).join('')}</div>`}
+function renderWorkouts43(){const dates=weekDates43();const count=dates.filter(d=>os.workouts[date42(d)]).length;document.getElementById('workout-body43').innerHTML=`<div class="review-grid42"><div class="review-stat42"><b>${count}/4</b><span>This week</span></div><div class="review-stat42"><b>${Math.max(0,4-count)}</b><span>Remaining</span></div></div><div class="log-list43">${dates.map(d=>{const ds=date42(d),done=!!os.workouts[ds];return `<div class="log-row43"><button class="check43 ${done?'done':''}" onclick="toggleWorkout43('${ds}')">✓</button><div class="log-main43"><div class="log-title43">${d.toLocaleDateString('en-US',{weekday:'long'})}</div><div class="log-sub43">${d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div></div></div>`}).join('')}</div>`}
 function toggleWorkout43(ds){os.workouts[ds]=!os.workouts[ds];const anchorKey=ds+'_workout';os.anchors[anchorKey]=os.workouts[ds];saveOS();renderWorkouts43()}
 
 function recalcRevenue43(){if(!os42.revenueLog.length)return;const sum=t=>os42.revenueLog.filter(x=>x.type===t).reduce((a,x)=>a+(Number(x.amount)||0),0);os.revenue.collected=sum('collected');os.revenue.contracted=sum('contracted');os.revenue.pipeline=sum('pipeline');saveOS()}
@@ -1675,7 +1675,7 @@ try{renderSettings()}catch(e){}
       if(error){console.error('Big Rocks cloud read error',error);status('CLOUD READ FAILED · '+(error.message||'UNKNOWN ERROR'),true);return false;}
       if(data&&data.length){
         let cloud=data[0].value; if(typeof cloud==='string') cloud=JSON.parse(cloud);
-        if(cloud&&cloud.weeks){brState=cloud;activeWeekKey=chooseWeekKey(brState);localStorage.setItem(BRK,JSON.stringify(brState));status('CLOUD SYNCED ✓');return true;}
+        if(cloud&&cloud.weeks){brState=cloud;activeWeekKey=computedWeekId();localStorage.setItem(BRK,JSON.stringify(brState));status('CLOUD SYNCED ✓');return true;}
       }
       activeWeekKey=computedWeekId();status('NO BIG ROCKS IN CLOUD',true);return false;
     }catch(e){console.error('Big Rocks pull failed',e);status('CLOUD READ FAILED · '+(e.message||'UNKNOWN ERROR'),true);return false;}
@@ -1688,7 +1688,7 @@ try{renderSettings()}catch(e){}
       status(ok?'SAVED TO CLOUD ✓':'SAVED HERE · CLOUD SAVE FAILED',!ok);renderStat();return ok;
     }catch(e){console.error('Big Rocks push failed',e);status('SAVED HERE · CLOUD SAVE FAILED',true);renderStat();return false;}
   }
-  function renderStat(){const k=chooseWeekKey(brState);const r=(brState.weeks&&Array.isArray(brState.weeks[k]))?brState.weeks[k]:[];const d=r.filter(x=>!!x.done).length;const el=document.getElementById('outcomes-stat');if(el)el.textContent=d+'/5';}
+  function renderStat(){loadLocal();const k=computedWeekId();const r=(brState.weeks&&Array.isArray(brState.weeks[k]))?brState.weeks[k]:[];const d=r.filter(x=>!!x.done).length;const el=document.getElementById('outcomes-stat');if(el)el.textContent=d+'/3';}
   function esc(v){return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function render(){
     const r=rocks(),list=document.getElementById('bigrocks-list49');if(!list)return;list.innerHTML='';
@@ -1699,16 +1699,17 @@ try{renderSettings()}catch(e){}
       const input=row.querySelector('.bigrock-input49');input.addEventListener('input',e=>{r[i].text=e.target.value;localStorage.setItem(BRK,JSON.stringify(brState));});input.addEventListener('change',push);
       row.querySelector('.bigrock-del49').addEventListener('click',async()=>{r.splice(i,1);await push();render();});list.appendChild(row);
     });
-    const d=r.filter(x=>!!x.done).length,c=document.getElementById('bigrocks-count49');if(c)c.textContent=d+'/5 COMPLETE';
-    const add=document.getElementById('bigrocks-add49');if(add){add.disabled=r.length>=5;add.style.opacity=r.length>=5?'.35':'1';}renderStat();
+    const d=r.filter(x=>!!x.done).length,c=document.getElementById('bigrocks-count49');if(c)c.textContent=d+'/3 COMPLETE';
+    const add=document.getElementById('bigrocks-add49');if(add){add.disabled=r.length>=3;add.style.opacity=r.length>=3?'.35':'1';}renderStat();
   }
   window.openBigRocks49=async function(e){if(e){e.preventDefault();e.stopPropagation();}const m=document.getElementById('bigrocks-modal49');if(m)m.classList.add('open');await pull();render();};
   window.closeBigRocks49=function(){const m=document.getElementById('bigrocks-modal49');if(m)m.classList.remove('open');};
-  window.addBigRock49=async function(){const r=rocks();if(r.length>=5)return;r.push({id:'br'+Date.now(),text:'',done:false});render();setTimeout(()=>{const a=document.querySelectorAll('.bigrock-input49');if(a.length)a[a.length-1].focus();},0);};
+  window.addBigRock49=async function(){const r=rocks();if(r.length>=3)return;r.push({id:'br'+Date.now(),text:'',done:false});render();setTimeout(()=>{const a=document.querySelectorAll('.bigrock-input49');if(a.length)a[a.length-1].focus();},0);};
   window.saveBigRocks49=async function(){const r=rocks();for(let i=r.length-1;i>=0;i--){if(!(r[i].text||'').trim())r.splice(i,1);else r[i].text=r[i].text.trim();}await push();closeBigRocks49();};
   window.retryBigRocks51=async function(){await pull();render();};
+  window.starRenderRocks=renderStat;
   function bind(){
-    loadLocal();activeWeekKey=chooseWeekKey(brState);
+    loadLocal();activeWeekKey=computedWeekId();
     const add=document.getElementById('bigrocks-add49');if(add){add.onclick=null;add.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();addBigRock49();});}
     const card=document.getElementById('outcomes-card43');if(card){card.onclick=null;card.addEventListener('click',openBigRocks49);}
     const list=document.getElementById('bigrocks-list49');if(list&&list.parentNode&&!document.getElementById('bigrocks-sync51')){
@@ -1772,7 +1773,7 @@ const revisions=new Map(), pending=new Map(), conflicts=new Set();
 async function load(k){await session();const {data,error}=await client.from('ar_data').select('value,updated_at').eq('uid',SHARED_UID45).eq('key',k).maybeSingle();if(error)throw error;revisions.set(k,data?data.updated_at:null);return data?JSON.parse(data.value):null}
 async function save(k,v){if(!ready)throw Error('Cloud not ready');const snapshot=JSON.stringify(v);const previous=pending.get(k)||Promise.resolve();const job=previous.catch(()=>{}).then(async()=>{if(conflicts.has(k))throw Error('Unresolved cloud conflict');await session();if(!revisions.has(k))throw Error('Refresh required before saving');const revision=revisions.get(k);let result;if(revision===null){result=await client.from('ar_data').insert({uid:SHARED_UID45,key:k,value:snapshot,updated_at:new Date().toISOString()}).select('updated_at').single()}else{result=await client.from('ar_data').update({value:snapshot,updated_at:new Date().toISOString()}).eq('uid',SHARED_UID45).eq('key',k).eq('updated_at',revision).select('updated_at').maybeSingle()}if(result.error||!result.data){conflicts.add(k);localStorage.setItem('star_unsynced_'+k,snapshot);throw Error('Cloud changed or save failed. Local edit retained; refresh to reconcile.')}revisions.set(k,result.data.updated_at);return true});pending.set(k,job);try{return await job}finally{if(pending.get(k)===job)pending.delete(k)}}
 async function verify(){await session();if(!await load('ar_plan_v3'))throw Error('Authorized cloud data not found');return true}
-async function pull(){if(busy||pending.size||conflicts.size)return;busy=true;try{await verify();const vals=await Promise.all(keys.map(load));for(let i=0;i<keys.length;i++){if(vals[i]!==null){const old=localStorage.getItem(keys[i]);if(old!==null&&!localStorage.getItem('star_backup_'+keys[i]))localStorage.setItem('star_backup_'+keys[i],old);localStorage.setItem(keys[i],JSON.stringify(vals[i]))}}if(vals[0])app=vals[0];if(vals[3])os=Object.assign({},DEFAULT_OS,vals[3]);if(vals[4])os42=Object.assign({weeks:{},commitments:[],locks:{},reviewNotes:{},drifts:[],revenueLog:[],dayClosures:{}},vals[4]);renderOS();renderOS42();ready=true;sb=client;gate.style.display='none';setSS('ok','Cloud synced','sync-today')}finally{busy=false}}
+async function pull(){if(busy||pending.size||conflicts.size)return;busy=true;try{await verify();const vals=await Promise.all(keys.map(load));for(let i=0;i<keys.length;i++){if(vals[i]!==null){const old=localStorage.getItem(keys[i]);if(old!==null&&!localStorage.getItem('star_backup_'+keys[i]))localStorage.setItem('star_backup_'+keys[i],old);localStorage.setItem(keys[i],JSON.stringify(vals[i]))}}if(vals[0])app=vals[0];if(vals[3])os=Object.assign({},DEFAULT_OS,vals[3]);if(vals[4])os42=Object.assign({weeks:{},commitments:[],locks:{},reviewNotes:{},drifts:[],revenueLog:[],dayClosures:{}},vals[4]);renderOS();renderOS42();window.starRenderRocks?.();ready=true;sb=client;gate.style.display='none';setSS('ok','Cloud synced','sync-today')}finally{busy=false}}
 window.cloudLoadForUid45=(k,u)=>{if(u&&u!==SHARED_UID45)throw Error('Legacy access disabled');return load(k)};
 window.cloudSaveForUid45=(k,v,u)=>{if(u&&u!==SHARED_UID45)throw Error('Legacy access disabled');return save(k,v)};
 window.cloudLoad=load;window.cloudSave=async(k,v)=>{try{return await save(k,v)}catch(e){setSS('er','Cloud save failed','sync-today');return false}};
@@ -1782,13 +1783,13 @@ window.manualPull47=window.manualSync46=async()=>{try{await pull()}catch(e){setS
 window.manualPush47=()=>alert('Bulk overwrite disabled in STAR beta.');
 window.connectSupabase=()=>{gate.style.display='grid';status('Sign in with your authorized email.')};
 window.initSupabase=()=>{sb=ready?client:null;return ready};sb=null;
-const signout=document.createElement('button');signout.textContent='STAR sign out';signout.style.cssText='position:fixed;top:54px;right:12px;z-index:2147483646;padding:8px;background:#222;color:#eee;border:1px solid #555;border-radius:8px;font-size:12px';signout.onclick=async()=>{ready=false;sb=null;gate.style.display='grid';await client.auth.signOut();status('Signed out.')};document.body.appendChild(signout);
+const signout=document.createElement('button');signout.textContent='STAR sign out';signout.style.cssText='position:fixed;top:54px;right:12px;z-index:2147483646;padding:8px;background:#222;color:#eee;border:1px solid #555;border-radius:8px;font-size:12px';signout.onclick=async()=>{ready=false;sb=null;gate.style.display='grid';await client.auth.signOut();status('Signed out.')};document.getElementById('star-account-settings').appendChild(signout);signout.style.cssText='padding:10px;background:#222;color:#eee;border:1px solid #555;border-radius:8px;margin:6px';
 const passwordForm=document.createElement('form');
 passwordForm.style.cssText='margin-top:16px';
 passwordForm.innerHTML='<label for="star-password">Password</label><input id="star-password" type="password" autocomplete="current-password" required style="display:block;width:100%;padding:12px;margin:12px 0"><button type="submit" style="padding:12px">Sign in with password</button>';
 gate.querySelector('form').after(passwordForm);
 passwordForm.onsubmit=async e=>{e.preventDefault();const b=passwordForm.querySelector('button');b.disabled=true;try{const {error}=await client.auth.signInWithPassword({email:gate.querySelector('#star-email').value.trim(),password:passwordForm.querySelector('input').value});if(error)throw error;passwordForm.reset();await pull()}catch(err){status(err.message)}finally{b.disabled=false}};
-const setup=document.createElement('button');setup.textContent='Set STAR password';setup.style.cssText='position:fixed;top:12px;right:12px;z-index:2147483646;padding:10px 14px;background:#e4d66d;color:#111;border:0;border-radius:8px;font-size:12px;cursor:pointer';setup.onclick=()=>{if(!ready)return;const dialog=document.createElement('dialog');dialog.innerHTML='<form><h3>Set STAR password</h3><label>New password (12+ characters)<input type="password" autocomplete="new-password" minlength="12" required style="display:block;padding:12px;margin:12px 0"></label><button type="submit">Save password</button> <button type="button">Cancel</button><p role="status"></p></form>';document.body.appendChild(dialog);dialog.querySelector('button[type=button]').onclick=()=>dialog.close();dialog.onclose=()=>dialog.remove();dialog.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=dialog.querySelector('button[type=submit]');b.disabled=true;try{await session();const {error}=await client.auth.updateUser({password:dialog.querySelector('input').value});if(error)throw error;dialog.close();alert('STAR password saved.')}catch(err){dialog.querySelector('p').textContent=err.message}finally{b.disabled=false}};dialog.showModal()};document.body.appendChild(setup);
+const setup=document.createElement('button');setup.textContent='Set STAR password';setup.style.cssText='position:fixed;top:12px;right:12px;z-index:2147483646;padding:10px 14px;background:#e4d66d;color:#111;border:0;border-radius:8px;font-size:12px;cursor:pointer';setup.onclick=()=>{if(!ready)return;const dialog=document.createElement('dialog');dialog.innerHTML='<form><h3>Set STAR password</h3><label>New password (12+ characters)<input type="password" autocomplete="new-password" minlength="12" required style="display:block;padding:12px;margin:12px 0"></label><button type="submit">Save password</button> <button type="button">Cancel</button><p role="status"></p></form>';document.body.appendChild(dialog);dialog.querySelector('button[type=button]').onclick=()=>dialog.close();dialog.onclose=()=>dialog.remove();dialog.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=dialog.querySelector('button[type=submit]');b.disabled=true;try{await session();const {error}=await client.auth.updateUser({password:dialog.querySelector('input').value});if(error)throw error;dialog.close();alert('STAR password saved.')}catch(err){dialog.querySelector('p').textContent=err.message}finally{b.disabled=false}};dialog.showModal()};document.getElementById('star-account-settings').appendChild(setup);setup.style.cssText='padding:10px;background:#e4d66d;color:#111;border:0;border-radius:8px;margin:6px';
 
 client.auth.onAuthStateChange((event,s)=>{if(!s){ready=false;sb=null;gate.style.display='grid'}else if(!ready)setTimeout(()=>pull().catch(e=>status(e.message)),0)});
 client.auth.getSession().then(({data})=>{if(data.session)pull().catch(e=>status(e.message))});
