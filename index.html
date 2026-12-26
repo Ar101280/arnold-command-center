@@ -37,7 +37,7 @@
 *{box-sizing:border-box;margin:0;padding:0;}
 html{height:100%;}
 body{
-  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-family:var(--star-sans);
   background:var(--bg);
   color:var(--text);
   min-height:100vh;
@@ -69,7 +69,7 @@ body{
   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:14px 8px 12px;cursor:pointer;gap:5px;
   border:none;background:none;
-  font-family:monospace;
+  font-family:var(--star-mono);
   font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
   color:var(--muted);transition:color 0.12s;
   min-height:64px;
@@ -97,7 +97,7 @@ body{
   margin:1.25rem 0 1rem;
 }
 .hero-greeting{
-  font-family:monospace;
+  font-family:var(--star-mono);
   font-size:34px;
   font-weight:700;
   color:var(--bg);
@@ -105,7 +105,7 @@ body{
   margin-bottom:8px;
 }
 .hero-sub{
-  font-family:monospace;
+  font-family:var(--star-mono);
   font-size:13px;
   color:rgba(26,26,26,0.6);
   letter-spacing:0.04em;
@@ -115,7 +115,7 @@ body{
 /* ── HERO LAYOUT ─────────────────────── */
 .hero-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
 .hero-meta{
-  font-family:monospace;
+  font-family:var(--star-mono);
   font-size:11px;color:rgba(26,26,26,0.5);
   letter-spacing:0.04em;margin-top:4px;
 }
@@ -123,13 +123,13 @@ body{
 .hero-ring{width:48px;height:48px;}
 .hero-ring-text{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  font-family:monospace;font-size:11px;font-weight:700;
+  font-family:var(--star-mono);font-size:11px;font-weight:700;
   color:var(--bg);
 }
 
 /* ── SECTION LABEL ──────────────────────── */
 .sec-lbl{
-  font-family:monospace;
+  font-family:var(--star-mono);
   font-size:11px;font-weight:700;
   letter-spacing:0.14em;text-transform:uppercase;
   color:var(--muted);margin:1.25rem 0 0.75rem;
@@ -143,7 +143,7 @@ body{
 }
 .ci-item-left{display:flex;flex-direction:column;gap:2px;}
 .ci-name{font-size:13px;font-weight:500;color:var(--text);line-height:1.3;}
-.ci-sub{font-family:monospace;font-size:9px;color:var(--muted);letter-spacing:0.04em;}
+.ci-sub{font-family:var(--star-mono);font-size:9px;color:var(--muted);letter-spacing:0.04em;}
 .ci-btn{
   width:32px;height:32px;
   border-radius:50%;border:1.5px solid var(--border2);
@@ -162,7 +162,7 @@ body{
 .streak-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .streak-label{font-size:12px;font-weight:500;min-width:80px;}
 .streak-count{
-  font-family:monospace;font-size:16px;font-weight:700;
+  font-family:var(--star-mono);font-size:16px;font-weight:700;
   min-width:28px;text-align:right;
 }
 .s-dots{display:flex;gap:3px;flex-wrap:wrap;flex:1;}
@@ -173,7 +173,7 @@ body{
 
 /* ── SYNC ───────────────────────────────── */
 .sync-line{
-  font-family:monospace;font-size:9px;
+  font-family:var(--star-mono);font-size:9px;
   color:var(--muted);text-align:right;
   min-height:14px;letter-spacing:0.04em;margin-bottom:4px;
 }
@@ -196,7 +196,7 @@ body{
 .wn-btn:hover{background:var(--text);color:var(--bg);}
 .wn-label{
   flex:1;text-align:center;
-  font-family:monospace;
+  font-family:var(--star-mono);
   font-size:13px;font-weight:700;
   letter-spacing:0.08em;text-transform:uppercase;color:var(--text);
 }
@@ -207,14 +207,14 @@ body{
   padding:16px;margin-bottom:0.75rem;
 }
 .update-label{
-  font-family:monospace;font-size:9px;font-weight:700;
+  font-family:var(--star-mono);font-size:9px;font-weight:700;
   letter-spacing:0.14em;text-transform:uppercase;
   color:var(--muted);margin-bottom:8px;
 }
 .update-wrap textarea{
   width:100%;min-height:64px;
   border:1px solid var(--border);border-radius:10px;
-  padding:10px 12px;font-family:'Space Grotesk',sans-serif;
+  padding:10px 12px;font-family:var(--star-sans);
   font-size:13px;background:var(--surface2);
   color:var(--text);resize:none;line-height:1.6;
 }
@@ -224,7 +224,7 @@ body{
 .btn-pill{
   padding:9px 18px;background:var(--text);color:var(--bg);
   border:none;border-radius:100px;cursor:pointer;
-  font-family:monospace;font-size:10px;font-weight:700;
+  font-family:var(--star-mono);font-size:10px;font-weight:700;
   letter-spacing:0.1em;text-transform:uppercase;
   transition:opacity 0.12s;
 }
@@ -233,7 +233,7 @@ body{
 .btn-ghost{
   padding:9px 14px;background:none;color:var(--muted);
   border:1px solid var(--border2);border-radius:100px;cursor:pointer;
-  font-family:monospace;font-size:10px;
+  font-family:var(--star-mono);font-size:10px;
   letter-spacing:0.08em;text-transform:uppercase;
 }
 .btn-ghost:hover{border-color:var(--text);color:var(--text);}
@@ -246,19 +246,19 @@ body{
   border-top:1px solid var(--border);gap:8px;
 }
 .day-name{
-  font-family:monospace;
+  font-family:var(--star-mono);
   font-size:clamp(29px,8.5vw,44px);
   font-weight:700;letter-spacing:-0.02em;
   line-height:1;text-transform:uppercase;
   color:var(--text);flex:1;
 }
 .day-pill{
-  font-family:monospace;font-size:11px;
+  font-family:var(--star-mono);font-size:11px;
   letter-spacing:0.06em;background:var(--surface2);
   color:var(--muted);padding:4px 10px;border-radius:100px;white-space:nowrap;
 }
 .day-pill.today-pill{background:var(--yellow);color:var(--bg);font-weight:700;}
-.day-cnt{font-family:monospace;font-size:11px;color:var(--muted);}
+.day-cnt{font-family:var(--star-mono);font-size:11px;color:var(--muted);}
 .day-chev{font-size:12px;color:var(--muted2);}
 
 .task-list{display:none;flex-direction:column;gap:4px;padding:4px 0 12px;}
@@ -272,20 +272,20 @@ body{
   width:28px;height:28px;border-radius:50%;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
   font-size:11px;font-weight:700;margin-top:1px;
-  font-family:monospace;
+  font-family:var(--star-mono);
 }
 .tc-body{flex:1;}
 .tc-cat{
-  font-family:monospace;font-size:11px;font-weight:700;
+  font-family:var(--star-mono);font-size:11px;font-weight:700;
   letter-spacing:0.08em;text-transform:uppercase;margin-bottom:3px;
 }
 .tc-desc{font-size:12px;line-height:1.5;color:rgba(240,237,232,0.75);}
 .tc-time{
-  font-family:monospace;font-size:11px;
+  font-family:var(--star-mono);font-size:11px;
   color:var(--muted);letter-spacing:0.02em;margin-top:2px;
 }
 .tc-status{
-  font-family:monospace;font-size:9px;
+  font-family:var(--star-mono);font-size:9px;
   min-width:28px;padding:3px 5px;border-radius:6px;
   border:1px solid var(--border2);background:none;cursor:pointer;
   color:var(--muted);text-align:center;flex-shrink:0;
@@ -310,21 +310,21 @@ body{
   border:1px solid var(--purple-bg);
 }
 .ninety-hero-title{
-  font-family:monospace;
+  font-family:var(--star-mono);
   font-size:16px;font-weight:700;letter-spacing:0.1em;
   text-transform:uppercase;color:var(--purple);margin-bottom:8px;
 }
 .ninety-big{
-  font-family:monospace;
+  font-family:var(--star-mono);
   font-size:58px;font-weight:700;color:var(--text);
   line-height:1;margin-bottom:4px;
 }
-.ninety-sub{font-family:monospace;font-size:11px;color:var(--muted);letter-spacing:0.04em;}
+.ninety-sub{font-family:var(--star-mono);font-size:11px;color:var(--muted);letter-spacing:0.04em;}
 
 .phase-legend{display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;}
 .leg{display:flex;align-items:center;gap:5px;}
 .leg-dot{width:8px;height:8px;border-radius:2px;}
-.leg-txt{font-family:monospace;font-size:9px;color:var(--muted);letter-spacing:0.04em;}
+.leg-txt{font-family:var(--star-mono);font-size:9px;color:var(--muted);letter-spacing:0.04em;}
 
 .grid-90{
   display:grid;grid-template-columns:repeat(10,1fr);
@@ -333,7 +333,7 @@ body{
 .c90{
   aspect-ratio:1;border-radius:4px;
   display:flex;align-items:center;justify-content:center;
-  font-family:monospace;font-size:8px;font-weight:700;
+  font-family:var(--star-mono);font-size:8px;font-weight:700;
   cursor:pointer;transition:transform 0.1s;
 }
 .c90:hover{transform:scale(1.2);z-index:2;position:relative;}
@@ -351,7 +351,7 @@ body{
   padding:16px;display:none;margin-bottom:1rem;
 }
 .detail-title{
-  font-family:monospace;font-size:10px;font-weight:700;
+  font-family:var(--star-mono);font-size:10px;font-weight:700;
   letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);
   margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);
 }
@@ -360,8 +360,8 @@ body{
   border-bottom:1px solid var(--border);align-items:flex-start;
 }
 .detail-task:last-child{border-bottom:none;}
-.detail-time{font-family:monospace;font-size:9px;color:var(--muted);min-width:42px;padding-top:2px;}
-.detail-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;font-family:monospace;}
+.detail-time{font-family:var(--star-mono);font-size:9px;color:var(--muted);min-width:42px;padding-top:2px;}
+.detail-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;font-family:var(--star-mono);}
 .detail-desc{font-size:12px;color:rgba(240,237,232,0.8);flex:1;line-height:1.5;}
 
 
@@ -431,53 +431,53 @@ button:active{transform:scale(.96);}
 }
 
 /* ── V4.1 OPERATING SYSTEM ───────────────── */
-.os-kicker{font-family:monospace;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.os-kicker{font-family:var(--star-mono);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .os-hero{background:linear-gradient(145deg,#E8DA77,#CDBE58);border-radius:28px;padding:26px 24px;margin:1.25rem 0 1rem;color:#0A0A0A;box-shadow:0 24px 70px rgba(0,0,0,.35)}
-.os-day{font-family:monospace;font-size:clamp(40px,12vw,72px);font-weight:700;line-height:.9;letter-spacing:-.06em;text-transform:uppercase}
-.os-date{font-family:monospace;font-size:11px;letter-spacing:.12em;margin-top:12px;opacity:.55}
+.os-day{font-family:var(--star-mono);font-size:clamp(40px,12vw,72px);font-weight:700;line-height:.9;letter-spacing:-.06em;text-transform:uppercase}
+.os-date{font-family:var(--star-mono);font-size:11px;letter-spacing:.12em;margin-top:12px;opacity:.55}
 .primary-card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.10);border-radius:24px;padding:22px;margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-.primary-tag{font-family:monospace;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);margin-bottom:12px}
-.primary-project{font-family:monospace;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.primary-title{font-family:monospace;font-size:clamp(28px,8vw,48px);font-weight:700;line-height:1.02;letter-spacing:-.045em;text-transform:uppercase;color:var(--text)}
+.primary-tag{font-family:var(--star-mono);font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);margin-bottom:12px}
+.primary-project{font-family:var(--star-mono);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.primary-title{font-family:var(--star-mono);font-size:clamp(28px,8vw,48px);font-weight:700;line-height:1.02;letter-spacing:-.045em;text-transform:uppercase;color:var(--text)}
 .primary-done{font-size:13px;line-height:1.55;color:#AAA49D;margin-top:14px;max-width:620px}
 .focus-row{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--border);margin-top:18px;padding-top:14px;gap:12px}
-.focus-time{font-family:monospace;font-size:24px;font-weight:700;letter-spacing:-.04em}.focus-label{font-family:monospace;font-size:9px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
-.complete-primary{border:1px solid var(--border2);background:transparent;color:var(--text);border-radius:100px;padding:10px 14px;font-family:monospace;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.complete-primary.done{background:var(--green);color:#07110c;border-color:var(--green)}
-.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px}.stat-num{font-family:monospace;font-size:clamp(28px,8vw,42px);font-weight:700;line-height:1;letter-spacing:-.06em}.stat-lbl{font-family:monospace;font-size:8px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:8px}.stat-num.green{color:var(--green)}.stat-num.yellow{color:var(--yellow)}
-.anchor-list{display:flex;flex-direction:column;gap:6px}.anchor{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 14px}.anchor-check{width:30px;height:30px;border-radius:50%;border:1px solid var(--border2);background:var(--surface2);color:var(--muted);font-size:13px}.anchor-check.done{background:var(--text);color:var(--bg)}.anchor-body{flex:1}.anchor-name{font-size:13px;font-weight:500}.anchor-sub{font-family:monospace;font-size:9px;color:var(--muted);margin-top:2px}
-.week-intro{margin:1.25rem 0 1rem}.week-title{font-family:monospace;font-size:clamp(34px,10vw,58px);font-weight:700;line-height:.95;letter-spacing:-.055em;text-transform:uppercase}.week-sub{font-size:13px;color:var(--muted);margin-top:10px}
-.outcome-day{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:7px}.outcome-top{display:flex;align-items:center;gap:10px}.outcome-dow{font-family:monospace;font-size:11px;font-weight:700;color:var(--yellow);min-width:38px}.outcome-proj{font-family:monospace;font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}.outcome-text{font-family:monospace;font-size:18px;font-weight:700;line-height:1.15;margin-top:8px}.outcome-edit{width:100%;margin-top:10px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px;font-family:'Space Grotesk';font-size:13px}
-.quarter-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:8px}.q-label{font-family:'Space Mono';font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.q-title{font-family:'Space Mono';font-size:20px;font-weight:700;margin-top:7px}.q-copy{font-size:12px;color:#9A958F;line-height:1.5;margin-top:7px}.q-bar{height:5px;background:var(--surface3);border-radius:99px;margin-top:14px;overflow:hidden}.q-fill{height:100%;background:var(--yellow);border-radius:99px}
-.park-box{background:#121212;border:1px dashed rgba(255,255,255,.13);border-radius:18px;padding:16px;margin-top:8px}.park-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.park-tag{font-family:'Space Mono';font-size:9px;color:var(--muted);padding:6px 9px;background:var(--surface2);border-radius:99px}
-.idea-input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--text);font-size:13px;margin-top:8px}.tiny-btn{margin-top:8px;padding:9px 13px;border:0;border-radius:99px;background:var(--text);color:var(--bg);font-family:'Space Mono';font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.focus-time{font-family:var(--star-mono);font-size:24px;font-weight:700;letter-spacing:-.04em}.focus-label{font-family:var(--star-mono);font-size:9px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.complete-primary{border:1px solid var(--border2);background:transparent;color:var(--text);border-radius:100px;padding:10px 14px;font-family:var(--star-mono);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.complete-primary.done{background:var(--green);color:#07110c;border-color:var(--green)}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px}.stat-num{font-family:var(--star-mono);font-size:clamp(28px,8vw,42px);font-weight:700;line-height:1;letter-spacing:-.06em}.stat-lbl{font-family:var(--star-mono);font-size:8px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:8px}.stat-num.green{color:var(--green)}.stat-num.yellow{color:var(--yellow)}
+.anchor-list{display:flex;flex-direction:column;gap:6px}.anchor{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 14px}.anchor-check{width:30px;height:30px;border-radius:50%;border:1px solid var(--border2);background:var(--surface2);color:var(--muted);font-size:13px}.anchor-check.done{background:var(--text);color:var(--bg)}.anchor-body{flex:1}.anchor-name{font-size:13px;font-weight:500}.anchor-sub{font-family:var(--star-mono);font-size:9px;color:var(--muted);margin-top:2px}
+.week-intro{margin:1.25rem 0 1rem}.week-title{font-family:var(--star-mono);font-size:clamp(34px,10vw,58px);font-weight:700;line-height:.95;letter-spacing:-.055em;text-transform:uppercase}.week-sub{font-size:13px;color:var(--muted);margin-top:10px}
+.outcome-day{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:7px}.outcome-top{display:flex;align-items:center;gap:10px}.outcome-dow{font-family:var(--star-mono);font-size:11px;font-weight:700;color:var(--yellow);min-width:38px}.outcome-proj{font-family:var(--star-mono);font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}.outcome-text{font-family:var(--star-mono);font-size:18px;font-weight:700;line-height:1.15;margin-top:8px}.outcome-edit{width:100%;margin-top:10px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px;font-family:var(--star-sans);font-size:13px}
+.quarter-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:8px}.q-label{font-family:var(--star-mono);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.q-title{font-family:var(--star-mono);font-size:20px;font-weight:700;margin-top:7px}.q-copy{font-size:12px;color:#9A958F;line-height:1.5;margin-top:7px}.q-bar{height:5px;background:var(--surface3);border-radius:99px;margin-top:14px;overflow:hidden}.q-fill{height:100%;background:var(--yellow);border-radius:99px}
+.park-box{background:#121212;border:1px dashed rgba(255,255,255,.13);border-radius:18px;padding:16px;margin-top:8px}.park-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.park-tag{font-family:var(--star-mono);font-size:9px;color:var(--muted);padding:6px 9px;background:var(--surface2);border-radius:99px}
+.idea-input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--text);font-size:13px;margin-top:8px}.tiny-btn{margin-top:8px;padding:9px 13px;border:0;border-radius:99px;background:var(--text);color:var(--bg);font-family:var(--star-mono);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 @media(min-width:700px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
 
 
 /* ── V4.2 FUTURE PLANNING + COMMAND FLOW ── */
-.week-nav42{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 16px}.week-arrow42{width:42px;height:42px;border-radius:50%;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-family:'Space Mono';font-weight:700}.week-center42{text-align:center;flex:1}.week-num42{font-family:'Space Mono';font-size:clamp(32px,10vw,56px);font-weight:700;line-height:.95;letter-spacing:-.05em}.week-range42{font-family:'Space Mono';font-size:9px;color:var(--muted);letter-spacing:.12em;margin-top:7px;text-transform:uppercase}
-.commit-list42{margin-top:10px;display:flex;flex-direction:column;gap:6px}.commit42{display:flex;align-items:center;gap:9px;background:#181818;border:1px solid var(--border);border-radius:11px;padding:9px 10px}.commit-time42{font-family:'Space Mono';font-size:9px;color:var(--yellow);min-width:54px}.commit-title42{font-size:12px;flex:1}.commit-del42{border:0;background:none;color:var(--muted);font-size:15px}.add-commit42{margin-top:9px;border:1px dashed var(--border2);background:transparent;color:var(--muted);border-radius:10px;padding:9px 11px;width:100%;font-family:'Space Mono';font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.timeline42{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.timeline-item42{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:11px 12px;background:var(--surface);border:1px solid var(--border);border-radius:13px}.timeline-time42{font-family:'Space Mono';font-size:10px;color:var(--yellow)}.timeline-title42{font-size:13px}.next42{background:linear-gradient(145deg,rgba(220,206,115,.12),rgba(255,255,255,.025));border:1px solid rgba(220,206,115,.2);border-radius:18px;padding:16px;margin:14px 0}.next-k42{font-family:'Space Mono';font-size:8px;font-weight:700;letter-spacing:.16em;color:var(--yellow);text-transform:uppercase}.next-t42{font-family:'Space Mono';font-size:17px;font-weight:700;margin-top:7px;line-height:1.2}.next-s42{font-size:11px;color:var(--muted);margin-top:6px}
+.week-nav42{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 16px}.week-arrow42{width:42px;height:42px;border-radius:50%;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-family:var(--star-mono);font-weight:700}.week-center42{text-align:center;flex:1}.week-num42{font-family:var(--star-mono);font-size:clamp(32px,10vw,56px);font-weight:700;line-height:.95;letter-spacing:-.05em}.week-range42{font-family:var(--star-mono);font-size:9px;color:var(--muted);letter-spacing:.12em;margin-top:7px;text-transform:uppercase}
+.commit-list42{margin-top:10px;display:flex;flex-direction:column;gap:6px}.commit42{display:flex;align-items:center;gap:9px;background:#181818;border:1px solid var(--border);border-radius:11px;padding:9px 10px}.commit-time42{font-family:var(--star-mono);font-size:9px;color:var(--yellow);min-width:54px}.commit-title42{font-size:12px;flex:1}.commit-del42{border:0;background:none;color:var(--muted);font-size:15px}.add-commit42{margin-top:9px;border:1px dashed var(--border2);background:transparent;color:var(--muted);border-radius:10px;padding:9px 11px;width:100%;font-family:var(--star-mono);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.timeline42{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.timeline-item42{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:11px 12px;background:var(--surface);border:1px solid var(--border);border-radius:13px}.timeline-time42{font-family:var(--star-mono);font-size:10px;color:var(--yellow)}.timeline-title42{font-size:13px}.next42{background:linear-gradient(145deg,rgba(220,206,115,.12),rgba(255,255,255,.025));border:1px solid rgba(220,206,115,.2);border-radius:18px;padding:16px;margin:14px 0}.next-k42{font-family:var(--star-mono);font-size:8px;font-weight:700;letter-spacing:.16em;color:var(--yellow);text-transform:uppercase}.next-t42{font-family:var(--star-mono);font-size:17px;font-weight:700;margin-top:7px;line-height:1.2}.next-s42{font-size:11px;color:var(--muted);margin-top:6px}
 .fab42{position:fixed;right:18px;bottom:82px;width:52px;height:52px;border-radius:50%;border:0;background:var(--yellow);color:#111;font-size:28px;font-weight:300;z-index:10001;box-shadow:0 14px 40px rgba(0,0,0,.45)}
-.modal42{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);z-index:20000;padding:18px;align-items:flex-end}.modal42.open{display:flex}.sheet42{width:100%;max-width:620px;margin:0 auto;background:#171717;border:1px solid var(--border2);border-radius:26px;padding:20px;max-height:88vh;overflow:auto}.sheet-title42{font-family:'Space Mono';font-size:26px;font-weight:700;letter-spacing:-.04em}.seg42{display:flex;gap:6px;margin:14px 0}.seg42 button{flex:1;border:1px solid var(--border2);background:var(--surface2);color:var(--muted);border-radius:99px;padding:9px 6px;font-family:'Space Mono';font-size:8px;font-weight:700;text-transform:uppercase}.seg42 button.active{background:var(--yellow);color:#111;border-color:var(--yellow)}.field42{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--text);font-size:13px;margin:5px 0 10px}.label42{font-family:'Space Mono';font-size:8px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}.row42{display:grid;grid-template-columns:1fr 1fr;gap:8px}.save42{width:100%;border:0;border-radius:99px;padding:12px;background:var(--text);color:#111;font-family:'Space Mono';font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.cancel42{width:100%;border:0;background:none;color:var(--muted);padding:11px;font-family:'Space Mono';font-size:9px}.lock42{width:100%;margin:12px 0 16px;border:1px solid var(--yellow);background:var(--yellow-bg);color:var(--yellow);border-radius:99px;padding:12px;font-family:'Space Mono';font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.lock42.locked{background:var(--green-bg);border-color:var(--green);color:var(--green)}
-.review-grid42{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.review-stat42{background:var(--surface2);border-radius:14px;padding:13px}.review-stat42 b{font-family:'Space Mono';font-size:22px}.review-stat42 span{display:block;font-family:'Space Mono';font-size:7px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:5px}
+.modal42{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);z-index:20000;padding:18px;align-items:flex-end}.modal42.open{display:flex}.sheet42{width:100%;max-width:620px;margin:0 auto;background:#171717;border:1px solid var(--border2);border-radius:26px;padding:20px;max-height:88vh;overflow:auto}.sheet-title42{font-family:var(--star-mono);font-size:26px;font-weight:700;letter-spacing:-.04em}.seg42{display:flex;gap:6px;margin:14px 0}.seg42 button{flex:1;border:1px solid var(--border2);background:var(--surface2);color:var(--muted);border-radius:99px;padding:9px 6px;font-family:var(--star-mono);font-size:8px;font-weight:700;text-transform:uppercase}.seg42 button.active{background:var(--yellow);color:#111;border-color:var(--yellow)}.field42{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--text);font-size:13px;margin:5px 0 10px}.label42{font-family:var(--star-mono);font-size:8px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}.row42{display:grid;grid-template-columns:1fr 1fr;gap:8px}.save42{width:100%;border:0;border-radius:99px;padding:12px;background:var(--text);color:#111;font-family:var(--star-mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.cancel42{width:100%;border:0;background:none;color:var(--muted);padding:11px;font-family:var(--star-mono);font-size:9px}.lock42{width:100%;margin:12px 0 16px;border:1px solid var(--yellow);background:var(--yellow-bg);color:var(--yellow);border-radius:99px;padding:12px;font-family:var(--star-mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.lock42.locked{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.review-grid42{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.review-stat42{background:var(--surface2);border-radius:14px;padding:13px}.review-stat42 b{font-family:var(--star-mono);font-size:22px}.review-stat42 span{display:block;font-family:var(--star-mono);font-size:7px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:5px}
 @media(min-width:700px){.modal42{align-items:center}.fab42{right:30px;bottom:90px}}
 
 /* ── V4.3 OPERATIONAL INTERACTIONS ── */
 .stat-card.action43{cursor:pointer;transition:transform .15s ease,border-color .15s ease}.stat-card.action43:active{transform:scale(.985)}.stat-card.action43:hover{border-color:rgba(255,255,255,.18)}
-.check43{width:26px;height:26px;min-width:26px;border-radius:50%;border:1px solid var(--border2);background:var(--surface2);color:transparent;display:grid;place-items:center;font-size:12px;cursor:pointer}.check43.done{background:var(--green);border-color:var(--green);color:#07110c}.commit42.done43,.timeline-item42.done43{opacity:.48}.commit42.done43 .commit-title42,.timeline-item42.done43 .timeline-title42{text-decoration:line-through}.commit-actions43{display:flex;gap:2px}.icon-btn43{border:0;background:none;color:var(--muted);font-size:13px;padding:5px;cursor:pointer}.timeline-item42{grid-template-columns:28px 62px 1fr auto;align-items:center}.carry43{margin:2px 0 10px;padding:10px 12px;border:1px dashed rgba(220,206,115,.24);border-radius:12px;background:rgba(220,206,115,.04)}.carry-label43{font-family:'Space Mono';font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--yellow);margin-bottom:7px}.carry-row43{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);padding:5px 0}.carry-row43 span{flex:1}.carry-btn43{border:1px solid var(--border2);background:transparent;color:var(--text);border-radius:99px;padding:6px 8px;font-family:'Space Mono';font-size:7px;font-weight:700;text-transform:uppercase;cursor:pointer}
-.close-day43{margin:14px 0 4px;width:100%;border:1px solid var(--border2);background:var(--surface);color:var(--text);border-radius:14px;padding:12px;font-family:'Space Mono';font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.close-day43.closed{border-color:rgba(105,215,167,.35);color:var(--green);background:var(--green-bg)}
-.log-list43{display:flex;flex-direction:column;gap:6px;margin:10px 0 16px}.log-row43{display:flex;align-items:center;gap:9px;background:var(--surface2);border-radius:11px;padding:10px}.log-main43{flex:1}.log-title43{font-size:12px}.log-sub43{font-family:'Space Mono';font-size:8px;color:var(--muted);margin-top:3px}.money43{font-family:'Space Mono';font-weight:700;color:var(--green)}.mini-grid43{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}.mini43{background:var(--surface2);border-radius:12px;padding:10px}.mini43 b{font-family:'Space Mono';font-size:18px;display:block}.mini43 span{font-family:'Space Mono';font-size:7px;color:var(--muted);text-transform:uppercase}.danger43{color:#D97878!important}.outcome-edit{white-space:normal;overflow-wrap:anywhere;resize:vertical;min-height:42px}.commit-title42,.timeline-title42{overflow-wrap:anywhere}.fab42{bottom:88px}
+.check43{width:26px;height:26px;min-width:26px;border-radius:50%;border:1px solid var(--border2);background:var(--surface2);color:transparent;display:grid;place-items:center;font-size:12px;cursor:pointer}.check43.done{background:var(--green);border-color:var(--green);color:#07110c}.commit42.done43,.timeline-item42.done43{opacity:.48}.commit42.done43 .commit-title42,.timeline-item42.done43 .timeline-title42{text-decoration:line-through}.commit-actions43{display:flex;gap:2px}.icon-btn43{border:0;background:none;color:var(--muted);font-size:13px;padding:5px;cursor:pointer}.timeline-item42{grid-template-columns:28px 62px 1fr auto;align-items:center}.carry43{margin:2px 0 10px;padding:10px 12px;border:1px dashed rgba(220,206,115,.24);border-radius:12px;background:rgba(220,206,115,.04)}.carry-label43{font-family:var(--star-mono);font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--yellow);margin-bottom:7px}.carry-row43{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);padding:5px 0}.carry-row43 span{flex:1}.carry-btn43{border:1px solid var(--border2);background:transparent;color:var(--text);border-radius:99px;padding:6px 8px;font-family:var(--star-mono);font-size:7px;font-weight:700;text-transform:uppercase;cursor:pointer}
+.close-day43{margin:14px 0 4px;width:100%;border:1px solid var(--border2);background:var(--surface);color:var(--text);border-radius:14px;padding:12px;font-family:var(--star-mono);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.close-day43.closed{border-color:rgba(105,215,167,.35);color:var(--green);background:var(--green-bg)}
+.log-list43{display:flex;flex-direction:column;gap:6px;margin:10px 0 16px}.log-row43{display:flex;align-items:center;gap:9px;background:var(--surface2);border-radius:11px;padding:10px}.log-main43{flex:1}.log-title43{font-size:12px}.log-sub43{font-family:var(--star-mono);font-size:8px;color:var(--muted);margin-top:3px}.money43{font-family:var(--star-mono);font-weight:700;color:var(--green)}.mini-grid43{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}.mini43{background:var(--surface2);border-radius:12px;padding:10px}.mini43 b{font-family:var(--star-mono);font-size:18px;display:block}.mini43 span{font-family:var(--star-mono);font-size:7px;color:var(--muted);text-transform:uppercase}.danger43{color:#D97878!important}.outcome-edit{white-space:normal;overflow-wrap:anywhere;resize:vertical;min-height:42px}.commit-title42,.timeline-title42{overflow-wrap:anywhere}.fab42{bottom:88px}
 @media(max-width:520px){.timeline-item42{grid-template-columns:26px 52px 1fr auto}.commit-time42{min-width:46px}.row42{grid-template-columns:1fr}.mini-grid43{grid-template-columns:1fr 1fr 1fr}}
 
 
 /* ── V4.9 WEEKLY BIG ROCKS ── */
-.bigrocks49{display:flex;flex-direction:column;gap:8px;margin:14px 0 18px}.bigrock49{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:10px}.bigrock-check49{width:28px;height:28px;border-radius:50%;border:1px solid var(--border2);background:transparent;color:transparent;display:grid;place-items:center;cursor:pointer;font-size:13px}.bigrock-check49.done{background:var(--green);border-color:var(--green);color:#07110c}.bigrock-input49{width:100%;border:0;background:transparent;color:var(--text);font-size:14px;outline:none;line-height:1.35}.bigrock49.done .bigrock-input49{text-decoration:line-through;opacity:.5}.bigrock-del49{border:0;background:none;color:var(--muted);font-size:17px;padding:6px;cursor:pointer}.bigrock-add49{width:100%;border:1px dashed var(--border2);background:transparent;color:var(--yellow);border-radius:12px;padding:11px;font-family:'Space Mono';font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.bigrock-meta49{font-family:'Space Mono';font-size:8px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}.bigrock-full49{font-size:11px;color:var(--muted);line-height:1.5;margin:4px 0 10px}.stat-card.action43{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bigrocks49{display:flex;flex-direction:column;gap:8px;margin:14px 0 18px}.bigrock49{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:10px}.bigrock-check49{width:28px;height:28px;border-radius:50%;border:1px solid var(--border2);background:transparent;color:transparent;display:grid;place-items:center;cursor:pointer;font-size:13px}.bigrock-check49.done{background:var(--green);border-color:var(--green);color:#07110c}.bigrock-input49{width:100%;border:0;background:transparent;color:var(--text);font-size:14px;outline:none;line-height:1.35}.bigrock49.done .bigrock-input49{text-decoration:line-through;opacity:.5}.bigrock-del49{border:0;background:none;color:var(--muted);font-size:17px;padding:6px;cursor:pointer}.bigrock-add49{width:100%;border:1px dashed var(--border2);background:transparent;color:var(--yellow);border-radius:12px;padding:11px;font-family:var(--star-mono);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.bigrock-meta49{font-family:var(--star-mono);font-size:8px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}.bigrock-full49{font-size:11px;color:var(--muted);line-height:1.5;margin:4px 0 10px}.stat-card.action43{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
 </style>
 <style>@media(max-width:699px){#panel-today{padding-left:16px!important;padding-right:16px!important;box-sizing:border-box;max-width:100%;}#panel-today .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}#panel-today .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}#outcomes-card43{order:1}#workout-card43{order:2}#revenue-card43{order:3;grid-column:1/-1}#star-inbox-summary{cursor:pointer}#star-priority-inbox button{background:var(--surface2);color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:8px;margin-top:8px;cursor:pointer}</style><style>
 /* STAR 2027 design: matte dark foundations, muted yellow, lavender and steel blue. */
 :root{--bg:#101113;--surface:#1a1b1e;--surface2:#222429;--surface3:#303238;--border:rgba(244,241,232,.10);--border2:rgba(244,241,232,.17);--text:#f4f1e8;--muted:#aaa9ae;--muted2:#85858d;--yellow:#d9ce85;--purple:#b8a7d8;--blue:#93b3c8;--green:#a8c6ac;--green-bg:#243229}
-body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif}
+body{background:var(--bg);color:var(--text);font-family:var(--star-sans)}
 body.star-gated .main,body.star-gated nav,body.star-gated #star-nav,body.star-gated .fab42,body.star-gated .modal42{visibility:hidden!important}
 [hidden]{display:none!important}
 .star27-auth{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:var(--bg);color:var(--text);padding:24px;overflow:auto}
@@ -499,13 +499,13 @@ body.star-gated .main,body.star-gated nav,body.star-gated #star-nav,body.star-ga
 .main{padding:0 16px 90px!important}
 #panel-today{max-width:1160px!important;margin:auto;padding:0!important}
 .star27-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0 14px;border-bottom:1px solid var(--border)}
-.star27-kicker,.star27-sync{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.10em;color:var(--muted);text-transform:uppercase}
+.star27-kicker,.star27-sync{font-family:var(--star-mono);font-size:10px;letter-spacing:.10em;color:var(--muted);text-transform:uppercase}
 .star27-sync{font-size:9px;letter-spacing:.03em;text-align:right}
 .star27-sync.ok{color:var(--green)}.star27-sync.er{color:var(--red)}
 .star27-heading.os-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:26px 0 22px!important;margin:0!important;background:transparent!important;color:var(--text)!important;box-shadow:none!important;border-radius:0}
-.star27-heading .os-day{font-family:'Space Grotesk',system-ui,sans-serif;font-size:clamp(37px,7.7vw,82px);letter-spacing:-.075em;font-weight:500;line-height:.94;color:var(--text);margin:10px 0}
+.star27-heading .os-day{font-family:var(--star-sans);font-size:clamp(37px,7.7vw,82px);letter-spacing:-.075em;font-weight:500;line-height:.94;color:var(--text);margin:10px 0}
 .star27-heading .os-date{text-align:right;margin:0;color:var(--text);flex-shrink:0;line-height:1.1}
-.star27-heading .os-date b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4.8vw,48px);font-weight:500;letter-spacing:-.055em}
+.star27-heading .os-date b{display:block;font-family:var(--star-sans);font-size:clamp(26px,4.8vw,48px);font-weight:500;letter-spacing:-.055em}
 .star27-heading .os-date span{display:block;color:var(--muted);font:10px 'Space Mono',monospace;letter-spacing:.06em;margin-top:6px}
 .star27-greeting{color:var(--muted);font-size:15px}
 .star27-primary.primary-card{position:relative;overflow:hidden;border-radius:14px!important;background:var(--yellow)!important;color:#29291f!important;border:0!important;box-shadow:none!important;margin:0!important;padding:22px 25px!important}
@@ -530,7 +530,7 @@ body.star-gated .main,body.star-gated nav,body.star-gated #star-nav,body.star-ga
 .star27-metric{min-width:0;border-right:1px solid var(--border);padding-right:4px;display:flex;flex-direction:column;gap:9px}
 .star27-metric:nth-child(3){border:0}.star27-metric span{font:9px 'Space Mono',monospace;color:var(--muted)}.star27-metric b{font-size:clamp(16px,2.5vw,29px);font-weight:500;letter-spacing:-.055em;overflow-wrap:anywhere}#revenue-card43{color:var(--blue);cursor:pointer;grid-column:auto!important;order:initial!important}
 .star27-revenue-note{grid-column:1/-1;color:var(--muted);font-size:11px;margin-top:6px}
-#panel-today .star27-stats.stats-grid{margin-top:9px;margin-bottom:0;grid-template-columns:repeat(2,1fr)!important;gap:9px}.star27-stats .stat-card{padding:11px 13px;border-radius:10px}.star27-stats .stat-num{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:500}.star27-stats .stat-lbl{font-size:9px;letter-spacing:.02em}
+#panel-today .star27-stats.stats-grid{margin-top:9px;margin-bottom:0;grid-template-columns:repeat(2,1fr)!important;gap:9px}.star27-stats .stat-card{padding:11px 13px;border-radius:10px}.star27-stats .stat-num{font-family:var(--star-sans);font-size:24px;font-weight:500}.star27-stats .stat-lbl{font-size:9px;letter-spacing:.02em}
 #anchor-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.anchor{border-radius:9px;padding:10px;gap:8px;align-items:center}.anchor-name{font-size:13px}.anchor-sub{display:none}.anchor-check{width:30px;height:30px;flex-shrink:0;font-size:12px}.anchor-check.done{background:var(--yellow);color:#252421}
 .star27-brief{background:#22272c;border:1px solid #36424b;border-radius:12px;margin-top:24px;padding:15px 17px;color:var(--text)}
 .star27-brief summary{list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer}.star27-brief summary::-webkit-details-marker{display:none}.star27-brief-icon{font-size:28px;color:var(--blue)}
@@ -547,7 +547,38 @@ body.star-gated .main,body.star-gated nav,body.star-gated #star-nav,body.star-ga
 @media(max-width:760px){.star27-top .star27-kicker{display:none}.star27-brand{font-size:25px}.star27-brand span{font-size:29px}.star27-heading.os-hero{padding:21px 0 19px!important;gap:8px}.star27-heading .os-day{font-size:clamp(28px,8.9vw,58px)}.star27-heading .os-date b{font-size:clamp(20px,5.8vw,34px)}.star27-heading .star27-kicker{font-size:8px}.star27-greeting{font-size:12px}.star27-primary.primary-card{padding:20px 17px!important}.star27-primary:after{font-size:165px;top:-34px;right:-14px}.star27-primary .primary-title{font-size:clamp(25px,7vw,35px)!important;max-width:96%}.star27-primary .focus-row{gap:8px}.star27-columns,.star27-projects{grid-template-columns:1fr;gap:8px}.star27-columns .star27-section{margin-top:20px}.star27-section h2{font-size:19px}.star27-project{padding:15px}.star27-metric b{font-size:25px}#anchor-list{grid-template-columns:repeat(2,minmax(0,1fr))}.star27-fold summary span{font-size:10px}.star27-top{padding:15px 0 11px}.star27-section{margin-top:21px}}
 @media(min-width:1000px){#star-nav:before{content:'✳ STAR.';position:absolute;top:25px;left:20px;font:600 24px 'Space Grotesk',sans-serif;letter-spacing:-.06em;color:var(--yellow)}}
 
-</style></head>
+</style>
+<style>
+/* STAR 2027 visual refinement 02 — user desktop feedback */
+:root{--star-sans:'Space Grotesk',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;--star-mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace}
+body,button,input,textarea,select{font-family:var(--star-sans)}
+/* Override the legacy desktop max-width, not just width. */
+.main{max-width:none!important;width:100%!important}
+#panel-today{max-width:none!important;width:100%!important;margin:0!important}
+.panel{max-width:none!important}
+.week-num42,.star27-heading .os-day,.ninety-hero-title,.ninety-big,.sheet-title42{font-family:var(--star-sans)!important;font-weight:500!important;letter-spacing:-.065em!important}
+.week-num42{font-size:clamp(44px,6.5vw,82px)!important;line-height:1!important}
+.week-range42,.timeline-time42,.commit-time42,.q-label,.outcome-dow,.outcome-proj,.label42,.stat-lbl,.add-commit42,.park-tag,.mini43 span,.week-arrow42,.star27-kicker,.star27-sync{font-family:var(--star-mono)!important}
+.week-range42{font-size:12px;letter-spacing:.1em}
+.outcome-dow{font-size:13px}.outcome-text{font-family:var(--star-sans);font-size:18px}
+#star-nav button{color:#a2a2a8}
+#star-nav button[style*="90, 85, 80"],#star-nav button[style*="#5A5550"]{color:#a2a2a8!important}
+@media(min-width:1000px){
+ .main{margin-left:195px!important;width:calc(100% - 195px)!important;max-width:none!important;padding:0 32px 45px!important}
+ #panel-today{max-width:none!important;width:100%!important}
+ .star27-top .star27-brand{display:none!important}
+ .star27-top{padding:22px 0 15px;justify-content:space-between}
+ .star27-top .star27-kicker{font-size:11px}
+ .star27-columns{grid-template-columns:1.15fr 1fr;gap:20px}
+ .star27-projects{gap:16px}
+ #outcome-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #outcome-days .outcome-day{margin:0;min-width:0}
+ .week-intro{margin-top:24px}
+}
+@media(min-width:1550px){#outcome-days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:999px){.main{margin-left:0!important;width:100%!important;max-width:none!important}.panel{width:100%}}
+</style>
+</head>
 <body class="star-gated">
 <div id="star-auth-gate" class="star27-auth" aria-live="polite">
   <div class="star27-auth-inner">
@@ -606,12 +637,12 @@ body.star-gated .main,body.star-gated nav,body.star-gated #star-nav,body.star-ga
   <!-- NOTES -->
   <div class="panel" id="panel-notes">
     <div style="margin:1rem 0 0.75rem;display:flex;align-items:center;gap:10px">
-      <span style="font-family:monospace;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:-0.01em;color:#F0EDE8">Notes</span>
-      <span style="font-family:monospace;font-size:10px;color:#5A5550;flex:1;text-align:right" id="notes-count">0 notes</span>
+      <span style="font-family:var(--star-mono);font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:-0.01em;color:#F0EDE8">Notes</span>
+      <span style="font-family:var(--star-mono);font-size:10px;color:#5A5550;flex:1;text-align:right" id="notes-count">0 notes</span>
     </div>
     <div style="background:#1E1E1E;border-radius:16px;padding:16px;margin-bottom:1rem">
-      <textarea id="note-input" rows="4" placeholder="What's on your mind..." style="width:100%;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;font-family:'Space Grotesk',sans-serif;font-size:14px;background:#272727;color:#F0EDE8;resize:none;line-height:1.6;margin-bottom:10px"></textarea>
-      <button onclick="saveNote()" style="padding:10px 20px;background:#F0EDE8;color:#111;border:none;border-radius:100px;cursor:pointer;font-family:monospace;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">Save note</button>
+      <textarea id="note-input" rows="4" placeholder="What's on your mind..." style="width:100%;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;font-family:var(--star-sans);font-size:14px;background:#272727;color:#F0EDE8;resize:none;line-height:1.6;margin-bottom:10px"></textarea>
+      <button onclick="saveNote()" style="padding:10px 20px;background:#F0EDE8;color:#111;border:none;border-radius:100px;cursor:pointer;font-family:var(--star-mono);font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">Save note</button>
     </div>
     <div id="notes-list"></div>
   </div>
@@ -627,42 +658,42 @@ body.star-gated .main,body.star-gated nav,body.star-gated #star-nav,body.star-ga
   <!-- SETTINGS -->
   <div class="panel" id="panel-settings"><div class="os-kicker">STAR account</div><div id="star-account-settings"></div>
     <div style="margin:1rem 0 0.75rem;display:flex;align-items:center;gap:10px">
-      <span style="font-family:monospace;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:-0.01em;color:#F0EDE8">Schedule</span>
-      <span style="font-family:monospace;font-size:10px;color:#5A5550;flex:1;text-align:right">Default template</span>
+      <span style="font-family:var(--star-mono);font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:-0.01em;color:#F0EDE8">Schedule</span>
+      <span style="font-family:var(--star-mono);font-size:10px;color:#5A5550;flex:1;text-align:right">Default template</span>
     </div>
 
     <div style="background:#1E1E1E;border-radius:16px;padding:16px;margin-bottom:1rem" id="supabase-setup">
-      <div style="font-family:monospace;font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#69A2D7;margin-bottom:10px">☁ Cloud Storage</div>
-      <div style="font-family:monospace;font-size:10px;color:#5A5550;margin-bottom:12px;line-height:1.6" id="cloud-status-msg">Not connected. Enter your Supabase keys to sync across all devices.</div>
-      <input id="sb-url-input" placeholder="Supabase Project URL" style="width:100%;background:#272727;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:9px 12px;font-family:monospace;font-size:11px;color:#F0EDE8;margin-bottom:8px">
-      <input id="sb-key-input" placeholder="Supabase anon public key" style="width:100%;background:#272727;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:9px 12px;font-family:monospace;font-size:11px;color:#F0EDE8;margin-bottom:10px">
+      <div style="font-family:var(--star-mono);font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#69A2D7;margin-bottom:10px">☁ Cloud Storage</div>
+      <div style="font-family:var(--star-mono);font-size:10px;color:#5A5550;margin-bottom:12px;line-height:1.6" id="cloud-status-msg">Not connected. Enter your Supabase keys to sync across all devices.</div>
+      <input id="sb-url-input" placeholder="Supabase Project URL" style="width:100%;background:#272727;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:9px 12px;font-family:var(--star-mono);font-size:11px;color:#F0EDE8;margin-bottom:8px">
+      <input id="sb-key-input" placeholder="Supabase anon public key" style="width:100%;background:#272727;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:9px 12px;font-family:var(--star-mono);font-size:11px;color:#F0EDE8;margin-bottom:10px">
       <div style="display:flex;gap:8px">
-        <button onclick="connectSupabase()" style="padding:9px 18px;background:#69A2D7;color:#111;border:none;border-radius:100px;cursor:pointer;font-family:monospace;font-size:10px;font-weight:700;letter-spacing:0.08em">Connect</button>
-        <button id="sync-cloud-btn46" onclick="manualPull47()" style="padding:9px 14px;background:none;color:#DCCE73;border:1px solid rgba(255,255,255,0.14);border-radius:100px;cursor:pointer;font-family:monospace;font-size:10px;letter-spacing:0.08em">PULL FROM CLOUD</button><button id="push-cloud-btn47" onclick="manualPush47()" style="padding:9px 14px;background:none;color:#69D7B0;border:1px solid rgba(255,255,255,0.14);border-radius:100px;cursor:pointer;font-family:monospace;font-size:10px;letter-spacing:0.08em">PUSH THIS DEVICE</button>
+        <button onclick="connectSupabase()" style="padding:9px 18px;background:#69A2D7;color:#111;border:none;border-radius:100px;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;letter-spacing:0.08em">Connect</button>
+        <button id="sync-cloud-btn46" onclick="manualPull47()" style="padding:9px 14px;background:none;color:#DCCE73;border:1px solid rgba(255,255,255,0.14);border-radius:100px;cursor:pointer;font-family:var(--star-mono);font-size:10px;letter-spacing:0.08em">PULL FROM CLOUD</button><button id="push-cloud-btn47" onclick="manualPush47()" style="padding:9px 14px;background:none;color:#69D7B0;border:1px solid rgba(255,255,255,0.14);border-radius:100px;cursor:pointer;font-family:var(--star-mono);font-size:10px;letter-spacing:0.08em">PUSH THIS DEVICE</button>
       </div>
     </div>
 
     <div style="background:#1E1E1E;border-radius:16px;padding:16px;margin-bottom:1rem">
-      <div style="font-family:monospace;font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#5A5570;margin-bottom:12px">Select day to edit</div>
+      <div style="font-family:var(--star-mono);font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#5A5570;margin-bottom:12px">Select day to edit</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap" id="day-selector">
-        <button onclick="selectDay('mon')" id="ds-mon" style="padding:7px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:none;cursor:pointer;font-family:monospace;font-size:10px;font-weight:700;color:#5A5550;letter-spacing:0.06em">MON</button>
-        <button onclick="selectDay('tue')" id="ds-tue" style="padding:7px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:none;cursor:pointer;font-family:monospace;font-size:10px;font-weight:700;color:#5A5550;letter-spacing:0.06em">TUE</button>
-        <button onclick="selectDay('wed')" id="ds-wed" style="padding:7px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:none;cursor:pointer;font-family:monospace;font-size:10px;font-weight:700;color:#5A5550;letter-spacing:0.06em">WED</button>
-        <button onclick="selectDay('thu')" id="ds-thu" style="padding:7px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:none;cursor:pointer;font-family:monospace;font-size:10px;font-weight:700;color:#5A5550;letter-spacing:0.06em">THU</button>
-        <button onclick="selectDay('fri')" id="ds-fri" style="padding:7px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:none;cursor:pointer;font-family:monospace;font-size:10px;font-weight:700;color:#5A5550;letter-spacing:0.06em">FRI</button>
-        <button onclick="selectDay('sat')" id="ds-sat" style="padding:7px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:none;cursor:pointer;font-family:monospace;font-size:10px;font-weight:700;color:#5A5550;letter-spacing:0.06em">SAT</button>
-        <button onclick="selectDay('sun')" id="ds-sun" style="padding:7px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:none;cursor:pointer;font-family:monospace;font-size:10px;font-weight:700;color:#5A5550;letter-spacing:0.06em">SUN</button>
+        <button onclick="selectDay('mon')" id="ds-mon" style="padding:7px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:none;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;color:#5A5550;letter-spacing:0.06em">MON</button>
+        <button onclick="selectDay('tue')" id="ds-tue" style="padding:7px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:none;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;color:#5A5550;letter-spacing:0.06em">TUE</button>
+        <button onclick="selectDay('wed')" id="ds-wed" style="padding:7px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:none;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;color:#5A5550;letter-spacing:0.06em">WED</button>
+        <button onclick="selectDay('thu')" id="ds-thu" style="padding:7px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:none;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;color:#5A5550;letter-spacing:0.06em">THU</button>
+        <button onclick="selectDay('fri')" id="ds-fri" style="padding:7px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:none;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;color:#5A5550;letter-spacing:0.06em">FRI</button>
+        <button onclick="selectDay('sat')" id="ds-sat" style="padding:7px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:none;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;color:#5A5550;letter-spacing:0.06em">SAT</button>
+        <button onclick="selectDay('sun')" id="ds-sun" style="padding:7px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:none;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;color:#5A5550;letter-spacing:0.06em">SUN</button>
       </div>
     </div>
 
     <div id="day-editor" style="display:none">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-        <span style="font-family:monospace;font-size:11px;font-weight:700;color:#F0EDE8;text-transform:uppercase;letter-spacing:0.08em" id="editing-day-label">Monday</span>
-        <button onclick="addTask()" style="padding:7px 14px;background:#DCCE73;color:#111;border:none;border-radius:100px;cursor:pointer;font-family:monospace;font-size:10px;font-weight:700;letter-spacing:0.08em">+ Add task</button>
+        <span style="font-family:var(--star-mono);font-size:11px;font-weight:700;color:#F0EDE8;text-transform:uppercase;letter-spacing:0.08em" id="editing-day-label">Monday</span>
+        <button onclick="addTask()" style="padding:7px 14px;background:#DCCE73;color:#111;border:none;border-radius:100px;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;letter-spacing:0.08em">+ Add task</button>
       </div>
       <div id="task-editor-list"></div>
-      <button onclick="saveBaseSchedule()" style="width:100%;margin-top:12px;padding:12px;background:#F0EDE8;color:#111;border:none;border-radius:100px;cursor:pointer;font-family:monospace;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">Save to base schedule</button>
-      <div style="font-family:monospace;font-size:9px;color:#5A5550;text-align:center;margin-top:8px">Changes apply to all future weeks</div>
+      <button onclick="saveBaseSchedule()" style="width:100%;margin-top:12px;padding:12px;background:#F0EDE8;color:#111;border:none;border-radius:100px;cursor:pointer;font-family:var(--star-mono);font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">Save to base schedule</button>
+      <div style="font-family:var(--star-mono);font-size:9px;color:#5A5550;text-align:center;margin-top:8px">Changes apply to all future weeks</div>
     </div>
   </div>
 
@@ -678,19 +709,19 @@ body.star-gated .main,body.star-gated nav,body.star-gated #star-nav,body.star-ga
 
 
 <div id="star-nav" class="bottom-nav" role="navigation" aria-label="STAR navigation" style="position:fixed;bottom:0;left:0;right:0;display:flex;flex-direction:row;background:#1E1E1E;border-top:1px solid rgba(255,255,255,0.08);z-index:9999;padding-bottom:env(safe-area-inset-bottom,0)">
-  <button id="nb-today" onclick="showPanel('today',this)" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;border:none;background:none;cursor:pointer;font-family:monospace;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#DCCE73;min-height:60px">
+  <button id="nb-today" onclick="showPanel('today',this)" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;border:none;background:none;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#DCCE73;min-height:60px">
     <span style="font-size:18px;line-height:1">◎</span>Today
   </button>
-  <button id="nb-week" onclick="showPanel('week',this)" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;border:none;background:none;cursor:pointer;font-family:monospace;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#5A5550;min-height:60px">
+  <button id="nb-week" onclick="showPanel('week',this)" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;border:none;background:none;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#5A5550;min-height:60px">
     <span style="font-size:18px;line-height:1">▦</span>Week
   </button>
-  <button id="nb-ninety" onclick="showPanel('ninety',this)" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;border:none;background:none;cursor:pointer;font-family:monospace;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#5A5550;min-height:60px">
+  <button id="nb-ninety" onclick="showPanel('ninety',this)" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;border:none;background:none;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#5A5550;min-height:60px">
     <span style="font-size:18px;line-height:1">⊞</span>90 Days
   </button>
-  <button id="nb-notes" onclick="showPanel('notes',this)" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;border:none;background:none;cursor:pointer;font-family:monospace;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#5A5550;min-height:60px">
+  <button id="nb-notes" onclick="showPanel('notes',this)" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;border:none;background:none;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#5A5550;min-height:60px">
     <span style="font-size:18px;line-height:1">✎</span>Notes
   </button>
-  <button id="nb-settings" onclick="showPanel('settings',this)" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;border:none;background:none;cursor:pointer;font-family:monospace;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#5A5550;min-height:60px">
+  <button id="nb-settings" onclick="showPanel('settings',this)" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;border:none;background:none;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#5A5550;min-height:60px">
     <span style="font-size:18px;line-height:1">⚙</span>Schedule
   </button>
 </div>
@@ -1067,7 +1098,7 @@ function showDayDetail(n,date){
   document.getElementById('detail-body').innerHTML=tasks.map(t=>{
     const cat=CATS[t.cat]||{ic:'·',cls:'ic-gray'};
     const catColor=CAT_COLOR[t.cat]||'var(--muted)';
-    return `<div class="detail-task"><span class="detail-time">${t.time}</span><div class="detail-icon ${cat.cls}">${cat.ic}</div><div class="detail-desc"><span style="color:${catColor};font-family:monospace;font-size:9px;font-weight:700;letter-spacing:0.06em;display:block;margin-bottom:2px">${t.cat}</span>${t.desc}</div></div>`;
+    return `<div class="detail-task"><span class="detail-time">${t.time}</span><div class="detail-icon ${cat.cls}">${cat.ic}</div><div class="detail-desc"><span style="color:${catColor};font-family:var(--star-mono);font-size:9px;font-weight:700;letter-spacing:0.06em;display:block;margin-bottom:2px">${t.cat}</span>${t.desc}</div></div>`;
   }).join('');
   const dc=document.getElementById('detail-card');dc.style.display='block';
   dc.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -1226,13 +1257,13 @@ function renderTaskEditor() {
   list.innerHTML = tasks.map((t,i) => `
     <div style="background:#1E1E1E;border-radius:12px;padding:12px;margin-bottom:6px">
       <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
-        <input value="${t.time}" onchange="updateTask(${i},'time',this.value)" style="width:80px;background:#272727;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:6px 8px;font-family:monospace;font-size:11px;color:#F0EDE8">
-        <select onchange="updateTask(${i},'cat',this.value)" style="flex:1;background:#272727;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:6px 8px;font-family:monospace;font-size:10px;color:#F0EDE8">
+        <input value="${t.time}" onchange="updateTask(${i},'time',this.value)" style="width:80px;background:#272727;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:6px 8px;font-family:var(--star-mono);font-size:11px;color:#F0EDE8">
+        <select onchange="updateTask(${i},'cat',this.value)" style="flex:1;background:#272727;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:6px 8px;font-family:var(--star-mono);font-size:10px;color:#F0EDE8">
           ${CAT_OPTIONS.map(c=>`<option value="${c}" ${c===t.cat?'selected':''}>${c}</option>`).join('')}
         </select>
         <button onclick="removeTask(${i})" style="background:none;border:none;cursor:pointer;color:#5A5550;font-size:18px;padding:0 4px">×</button>
       </div>
-      <input value="${t.desc}" onchange="updateTask(${i},'desc',this.value)" placeholder="Task description" style="width:100%;background:#272727;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:6px 10px;font-family:'Space Grotesk',sans-serif;font-size:13px;color:#F0EDE8">
+      <input value="${t.desc}" onchange="updateTask(${i},'desc',this.value)" placeholder="Task description" style="width:100%;background:#272727;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:6px 10px;font-family:var(--star-sans);font-size:13px;color:#F0EDE8">
     </div>
   `).join('');
 }
@@ -1358,14 +1389,14 @@ function renderNotes() {
   const list = document.getElementById('notes-list');
   if (!list) return;
   if (notes.length === 0) {
-    list.innerHTML = '<div style="font-family:Space Mono,monospace;font-size:11px;color:#5A5550;text-align:center;padding:2rem 0">No notes yet. Write something.</div>';
+    list.innerHTML = '<div style="font-family:var(--star-mono);font-size:11px;color:#5A5550;text-align:center;padding:2rem 0">No notes yet. Write something.</div>';
     return;
   }
   list.innerHTML = notes.map(n => `
     <div style="background:#1E1E1E;border-radius:14px;padding:16px;margin-bottom:8px">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-        <span style="font-family:monospace;font-size:9px;font-weight:700;background:#2A2710;color:#DCCE73;padding:3px 8px;border-radius:100px">DAY ${n.dayNum||'?'}</span>
-        <span style="font-family:monospace;font-size:9px;color:#5A5550;flex:1">${n.date} · ${n.time}</span>
+        <span style="font-family:var(--star-mono);font-size:9px;font-weight:700;background:#2A2710;color:#DCCE73;padding:3px 8px;border-radius:100px">DAY ${n.dayNum||'?'}</span>
+        <span style="font-family:var(--star-mono);font-size:9px;color:#5A5550;flex:1">${n.date} · ${n.time}</span>
         <button onclick="deleteNote(${n.id})" style="background:none;border:none;cursor:pointer;font-size:14px;color:#5A5550;padding:0 4px" title="Delete">×</button>
       </div>
       <div style="font-size:14px;color:#F0EDE8;line-height:1.6;white-space:pre-wrap">${n.text}</div>
@@ -1456,10 +1487,10 @@ function closeCapture42(){document.getElementById('capture-modal42').classList.r
 function setCaptureType42(t,b){captureType42=t;document.querySelectorAll('#capture-seg42 button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderCaptureFields42()}
 function renderCaptureFields42(){const f=document.getElementById('capture-fields42');if(captureType42==='commitment'){const today=captureDate42||date42(new Date());f.innerHTML=`<label class="label42">What</label><input class="field42" id="cap-title42" placeholder="Kojo call, doctor, send proposal…"><div class="row42"><label><span class="label42">Date</span><input class="field42" id="cap-date42" type="date" value="${today}"></label><label><span class="label42">Time optional</span><input class="field42" id="cap-time42" type="time"></label></div><label class="label42">Category</label><input class="field42" id="cap-cat42" placeholder="Meeting, Family, Admin…" value="COMMITMENT">`}else if(captureType42==='idea'){f.innerHTML='<label class="label42">Idea</label><textarea class="field42" id="cap-text42" rows="4" placeholder="Capture it. Don’t reorganize the week for it."></textarea>'}else{f.innerHTML='<label class="label42">Note</label><textarea class="field42" id="cap-text42" rows="5" placeholder="What’s on your mind?"></textarea>'}}
 function saveCapture42(){if(captureType42==='commitment'){const t=document.getElementById('cap-title42').value.trim(),d=document.getElementById('cap-date42').value;if(!t||!d)return;addCommitment42(d,t,document.getElementById('cap-time42').value,document.getElementById('cap-cat42').value||'COMMITMENT')}else if(captureType42==='idea'){const t=document.getElementById('cap-text42').value.trim();if(!t)return;os.ideas.unshift({text:t,date:osDate()});saveOS()}else{const t=document.getElementById('cap-text42').value.trim();if(!t)return;const notes=loadNotes();notes.unshift({id:Date.now(),text:t,date:new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}),time:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),dayNum:dayNum(new Date())});localStorage.setItem('ar_notes_v1',JSON.stringify(notes));if(sb)cloudSave('ar_notes_v1',notes)}closeCapture42();renderOS42()}
-function renderOutcomeDays42(){const c=document.getElementById('outcome-days');if(!c)return;const i=selectedWeekIndex42(),start=weekStart42(i),w=ensureWeek42(i);c.innerHTML='';['mon','tue','wed','thu','fri','sat','sun'].forEach((dow,j)=>{const d=new Date(start);d.setDate(start.getDate()+j);const ds=date42(d),o=w.outcomes[dow],cs=commitmentsFor42(ds);c.innerHTML+=`<div class="outcome-day"><div class="outcome-top"><div class="outcome-dow">${dow.toUpperCase()}</div><div class="outcome-proj">${o.project}</div><div style="margin-left:auto;font-family:Space Mono;font-size:8px;color:var(--muted)">${d.toLocaleDateString('en-US',{month:'numeric',day:'numeric'})}</div></div><div class="outcome-text">${o.title}</div><textarea class="outcome-edit" rows="2" onchange="saveOutcome42('${dow}','title',this.value)">${o.title}</textarea><input class="outcome-edit" value="${o.done.replace(/"/g,'&quot;')}" onchange="saveOutcome42('${dow}','done',this.value)"><div class="commit-list42">${cs.map(x=>`<div class="commit42"><div class="commit-time42">${x.time?formatTime42(x.time):'ANYTIME'}</div><div class="commit-title42">${esc42(x.title)}</div><button class="commit-del42" onclick="delCommitment42(${x.id})">×</button></div>`).join('')}</div><button class="add-commit42" onclick="openCommitment42('${ds}')">+ Add commitment</button></div>`});}
+function renderOutcomeDays42(){const c=document.getElementById('outcome-days');if(!c)return;const i=selectedWeekIndex42(),start=weekStart42(i),w=ensureWeek42(i);c.innerHTML='';['mon','tue','wed','thu','fri','sat','sun'].forEach((dow,j)=>{const d=new Date(start);d.setDate(start.getDate()+j);const ds=date42(d),o=w.outcomes[dow],cs=commitmentsFor42(ds);c.innerHTML+=`<div class="outcome-day"><div class="outcome-top"><div class="outcome-dow">${dow.toUpperCase()}</div><div class="outcome-proj">${o.project}</div><div style="margin-left:auto;font-family:var(--star-mono);font-size:8px;color:var(--muted)">${d.toLocaleDateString('en-US',{month:'numeric',day:'numeric'})}</div></div><div class="outcome-text">${o.title}</div><textarea class="outcome-edit" rows="2" onchange="saveOutcome42('${dow}','title',this.value)">${o.title}</textarea><input class="outcome-edit" value="${o.done.replace(/"/g,'&quot;')}" onchange="saveOutcome42('${dow}','done',this.value)"><div class="commit-list42">${cs.map(x=>`<div class="commit42"><div class="commit-time42">${x.time?formatTime42(x.time):'ANYTIME'}</div><div class="commit-title42">${esc42(x.title)}</div><button class="commit-del42" onclick="delCommitment42(${x.id})">×</button></div>`).join('')}</div><button class="add-commit42" onclick="openCommitment42('${ds}')">+ Add commitment</button></div>`});}
 function esc42(x){return String(x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
 function formatTime42(t){if(!t)return'';let[h,m]=t.split(':').map(Number),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap}
-function renderToday42(){const t=document.getElementById('today-timeline42');if(!t)return;const now=new Date(),ds=date42(now),cs=commitmentsFor42(ds);t.innerHTML=cs.length?cs.map(c=>`<div class="timeline-item42"><div class="timeline-time42">${c.time?formatTime42(c.time):'ANYTIME'}</div><div class="timeline-title42">${esc42(c.title)}</div></div>`).join(''):'<button type="button" onclick="openCommitment42(date42(new Date()))" style="font:inherit;font-size:12px;color:var(--muted);padding:4px 2px 12px;border:0;background:none;cursor:pointer;text-align:left">No commitments today. <span style="color:var(--yellow);font-family:monospace;text-transform:uppercase;letter-spacing:.08em">+ Add commitment</span></button>';const nx=document.getElementById('next42');let tomorrow=new Date(now);tomorrow.setDate(now.getDate()+1);const po=outcomeForDate42(tomorrow),nc=commitmentsFor42(date42(tomorrow))[0];nx.innerHTML=`<div class="next-k42">Next · ${DAY_NAMES[tomorrow.getDay()]}</div><div class="next-t42">${po.title}</div><div class="next-s42">${po.project}${nc?' · Next commitment: '+(nc.time?formatTime42(nc.time)+' ':'')+esc42(nc.title):''}</div>`}
+function renderToday42(){const t=document.getElementById('today-timeline42');if(!t)return;const now=new Date(),ds=date42(now),cs=commitmentsFor42(ds);t.innerHTML=cs.length?cs.map(c=>`<div class="timeline-item42"><div class="timeline-time42">${c.time?formatTime42(c.time):'ANYTIME'}</div><div class="timeline-title42">${esc42(c.title)}</div></div>`).join(''):'<button type="button" onclick="openCommitment42(date42(new Date()))" style="font:inherit;font-size:12px;color:var(--muted);padding:4px 2px 12px;border:0;background:none;cursor:pointer;text-align:left">No commitments today. <span style="color:var(--yellow);font-family:var(--star-mono);text-transform:uppercase;letter-spacing:.08em">+ Add commitment</span></button>';const nx=document.getElementById('next42');let tomorrow=new Date(now);tomorrow.setDate(now.getDate()+1);const po=outcomeForDate42(tomorrow),nc=commitmentsFor42(date42(tomorrow))[0];nx.innerHTML=`<div class="next-k42">Next · ${DAY_NAMES[tomorrow.getDay()]}</div><div class="next-t42">${po.title}</div><div class="next-s42">${po.project}${nc?' · Next commitment: '+(nc.time?formatTime42(nc.time)+' ':'')+esc42(nc.title):''}</div>`}
 function openWeekFromStat43(){const b=document.getElementById('nb-week');showPanel('week',b);window.scrollTo({top:0,behavior:'smooth'})}
 function openSundayReview(){const i=selectedWeekIndex42(),prev=Math.max(0,i-1),prevStart=weekStart42(prev),dates=[0,1,2,3,4].map(j=>{const d=new Date(prevStart);d.setDate(prevStart.getDate()+j);return d}),done=dates.filter(d=>os.primaryDone[date42(d)]).length;document.getElementById('review-body42').innerHTML=`<div class="review-grid42"><div class="review-stat42"><b>${done}/5</b><span>Last week outcomes</span></div><div class="review-stat42"><b>${money(os.revenue.collected)}</b><span>90-day collected</span></div></div><label class="label42">What worked?</label><textarea class="field42" id="review-worked42" rows="2"></textarea><label class="label42">What drifted?</label><textarea class="field42" id="review-drift42" rows="2"></textarea><label class="label42">What changes next week?</label><textarea class="field42" id="review-change42" rows="2"></textarea><div style="font-size:11px;color:var(--muted);line-height:1.5;margin:8px 0 14px">Review the five primary outcomes behind this sheet before locking. Locking does not make the plan sacred; it makes changes visible.</div>`;document.getElementById('review-modal42').classList.add('open')}
 function closeReview42(){document.getElementById('review-modal42').classList.remove('open')}
@@ -1499,7 +1530,7 @@ function setCloseOutcome43(v){document.getElementById('close-day-modal43').datas
 function saveCloseDay43(){const modal=document.getElementById('close-day-modal43'),ds=modal.dataset.date||date42(new Date()),yes=modal.dataset.outcome==='yes';os.primaryDone[ds]=yes;os42.dayClosures[ds]={closed:true,achieved:yes,carry:document.getElementById('close-carry43').value.trim(),closedAt:new Date().toISOString()};saveOS();save42();closeModal43('close-day-modal43')}
 
 // Override v4.2 renderers with operational v4.3 versions.
-renderOutcomeDays42=function(){const c=document.getElementById('outcome-days');if(!c)return;const i=selectedWeekIndex42(),start=weekStart42(i),w=ensureWeek42(i);c.innerHTML='';['mon','tue','wed','thu','fri','sat','sun'].forEach((dow,j)=>{const d=new Date(start);d.setDate(start.getDate()+j);const ds=date42(d),o=w.outcomes[dow],cs=commitmentsFor42(ds);c.innerHTML+=`<div class="outcome-day"><div class="outcome-top"><div class="outcome-dow">${dow.toUpperCase()}</div><div class="outcome-proj">${o.project}</div><div style="margin-left:auto;font-family:Space Mono;font-size:8px;color:var(--muted)">${d.toLocaleDateString('en-US',{month:'numeric',day:'numeric'})}</div></div><div class="outcome-text">${o.title}</div><textarea class="outcome-edit" rows="2" onchange="saveOutcome42('${dow}','title',this.value)">${o.title}</textarea><textarea class="outcome-edit" rows="2" onchange="saveOutcome42('${dow}','done',this.value)" aria-label="Done means">${o.done}</textarea><div class="commit-list42">${cs.map(x=>`<div class="commit42 ${x.completed?'done43':''}"><button class="check43 ${x.completed?'done':''}" onclick="toggleCommit43('${x.id}')">✓</button><div class="commit-time42">${x.time?formatTime42(x.time):'ANYTIME'}</div><div class="commit-title42">${esc42(x.title)}</div><div class="commit-actions43"><button class="icon-btn43" onclick="openEditCommit43('${x.id}')">•••</button></div></div>`).join('')}</div><button class="add-commit42" onclick="openCommitment42('${ds}')">+ Add item</button></div>`})};
+renderOutcomeDays42=function(){const c=document.getElementById('outcome-days');if(!c)return;const i=selectedWeekIndex42(),start=weekStart42(i),w=ensureWeek42(i);c.innerHTML='';['mon','tue','wed','thu','fri','sat','sun'].forEach((dow,j)=>{const d=new Date(start);d.setDate(start.getDate()+j);const ds=date42(d),o=w.outcomes[dow],cs=commitmentsFor42(ds);c.innerHTML+=`<div class="outcome-day"><div class="outcome-top"><div class="outcome-dow">${dow.toUpperCase()}</div><div class="outcome-proj">${o.project}</div><div style="margin-left:auto;font-family:var(--star-mono);font-size:8px;color:var(--muted)">${d.toLocaleDateString('en-US',{month:'numeric',day:'numeric'})}</div></div><div class="outcome-text">${o.title}</div><textarea class="outcome-edit" rows="2" onchange="saveOutcome42('${dow}','title',this.value)">${o.title}</textarea><textarea class="outcome-edit" rows="2" onchange="saveOutcome42('${dow}','done',this.value)" aria-label="Done means">${o.done}</textarea><div class="commit-list42">${cs.map(x=>`<div class="commit42 ${x.completed?'done43':''}"><button class="check43 ${x.completed?'done':''}" onclick="toggleCommit43('${x.id}')">✓</button><div class="commit-time42">${x.time?formatTime42(x.time):'ANYTIME'}</div><div class="commit-title42">${esc42(x.title)}</div><div class="commit-actions43"><button class="icon-btn43" onclick="openEditCommit43('${x.id}')">•••</button></div></div>`).join('')}</div><button class="add-commit42" onclick="openCommitment42('${ds}')">+ Add item</button></div>`})};
 
 renderToday42=function(){const t=document.getElementById('today-timeline42');if(!t)return;const now=new Date(),ds=date42(now),cs=commitmentsFor42(ds),old=unfinishedBeforeToday43();let html='';const row=c=>`<div class="timeline-item42 ${c.completed?'done43':''}"><button class="check43 ${c.completed?'done':''}" onclick="toggleCommit43('${c.id}')">✓</button><div class="timeline-time42">${c.time?formatTime42(c.time):'ANYTIME'}</div><div class="timeline-title42">${esc42(c.title)}</div><button class="icon-btn43" onclick="openEditCommit43('${c.id}')">•••</button></div>`;const open=cs.filter(c=>!c.completed),done=cs.filter(c=>c.completed);html+=open.length?open.map(row).join(''):'<div style="font-size:12px;color:var(--muted);padding:4px 2px 8px">No unfinished commitments today.</div>';if(done.length)html+=`<details class="carry43"><summary class="carry-label43">${done.length} completed · View</summary>${done.map(row).join('')}</details>`;html+=`<button class="add-commit42" type="button" onclick="openCommitment42('${ds}')">+ Add commitment</button>`;if(old.length){const latest=old[0].date;const ld=new Date(latest+'T12:00:00');const label=ld.toLocaleDateString('en-US',{weekday:'long'});html+=`<details class="carry43" style="margin-top:10px"><summary class="carry-label43" style="cursor:pointer;margin:0">${old.length} unfinished from ${label} / earlier · Review</summary><div style="margin-top:8px">${old.map(c=>`<div class="carry-row43"><span>${esc42(c.title)} · ${c.date}</span><button class="carry-btn43" onclick="carryForward43('${c.id}')">Carry forward</button><button class="icon-btn43" onclick="dismissCarry43('${c.id}')">×</button></div>`).join('')}</div></details>`}t.innerHTML=html;const nx=document.getElementById('next42');let tomorrow=new Date(now);tomorrow.setDate(now.getDate()+1);const po=outcomeForDate42(tomorrow),nc=commitmentsFor42(date42(tomorrow)).find(x=>!x.completed);nx.innerHTML=`<div class="next-k42">Next · ${DAY_NAMES[tomorrow.getDay()]}</div><div class="next-t42">${po.title}</div><div class="next-s42">${po.project}${nc?' · Next item: '+(nc.time?formatTime42(nc.time)+' ':'')+esc42(nc.title):''}</div>`;const b=document.getElementById('close-day43');if(b){const closed=os42.dayClosures[ds]?.closed;b.textContent=closed?'Day closed ✓':'Close day';b.classList.toggle('closed',!!closed)}};
 
