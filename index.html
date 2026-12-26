@@ -509,7 +509,7 @@ body.star-gated .main,body.star-gated nav,body.star-gated #star-nav,body.star-ga
 .star27-heading .os-date span{display:block;color:var(--muted);font:10px 'Space Mono',monospace;letter-spacing:.06em;margin-top:6px}
 .star27-greeting{color:var(--muted);font-size:15px}
 .star27-primary.primary-card{position:relative;overflow:hidden;border-radius:14px!important;background:var(--yellow)!important;color:#29291f!important;border:0!important;box-shadow:none!important;margin:0!important;padding:22px 25px!important}
-.star27-primary:after{content:'✳';position:absolute;right:12px;top:-65px;font-size:250px;line-height:1;color:rgba(117,102,41,.14);pointer-events:none}
+.star27-primary:after{content:none;display:none;position:absolute;right:12px;top:-65px;font-size:250px;line-height:1;color:rgba(117,102,41,.14);pointer-events:none}
 .star27-primary>*{position:relative;z-index:1}
 .star27-primary .primary-tag,.star27-primary .primary-project{color:#5a543c!important;background:transparent!important;font:600 10px 'Space Mono',monospace;letter-spacing:.11em!important;padding:0!important}
 .star27-primary .primary-title{font:500 clamp(23px,3.3vw,40px)/1.02 'Space Grotesk',sans-serif!important;letter-spacing:-.045em!important;margin-top:14px!important;color:#28271f!important;max-width:88%}
@@ -545,7 +545,7 @@ body.star-gated .main,body.star-gated nav,body.star-gated #star-nav,body.star-ga
  .fab42{bottom:25px!important}
 }
 @media(max-width:760px){.star27-top .star27-kicker{display:none}.star27-brand{font-size:25px}.star27-brand span{font-size:29px}.star27-heading.os-hero{padding:21px 0 19px!important;gap:8px}.star27-heading .os-day{font-size:clamp(28px,8.9vw,58px)}.star27-heading .os-date b{font-size:clamp(20px,5.8vw,34px)}.star27-heading .star27-kicker{font-size:8px}.star27-greeting{font-size:12px}.star27-primary.primary-card{padding:20px 17px!important}.star27-primary:after{font-size:165px;top:-34px;right:-14px}.star27-primary .primary-title{font-size:clamp(25px,7vw,35px)!important;max-width:96%}.star27-primary .focus-row{gap:8px}.star27-columns,.star27-projects{grid-template-columns:1fr;gap:8px}.star27-columns .star27-section{margin-top:20px}.star27-section h2{font-size:19px}.star27-project{padding:15px}.star27-metric b{font-size:25px}#anchor-list{grid-template-columns:repeat(2,minmax(0,1fr))}.star27-fold summary span{font-size:10px}.star27-top{padding:15px 0 11px}.star27-section{margin-top:21px}}
-@media(min-width:1000px){#star-nav:before{content:'✳ STAR.';position:absolute;top:25px;left:20px;font:600 24px 'Space Grotesk',sans-serif;letter-spacing:-.06em;color:var(--yellow)}}
+@media(min-width:1000px){#star-nav:before{content:'STAR.';position:absolute;top:25px;left:20px;font:600 24px 'Space Grotesk',sans-serif;letter-spacing:-.06em;color:var(--yellow)}}
 
 </style>
 <style>
@@ -614,11 +614,20 @@ body,button,input,textarea,select{font-family:var(--star-sans)}
 .star27-quarter-money p{font-size:12px;color:var(--muted);line-height:1.4}
 @media(max-width:760px){.star27-quarter-header{padding-top:25px}.star27-quarter-hero{flex-direction:column;align-items:stretch;padding:18px}.star27-quarter-progress{text-align:left}.star27-quarter-grid{grid-template-columns:1fr}.star27-quarter-section .star27-kicker{font-size:8px}.star27-quarter-nav button{padding:10px 12px}.star27-quarter-card{padding:15px}}
 </style>
-</head>
+<style>
+/* iOS renders U+2733 as a green emoji. Keep the approved muted palette using
+   a small CSS vector for the remaining brand marks, no hero decoration. */
+:root{--star27-mark-shape:polygon(42% 0%,58% 0%,58% 30%,79% 9%,91% 21%,70% 42%,100% 42%,100% 58%,70% 58%,91% 79%,79% 91%,58% 70%,58% 100%,42% 100%,42% 70%,21% 91%,9% 79%,30% 58%,0% 58%,0% 42%,30% 42%,9% 21%,21% 9%,42% 30%)}
+.star27-primary:after{content:none!important;display:none!important}
+.star27-mark,.star27-glyph.purple:before{display:inline-block;flex:none;width:1em;height:1em;background:currentColor;clip-path:var(--star27-mark-shape);-webkit-clip-path:var(--star27-mark-shape)}
+.star27-glyph.purple:before{content:'';width:19px;height:19px}
+.star27-brand .star27-mark{width:26px;height:26px}.star27-auth-brand .star27-mark{width:31px;height:31px}.star27-brief .star27-mark{width:23px;height:23px}
+@media(min-width:1000px){#star-nav:before{left:49px}#star-nav:after{content:'';position:absolute;top:30px;left:22px;width:19px;height:19px;background:var(--yellow);clip-path:var(--star27-mark-shape);-webkit-clip-path:var(--star27-mark-shape)}}
+</style></head>
 <body class="star-gated">
 <div id="star-auth-gate" class="star27-auth" aria-live="polite">
   <div class="star27-auth-inner">
-    <div class="star27-auth-brand"><span aria-hidden="true">✳</span> STAR.</div>
+    <div class="star27-auth-brand"><span class="star27-mark" aria-hidden="true"></span> STAR.</div>
     <div class="star27-kicker">YOUR PRIVATE COMMAND CENTER</div>
     <div id="star-auth-loading"><h1>Getting your day ready.</h1><p>Restoring your secure session…</p><div class="star27-loader"></div><button class="star27-auth-retry" type="button" onclick="location.reload()">Reload if needed</button></div>
     <div id="star-auth-form" hidden><h1>Welcome back.</h1><p>Sign in to your private workspace.</p><form><label for="star-email">Email</label><input id="star-email" type="email" required autocomplete="username"><label for="star-password">Password</label><input id="star-password" type="password" autocomplete="current-password" required><button type="submit">Sign in</button></form><button type="button" id="star-email-link">Email me a sign-in link instead</button></div>
@@ -630,7 +639,7 @@ body,button,input,textarea,select{font-family:var(--star-sans)}
 
   <!-- STAR 2027 · Today · existing operational IDs retained -->
   <div class="panel active" id="panel-today">
-    <header class="star27-top"><div class="star27-brand"><span aria-hidden="true">✳</span> STAR.</div><span class="star27-kicker">PERSONAL OS / 2027</span><span id="sync-today" class="star27-sync" role="status">Connecting…</span></header>
+    <header class="star27-top"><div class="star27-brand"><span class="star27-mark" aria-hidden="true"></span> STAR.</div><span class="star27-kicker">PERSONAL OS / 2027</span><span id="sync-today" class="star27-sync" role="status">Connecting…</span></header>
     <div class="os-hero star27-heading">
       <div><div class="star27-kicker">TODAY / YOUR COMMAND CENTER</div><div class="os-day" id="os-day">TODAY</div><div class="star27-greeting" id="star27-greeting">Good morning, AR.</div></div>
       <div class="os-date" id="os-date"></div>
@@ -657,7 +666,7 @@ body,button,input,textarea,select{font-family:var(--star-sans)}
       </section>
     </div>
     <section class="star27-section"><div class="star27-section-top"><h2>Take care of yourself</h2><button class="star27-link" id="close-day43" onclick="openCloseDay43()">Close day</button></div><div class="anchor-list" id="anchor-list"></div></section>
-    <details open id="star-inbox-details" class="star27-brief"><summary><span class="star27-brief-icon" aria-hidden="true">✳</span><span><b>Dotty's daily brief</b><small id="star-inbox-summary">Loading priority items…</small></span></summary><div class="park-box" id="star-priority-inbox">Loading curated alerts…</div></details>
+    <details open id="star-inbox-details" class="star27-brief"><summary><span class="star27-brief-icon star27-mark" aria-hidden="true"></span><span><b>Dotty's daily brief</b><small id="star-inbox-summary">Loading priority items…</small></span></summary><div class="park-box" id="star-priority-inbox">Loading curated alerts…</div></details>
     <details class="star27-fold"><summary>Waiting on Dotty <span>Assignment status</span></summary><div class="park-box" id="star27-dotty-queue">No tracked assignments in STAR yet.</div></details>
     <details class="star27-fold"><summary>Not today <span>Idea parking lot</span></summary><div class="park-box"><div>Capture it. Don't reorganize the week for it.</div><input class="idea-input" id="idea-input" placeholder="New idea…" aria-label="New idea"><button class="tiny-btn" onclick="parkIdea()">Park idea</button><div class="park-tags" id="idea-tags"></div></div></details>
     <details class="star27-fold"><summary>Tomorrow <span>Preview</span></summary><div class="next42" id="next42"></div></details>
@@ -1938,7 +1947,7 @@ function star27AddProject(label){
 }
 function star27ProjectCard(name,kind,color,rx){
   const card=document.createElement('article');card.className='star27-project';
-  const glyph=document.createElement('span');glyph.className='star27-glyph '+color;glyph.textContent=color==='yellow'?'↗':'✳';
+  const glyph=document.createElement('span');glyph.className='star27-glyph '+color;glyph.textContent=color==='yellow'?'↗':'';
   const main=document.createElement('div');main.className='star27-project-main';
   const h=document.createElement('h3');h.textContent=name;main.append(h);
   const today=date42(new Date());
