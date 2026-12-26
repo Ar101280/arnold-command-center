@@ -578,6 +578,42 @@ body,button,input,textarea,select{font-family:var(--star-sans)}
 @media(min-width:1550px){#outcome-days{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:999px){.main{margin-left:0!important;width:100%!important;max-width:none!important}.panel{width:100%}}
 </style>
+
+<style>
+.star27-quarter-header{padding:32px 0 20px;border-bottom:1px solid var(--border)}
+.star27-quarter-headrow{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.star27-quarter-headrow h1{font:500 clamp(44px,7vw,88px)/.95 var(--star-sans);letter-spacing:-.07em;margin:12px 0}
+.star27-quarter-headrow p{font:12px var(--star-mono);letter-spacing:.065em;color:var(--muted)}
+.star27-quarter-nav{display:flex;gap:8px;align-items:center}
+.star27-quarter-nav button{border:1px solid var(--border2);background:var(--surface);color:var(--text);padding:11px 15px;border-radius:8px;cursor:pointer;font:13px var(--star-mono)}
+.star27-quarter-nav button:disabled{opacity:.35;cursor:default}
+.star27-quarter-hero{display:flex;align-items:end;justify-content:space-between;gap:20px;background:var(--yellow);color:#2c2b23;border-radius:14px;padding:24px;margin:25px 0}
+.star27-quarter-hero .star27-kicker{color:#595340}
+.star27-quarter-day{font:500 clamp(34px,5.5vw,65px)/1 var(--star-sans);letter-spacing:-.065em;margin:10px 0}
+.star27-quarter-hero p{font-size:14px;color:#514c39}
+.star27-quarter-progress{min-width:155px;text-align:right}
+#star27-quarter-ticks{font:500 32px var(--star-sans);letter-spacing:-.045em}
+.star27-quarter-progress span{font:9px var(--star-mono);color:#595340}
+.star27-quarter-track{height:5px;width:100%;background:rgba(0,0,0,.13);border-radius:5px;margin-top:10px}
+#star27-quarter-fill{width:0;height:100%;background:#424d36;border-radius:5px}
+.star27-quarter-section{margin-top:28px}
+.star27-quarter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.star27-quarter-card{background:var(--surface);border:1px solid var(--border);padding:17px 18px;border-radius:12px}
+.star27-quarter-card h3{font-size:22px;font-weight:500;letter-spacing:-.04em;margin:9px 0 13px}
+.star27-quarter-card:nth-child(1) .star27-kicker{color:var(--yellow)}
+.star27-quarter-card:nth-child(2) .star27-kicker{color:var(--purple)}
+.star27-quarter-card:nth-child(3) .star27-kicker{color:var(--blue)}
+.star27-quarter-card:nth-child(4) .star27-kicker{color:var(--green)}
+.star27-quarter-card textarea{font:14px/1.5 var(--star-sans);resize:vertical;min-height:80px;width:100%;margin:0 0 12px}
+.star27-quarter-card textarea::placeholder{color:var(--muted)}
+.star27-quarter-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.star27-quarter-check{border:1px solid var(--border2);border-radius:7px;padding:10px 12px;background:none;color:var(--text);font:12px var(--star-sans);cursor:pointer}
+.star27-quarter-check:disabled{opacity:.4;cursor:default}.star27-quarter-check.complete{color:var(--green);border-color:var(--green)}
+.star27-quarter-money{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid var(--border);padding:18px;background:var(--surface);border-radius:12px;margin:18px 0}
+.star27-quarter-money b{display:block;font:500 34px var(--star-sans);letter-spacing:-.05em;color:var(--blue);margin:8px 0}
+.star27-quarter-money p{font-size:12px;color:var(--muted);line-height:1.4}
+@media(max-width:760px){.star27-quarter-header{padding-top:25px}.star27-quarter-hero{flex-direction:column;align-items:stretch;padding:18px}.star27-quarter-progress{text-align:left}.star27-quarter-grid{grid-template-columns:1fr}.star27-quarter-section .star27-kicker{font-size:8px}.star27-quarter-nav button{padding:10px 12px}.star27-quarter-card{padding:15px}}
+</style>
 </head>
 <body class="star-gated">
 <div id="star-auth-gate" class="star27-auth" aria-live="polite">
@@ -647,12 +683,18 @@ body,button,input,textarea,select{font-family:var(--star-sans)}
     <div id="notes-list"></div>
   </div>
 
-  <!-- 90 DAYS V4.1 -->
+  <!-- STAR 2027 quarterly tracking · calendar-quarter history -->
   <div class="panel" id="panel-ninety">
-    <div class="ninety-hero"><div class="ninety-hero-title">THE FIRST 90 DAYS</div><div class="ninety-big">4</div><div class="ninety-sub">outcomes · Sep 20–Dec 19, 2026</div></div>
-    <div id="quarter-outcomes"></div>
-    <div class="os-kicker">Project hierarchy</div>
-    <div class="park-box"><div class="park-tags"><span class="park-tag">SCALOGICAI · ECONOMIC ENGINE</span><span class="park-tag">MELANIN · VENTURE</span><span class="park-tag">ART REJECT · EXPERIMENT</span><span class="park-tag">SCIFRICA · LIFE'S WORK</span><span class="park-tag">ART LIFE + STYLE · CULTURAL INFRASTRUCTURE</span><span class="park-tag">CURRICULUM SOCIETY · MAINTENANCE</span><span class="park-tag">ARTMULA · PARKED</span><span class="park-tag">KALSHI · PARKED</span></div></div>
+    <header class="star27-quarter-header">
+      <div class="star27-kicker">LONGER VIEW / QUARTERLY PLAN</div>
+      <div class="star27-quarter-headrow"><div><h1 id="star27-quarter-title">Q1 2027</h1><p id="star27-quarter-range">JAN 01 — MAR 31</p></div><div class="star27-quarter-nav"><button type="button" id="star27-quarter-prev" aria-label="Previous quarter" onclick="star27ShiftQuarter(-1)">←</button><button type="button" onclick="star27CurrentQuarter()">Current</button><button type="button" id="star27-quarter-next" aria-label="Next quarter" onclick="star27ShiftQuarter(1)">→</button></div></div>
+    </header>
+    <section class="star27-quarter-hero" aria-label="Quarter progress"><div><div class="star27-kicker" id="star27-quarter-status">QUARTER BEGINS JAN 01</div><div class="star27-quarter-day" id="star27-quarter-day">DAY 01 / 90</div><p id="star27-quarter-caption">The countdown begins January 1.</p></div><div class="star27-quarter-progress"><div id="star27-quarter-ticks">0 / 4</div><span>FOCUS AREAS COMPLETE</span><div class="star27-quarter-track"><div id="star27-quarter-fill"></div></div></div></section>
+    <div class="star27-section-top star27-quarter-section"><h2>Quarterly outcomes</h2><span class="star27-kicker">SET THE FINISH LINE FOR EACH</span></div>
+    <div id="quarter-outcomes" class="star27-quarter-grid"></div>
+    <section class="star27-quarter-money"><div><span class="star27-kicker">COLLECTED / LOGGED THIS QUARTER</span><b id="star27-quarter-collected">$0</b><p>Only dated, collected entries in this quarter. Earlier totals remain in Revenue.</p></div><button type="button" class="star27-link" onclick="openRevenue43()">+ Log revenue</button></section>
+    <details class="star27-fold"><summary>Project hierarchy <span>Keep priorities visible</span></summary><div class="park-box"><div class="park-tags"><span class="park-tag">SCALOGICAI · ECONOMIC ENGINE</span><span class="park-tag">MELANING · VENTURE</span><span class="park-tag">CURRICULUM SOCIETY · GROWTH</span><span class="park-tag">SCIFRICA · LIFE'S WORK</span><span class="park-tag">ART / ART LIFE + STYLE · CREATIVE PRACTICE</span><span class="park-tag">ART REJECT · BOUNDED EXPERIMENT</span></div></div></details>
+    <details class="star27-fold" id="star27-archive"><summary>Previous planning period <span>SEP 20 — DEC 19, 2026</span></summary><div class="park-box" id="star27-archive-plan"></div></details>
   </div>
 
   <!-- SETTINGS -->
@@ -716,7 +758,7 @@ body,button,input,textarea,select{font-family:var(--star-sans)}
     <span style="font-size:18px;line-height:1">▦</span>Week
   </button>
   <button id="nb-ninety" onclick="showPanel('ninety',this)" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;border:none;background:none;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#5A5550;min-height:60px">
-    <span style="font-size:18px;line-height:1">⊞</span>90 Days
+    <span style="font-size:18px;line-height:1">⊞</span>Quarter
   </button>
   <button id="nb-notes" onclick="showPanel('notes',this)" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;border:none;background:none;cursor:pointer;font-family:var(--star-mono);font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#5A5550;min-height:60px">
     <span style="font-size:18px;line-height:1">✎</span>Notes
@@ -1452,7 +1494,7 @@ function renderOS(){
   renderOutcomeDays();renderQuarter();
 }
 function renderOutcomeDays(){const c=document.getElementById('outcome-days');if(!c)return;c.innerHTML='';['mon','tue','wed','thu','fri','sat','sun'].forEach(d=>{const o=os.outcomes[d];c.innerHTML+=`<div class="outcome-day"><div class="outcome-top"><div class="outcome-dow">${d.toUpperCase()}</div><div class="outcome-proj">${o.project}</div></div><div class="outcome-text">${o.title}</div><textarea class="outcome-edit" rows="2" onchange="saveOutcome('${d}','title',this.value)">${o.title}</textarea><input class="outcome-edit" value="${o.done.replace(/"/g,'&quot;')}" onchange="saveOutcome('${d}','done',this.value)" aria-label="Done means"></div>`});['collected','contracted','pipeline','target'].forEach(k=>{const el=document.getElementById('rev-'+k);if(el)el.value=os.revenue[k]||0})}
-function renderQuarter(){const c=document.getElementById('quarter-outcomes');if(!c)return;const qs=[['01 · MONEY','STABILIZE MONEY','ScalogicAI gets the majority of commercial effort. Target $15K–$20K Arnold share collected; reconstruct true monthly burn.'],['02 · MARKET','PUT ASSETS IN FRONT OF REALITY','Melanin to public beta. Art Reject gets a bounded purchase test. Curriculum Society stays maintenance.'],['03 · LIFE’S WORK','REESTABLISH ARNOLD THE ARTIST','Begin the SciFrica Scholar curriculum, protect studio time, and keep Art Life + Style culturally alive.'],['04 · CHARACTER','PROVE SELF-GOVERNANCE','Sunday plans the week. One primary outcome per workday. Train 3×/week. God before feed.']];c.innerHTML=qs.map((q,i)=>`<div class="quarter-card"><div class="q-label">${q[0]}</div><div class="q-title">${q[1]}</div><div class="q-copy">${q[2]}</div><div class="q-bar"><div class="q-fill" style="width:${i===0?Math.min(100,(os.revenue.collected/(os.revenue.target||15000))*100):0}%"></div></div></div>`).join('')}
+function renderQuarter(){const c=document.getElementById('star27-archive-plan');if(!c)return;const qs=[['01 · MONEY','STABILIZE MONEY','ScalogicAI gets the majority of commercial effort. Target $15K–$20K Arnold share collected; reconstruct true monthly burn.'],['02 · MARKET','PUT ASSETS IN FRONT OF REALITY','Melanin to public beta. Art Reject gets a bounded purchase test. Curriculum Society stays maintenance.'],['03 · LIFE’S WORK','REESTABLISH ARNOLD THE ARTIST','Begin the SciFrica Scholar curriculum, protect studio time, and keep Art Life + Style culturally alive.'],['04 · CHARACTER','PROVE SELF-GOVERNANCE','Sunday plans the week. One primary outcome per workday. Train 3×/week. God before feed.']];c.innerHTML=qs.map((q,i)=>`<div class="quarter-card"><div class="q-label">${q[0]}</div><div class="q-title">${q[1]}</div><div class="q-copy">${q[2]}</div><div class="q-bar"><div class="q-fill" style="width:${i===0?Math.min(100,(os.revenue.collected/(os.revenue.target||15000))*100):0}%"></div></div></div>`).join('')}
 // Override panel hooks for v4.1 views
 const _showPanelV3=showPanel;showPanel=function(id,btn){_showPanelV3(id,btn);if(id==='today'||id==='week'||id==='ninety')renderOS()}
 renderOS();
@@ -1930,11 +1972,70 @@ function star27Render(){
   if(!q.length){box.textContent='No tracked assignments in STAR yet.'}
   else{q.slice(0,8).forEach(a=>{const r=document.createElement('p');r.textContent=[a.status,a.title].filter(Boolean).join(' · ');box.append(r)});}
 }
-const star27Render42=renderOS42;renderOS42=function(){star27Render42();star27Render()};
-const star27RenderOS=renderOS;renderOS=function(){star27RenderOS();star27Render()};
+
+/* STAR 2027 quarterly tracking. Dates are calendar days, not fixed 90-day offsets. */
+const star27QuarterStartIndex=2027*4;
+let star27QuarterSelection=null;
+const star27QuarterAreas=[
+ {key:'revenue',label:'SCALOGICAI / CASH ENGINE',title:'Build consistent revenue',suggest:'Move qualified leads toward paid projects and collect revenue.'},
+ {key:'venture',label:'MELANING / LEAD VENTURE',title:'Move the venture forward',suggest:'Define and deliver the next meaningful launch milestone.'},
+ {key:'creative',label:'CREATIVE / OTHER VENTURES',title:'Make and share the work',suggest:'Protect studio time and advance one bounded growth test for Curriculum Society.'},
+ {key:'personal',label:'FAITH / HEALTH / FAMILY',title:'Build a sustainable rhythm',suggest:'Keep faith, movement, family and meaningful rest present.'}
+];
+function star27QuarterIndex(d=new Date()){return Math.max(star27QuarterStartIndex,d.getFullYear()*4+Math.floor(d.getMonth()/3))}
+function star27QuarterInfo(index=star27QuarterIndex(),now=new Date()){
+ const year=Math.floor(index/4),q=index%4+1,start=new Date(year,(q-1)*3,1),end=new Date(year,q*3,0);
+ const startN=starCalendarDay42(start),endN=starCalendarDay42(end),nowN=starCalendarDay42(now);
+ const total=Math.round((endN-startN)/86400000)+1;
+ return {year,q,key:year+'-Q'+q,start,end,total,elapsed:Math.max(0,Math.min(total,Math.floor((nowN-startN)/86400000)+1)),before:nowN<startN,after:nowN>endN,startISO:date42(start),endISO:date42(end)};
+}
+function star27ActiveQuarter(){return star27QuarterInfo(star27QuarterSelection??star27QuarterIndex())}
+function star27ShiftQuarter(delta){star27QuarterSelection=Math.max(star27QuarterStartIndex,(star27QuarterSelection??star27QuarterIndex())+delta);star27RenderQuarter()}
+function star27CurrentQuarter(){star27QuarterSelection=null;star27RenderQuarter()}
+function star27GetQuarterPlan(key){const plans=os42.quarterPlans2027;return plans&&typeof plans==='object'&&plans[key]&&typeof plans[key]==='object'?plans[key]:{}}
+function star27SaveQuarterGoal(key,area,goal,done){
+ const t=String(goal||'').trim();if(!t)return;
+ if(!os42.quarterPlans2027||typeof os42.quarterPlans2027!=='object')os42.quarterPlans2027={};
+ if(!os42.quarterPlans2027[key]||typeof os42.quarterPlans2027[key]!=='object')os42.quarterPlans2027[key]={};
+ os42.quarterPlans2027[key][area]={goal:t,done:!!done,updatedAt:new Date().toISOString()};
+ save42();
+}
+function star27QuarterCollected(info){
+ return (Array.isArray(os42.revenueLog)?os42.revenueLog:[]).filter(r=>r&&r.type==='collected'&&typeof r.date==='string'&&r.date>=info.startISO&&r.date<=info.endISO).reduce((sum,r)=>{const v=Number(r.amount);return sum+(Number.isFinite(v)&&v>0?v:0)},0);
+}
+function star27RenderQuarter(){
+ const grid=document.getElementById('quarter-outcomes');if(!grid)return;
+ const info=star27ActiveQuarter(),p=star27GetQuarterPlan(info.key),fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'2-digit'}).toUpperCase();
+ const text=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+ text('star27-quarter-title','Q'+info.q+' '+info.year);
+ text('star27-quarter-range',fmt(info.start)+' — '+fmt(info.end)+' / '+info.total+' DAYS');
+ text('star27-quarter-status',info.before?'QUARTER BEGINS '+fmt(info.start):info.after?'QUARTER COMPLETE':'IN PROGRESS / QUARTER '+info.q);
+ text('star27-quarter-day','DAY '+String(info.before?1:info.elapsed).padStart(2,'0')+' / '+info.total);
+ text('star27-quarter-caption',info.before?'Day 01 starts '+fmt(info.start)+'.':info.after?'This quarter has ended. Your saved outcomes remain here.':'Day '+info.elapsed+' of '+info.total+' calendar days.');
+ const completed=star27QuarterAreas.filter(a=>p[a.key]?.goal&&p[a.key]?.done).length;
+ text('star27-quarter-ticks',completed+' / '+star27QuarterAreas.length);
+ const fill=document.getElementById('star27-quarter-fill');if(fill)fill.style.width=(completed/star27QuarterAreas.length*100)+'%';
+ const prev=document.getElementById('star27-quarter-prev');if(prev)prev.disabled=(info.year*4+info.q-1)<=star27QuarterStartIndex;
+ text('star27-quarter-collected',money(star27QuarterCollected(info)));
+ // Do not write anything merely by opening/navigating a quarter.
+ grid.replaceChildren();
+ star27QuarterAreas.forEach(area=>{
+  const stored=p[area.key]||{},isQ1=info.key==='2027-Q1';
+  const card=document.createElement('article');card.className='star27-quarter-card';
+  const label=document.createElement('div');label.className='star27-kicker';label.textContent=area.label;
+  const title=document.createElement('h3');title.textContent=area.title;
+  const input=document.createElement('textarea');input.className='field42';input.rows=3;input.maxLength=500;input.value=stored.goal||'';input.placeholder=isQ1?area.suggest:'Set one measurable quarterly outcome.';input.setAttribute('aria-label',area.title+' outcome');
+  const row=document.createElement('div');row.className='star27-quarter-actions';
+  const save=document.createElement('button');save.type='button';save.className='star27-link';save.textContent=stored.goal?'Save outcome':'Set outcome';save.onclick=()=>{if(!input.value.trim()){input.focus();return}star27SaveQuarterGoal(info.key,area.key,input.value,stored.done&&input.value.trim()===stored.goal)};
+  const check=document.createElement('button');check.type='button';check.className='star27-quarter-check'+(stored.done?' complete':'');check.disabled=!stored.goal;check.textContent=stored.done?'✓ Complete':'Mark complete';check.setAttribute('aria-pressed',String(!!stored.done));check.onclick=()=>star27SaveQuarterGoal(info.key,area.key,stored.goal,!stored.done);
+  row.append(save,check);card.append(label,title,input,row);grid.append(card);
+ });
+}
+const star27Render42=renderOS42;renderOS42=function(){star27Render42();star27Render();star27RenderQuarter()};
+const star27RenderOS=renderOS;renderOS=function(){star27RenderOS();star27Render();star27RenderQuarter()};
 document.getElementById('revenue-card43').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRevenue43()}});
 const star27ShowPanel=showPanel;showPanel=function(id,btn){star27ShowPanel(id,btn);window.scrollTo(0,0);};
-star27Render();
+star27Render();star27RenderQuarter();
 </script>
 
 <script>
