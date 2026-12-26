@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>AR — Command Center v5.6</title>
+<title>STAR — Command Center 2027</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
@@ -474,34 +474,126 @@ button:active{transform:scale(.96);}
 .bigrocks49{display:flex;flex-direction:column;gap:8px;margin:14px 0 18px}.bigrock49{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:10px}.bigrock-check49{width:28px;height:28px;border-radius:50%;border:1px solid var(--border2);background:transparent;color:transparent;display:grid;place-items:center;cursor:pointer;font-size:13px}.bigrock-check49.done{background:var(--green);border-color:var(--green);color:#07110c}.bigrock-input49{width:100%;border:0;background:transparent;color:var(--text);font-size:14px;outline:none;line-height:1.35}.bigrock49.done .bigrock-input49{text-decoration:line-through;opacity:.5}.bigrock-del49{border:0;background:none;color:var(--muted);font-size:17px;padding:6px;cursor:pointer}.bigrock-add49{width:100%;border:1px dashed var(--border2);background:transparent;color:var(--yellow);border-radius:12px;padding:11px;font-family:'Space Mono';font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.bigrock-meta49{font-family:'Space Mono';font-size:8px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}.bigrock-full49{font-size:11px;color:var(--muted);line-height:1.5;margin:4px 0 10px}.stat-card.action43{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
 </style>
-<style>@media(max-width:699px){#panel-today{padding-left:16px!important;padding-right:16px!important;box-sizing:border-box;max-width:100%;}#panel-today .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}#panel-today .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}#outcomes-card43{order:1}#workout-card43{order:2}#revenue-card43{order:3;grid-column:1/-1}#star-inbox-summary{cursor:pointer}#star-priority-inbox button{background:var(--surface2);color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:8px;margin-top:8px;cursor:pointer}</style></head>
-<body>
+<style>@media(max-width:699px){#panel-today{padding-left:16px!important;padding-right:16px!important;box-sizing:border-box;max-width:100%;}#panel-today .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}#panel-today .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}#outcomes-card43{order:1}#workout-card43{order:2}#revenue-card43{order:3;grid-column:1/-1}#star-inbox-summary{cursor:pointer}#star-priority-inbox button{background:var(--surface2);color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:8px;margin-top:8px;cursor:pointer}</style><style>
+/* STAR 2027 design: matte dark foundations, muted yellow, lavender and steel blue. */
+:root{--bg:#101113;--surface:#1a1b1e;--surface2:#222429;--surface3:#303238;--border:rgba(244,241,232,.10);--border2:rgba(244,241,232,.17);--text:#f4f1e8;--muted:#aaa9ae;--muted2:#85858d;--yellow:#d9ce85;--purple:#b8a7d8;--blue:#93b3c8;--green:#a8c6ac;--green-bg:#243229}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif}
+body.star-gated .main,body.star-gated nav,body.star-gated #star-nav,body.star-gated .fab42,body.star-gated .modal42{visibility:hidden!important}
+[hidden]{display:none!important}
+.star27-auth{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:var(--bg);color:var(--text);padding:24px;overflow:auto}
+.star27-auth-inner{max-width:420px;width:100%;padding:28px 0}
+.star27-auth-brand,.star27-brand{display:flex;align-items:center;gap:8px;letter-spacing:-.06em;font-size:32px;font-weight:700}
+.star27-auth-brand span,.star27-brand span{color:var(--yellow);font-size:38px;line-height:1}
+.star27-auth h1{font-weight:500;font-size:clamp(29px,7vw,42px);line-height:1.07;letter-spacing:-.05em;margin:40px 0 12px}
+.star27-auth p{font-size:14px;line-height:1.5;color:var(--muted)}
+.star27-auth input{width:100%;font:inherit;background:var(--surface);color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:13px;margin:5px 0 15px}
+.star27-auth label{font-size:12px;color:var(--muted)}
+.star27-auth form{margin:20px 0 10px}
+.star27-auth form button{width:100%;background:var(--yellow);color:#24251c;border:0;border-radius:8px;font:600 15px 'Space Grotesk',sans-serif;padding:14px;cursor:pointer}
+#star-email-link,.star27-auth-retry{border:0;background:transparent;color:var(--blue);font:inherit;margin-top:13px;cursor:pointer;text-decoration:underline}
+#star-auth-status{margin-top:12px;color:var(--yellow)}
+.star27-loader{height:3px;background:var(--surface3);margin:24px 0;width:100%;overflow:hidden;border-radius:2px}
+.star27-loader:before{content:'';display:block;width:40%;height:100%;background:var(--yellow);animation:star27Load 1.4s alternate infinite ease-in-out}
+@keyframes star27Load{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media(prefers-reduced-motion:reduce){.star27-loader:before{animation:none}}
+.main{padding:0 16px 90px!important}
+#panel-today{max-width:1160px!important;margin:auto;padding:0!important}
+.star27-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0 14px;border-bottom:1px solid var(--border)}
+.star27-kicker,.star27-sync{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.10em;color:var(--muted);text-transform:uppercase}
+.star27-sync{font-size:9px;letter-spacing:.03em;text-align:right}
+.star27-sync.ok{color:var(--green)}.star27-sync.er{color:var(--red)}
+.star27-heading.os-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:26px 0 22px!important;margin:0!important;background:transparent!important;color:var(--text)!important;box-shadow:none!important;border-radius:0}
+.star27-heading .os-day{font-family:'Space Grotesk',system-ui,sans-serif;font-size:clamp(37px,7.7vw,82px);letter-spacing:-.075em;font-weight:500;line-height:.94;color:var(--text);margin:10px 0}
+.star27-heading .os-date{text-align:right;margin:0;color:var(--text);flex-shrink:0;line-height:1.1}
+.star27-heading .os-date b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4.8vw,48px);font-weight:500;letter-spacing:-.055em}
+.star27-heading .os-date span{display:block;color:var(--muted);font:10px 'Space Mono',monospace;letter-spacing:.06em;margin-top:6px}
+.star27-greeting{color:var(--muted);font-size:15px}
+.star27-primary.primary-card{position:relative;overflow:hidden;border-radius:14px!important;background:var(--yellow)!important;color:#29291f!important;border:0!important;box-shadow:none!important;margin:0!important;padding:22px 25px!important}
+.star27-primary:after{content:'✳';position:absolute;right:12px;top:-65px;font-size:250px;line-height:1;color:rgba(117,102,41,.14);pointer-events:none}
+.star27-primary>*{position:relative;z-index:1}
+.star27-primary .primary-tag,.star27-primary .primary-project{color:#5a543c!important;background:transparent!important;font:600 10px 'Space Mono',monospace;letter-spacing:.11em!important;padding:0!important}
+.star27-primary .primary-title{font:500 clamp(23px,3.3vw,40px)/1.02 'Space Grotesk',sans-serif!important;letter-spacing:-.045em!important;margin-top:14px!important;color:#28271f!important;max-width:88%}
+.star27-primary .primary-done{color:#4d4a35!important;font-size:14px!important;max-width:740px}
+.star27-primary .focus-row{display:flex;gap:12px;align-items:center;justify-content:flex-start;margin-top:20px;border:none!important}
+.star27-primary .focus-time{color:#373629!important;font-size:14px}.star27-primary .focus-label{color:#5a543c!important;font-size:9px}
+.star27-primary .complete-primary,.star27-edit{padding:11px 15px;border:0;background:#28291f;color:#f4f1e8;border-radius:6px;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer}
+.star27-primary .complete-primary.done{background:#455137!important;color:#e9edda!important}.star27-edit{background:transparent;color:#383729;border:1px solid #a49a60}
+.star27-section{margin-top:25px;min-width:0}.star27-section-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.star27-section h2{font-size:20px;margin:0;font-weight:500;letter-spacing:-.035em}
+.star27-link{border:0;background:none;color:var(--yellow);font:500 12px 'Space Grotesk',sans-serif;cursor:pointer;padding:6px;white-space:nowrap;min-height:35px}
+.star27-projects,.star27-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.star27-columns{grid-template-columns:1.15fr 1fr;gap:18px}
+.star27-project{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);padding:16px;border-radius:12px}
+.star27-glyph{width:37px;height:37px;display:grid;place-items:center;font-size:23px;border-radius:9px;flex-shrink:0}
+.star27-glyph.yellow{background:#332f23;color:var(--yellow)}.star27-glyph.purple{background:#322b3d;color:var(--purple)}
+.star27-project-main{flex:1;min-width:0}.star27-project h3{margin:0;font-size:17px;font-weight:500}.star27-project p{font-size:14px;line-height:1.35;margin:7px 0;overflow-wrap:anywhere}.star27-project small{font:10px 'Space Mono',monospace;color:var(--muted)}
+.star27-revenue{border:1px solid var(--border);border-radius:12px;padding:15px 13px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--surface)}
+.star27-metric{min-width:0;border-right:1px solid var(--border);padding-right:4px;display:flex;flex-direction:column;gap:9px}
+.star27-metric:nth-child(3){border:0}.star27-metric span{font:9px 'Space Mono',monospace;color:var(--muted)}.star27-metric b{font-size:clamp(16px,2.5vw,29px);font-weight:500;letter-spacing:-.055em;overflow-wrap:anywhere}#revenue-card43{color:var(--blue);cursor:pointer;grid-column:auto!important;order:initial!important}
+.star27-revenue-note{grid-column:1/-1;color:var(--muted);font-size:11px;margin-top:6px}
+#panel-today .star27-stats.stats-grid{margin-top:9px;margin-bottom:0;grid-template-columns:repeat(2,1fr)!important;gap:9px}.star27-stats .stat-card{padding:11px 13px;border-radius:10px}.star27-stats .stat-num{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:500}.star27-stats .stat-lbl{font-size:9px;letter-spacing:.02em}
+#anchor-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.anchor{border-radius:9px;padding:10px;gap:8px;align-items:center}.anchor-name{font-size:13px}.anchor-sub{display:none}.anchor-check{width:30px;height:30px;flex-shrink:0;font-size:12px}.anchor-check.done{background:var(--yellow);color:#252421}
+.star27-brief{background:#22272c;border:1px solid #36424b;border-radius:12px;margin-top:24px;padding:15px 17px;color:var(--text)}
+.star27-brief summary{list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer}.star27-brief summary::-webkit-details-marker{display:none}.star27-brief-icon{font-size:28px;color:var(--blue)}
+.star27-brief summary b{display:block;font-size:17px;font-weight:500}.star27-brief summary small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.star27-brief .park-box{background:transparent;border:0;margin:7px 0 0;padding:0}.star27-fold{border:1px solid var(--border);border-radius:10px;margin-top:10px;padding:12px 15px;color:var(--text)}.star27-fold summary{cursor:pointer;font-size:14px}.star27-fold summary span{float:right;color:var(--muted);font-size:11px}.star27-fold .park-box{background:none;padding:12px 0 0;border:0}
+#close-day43.star27-link{margin:0!important;width:auto!important;border:none!important;background:none!important;letter-spacing:0;font-size:12px!important;padding:6px!important}
+.timeline-item42,.carry43{border-radius:10px}.timeline-time42{font-size:11px}.timeline-title42{font-size:14px}.add-commit42{padding:12px}.fab42{background:var(--yellow)!important}
+@media(min-width:1000px){
+ #star-nav{top:0!important;bottom:0!important;left:0!important;right:auto!important;width:195px!important;max-width:195px!important;height:100vh!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:3px;padding:80px 10px 20px!important;border:0!important;border-right:1px solid var(--border)!important;transform:none!important}
+ #star-nav button{flex:0 0 auto!important;min-height:44px!important;display:flex!important;flex-direction:row!important;justify-content:flex-start!important;gap:12px!important;padding:12px!important}
+ .main{margin-left:195px!important;width:calc(100% - 195px)!important;padding:0 28px 45px!important}
+ .fab42{bottom:25px!important}
+}
+@media(max-width:760px){.star27-top .star27-kicker{display:none}.star27-brand{font-size:25px}.star27-brand span{font-size:29px}.star27-heading.os-hero{padding:21px 0 19px!important;gap:8px}.star27-heading .os-day{font-size:clamp(28px,8.9vw,58px)}.star27-heading .os-date b{font-size:clamp(20px,5.8vw,34px)}.star27-heading .star27-kicker{font-size:8px}.star27-greeting{font-size:12px}.star27-primary.primary-card{padding:20px 17px!important}.star27-primary:after{font-size:165px;top:-34px;right:-14px}.star27-primary .primary-title{font-size:clamp(25px,7vw,35px)!important;max-width:96%}.star27-primary .focus-row{gap:8px}.star27-columns,.star27-projects{grid-template-columns:1fr;gap:8px}.star27-columns .star27-section{margin-top:20px}.star27-section h2{font-size:19px}.star27-project{padding:15px}.star27-metric b{font-size:25px}#anchor-list{grid-template-columns:repeat(2,minmax(0,1fr))}.star27-fold summary span{font-size:10px}.star27-top{padding:15px 0 11px}.star27-section{margin-top:21px}}
+@media(min-width:1000px){#star-nav:before{content:'✳ STAR.';position:absolute;top:25px;left:20px;font:600 24px 'Space Grotesk',sans-serif;letter-spacing:-.06em;color:var(--yellow)}}
+
+</style></head>
+<body class="star-gated">
+<div id="star-auth-gate" class="star27-auth" aria-live="polite">
+  <div class="star27-auth-inner">
+    <div class="star27-auth-brand"><span aria-hidden="true">✳</span> STAR.</div>
+    <div class="star27-kicker">YOUR PRIVATE COMMAND CENTER</div>
+    <div id="star-auth-loading"><h1>Getting your day ready.</h1><p>Restoring your secure session…</p><div class="star27-loader"></div><button class="star27-auth-retry" type="button" onclick="location.reload()">Reload if needed</button></div>
+    <div id="star-auth-form" hidden><h1>Welcome back.</h1><p>Sign in to your private workspace.</p><form><label for="star-email">Email</label><input id="star-email" type="email" required autocomplete="username"><label for="star-password">Password</label><input id="star-password" type="password" autocomplete="current-password" required><button type="submit">Sign in</button></form><button type="button" id="star-email-link">Email me a sign-in link instead</button></div>
+    <p id="star-auth-status" role="status"></p>
+  </div>
+</div>
 
 <main class="main">
 
-  <!-- TODAY V4.1 -->
+  <!-- STAR 2027 · Today · existing operational IDs retained -->
   <div class="panel active" id="panel-today">
-    <div class="os-hero"><div class="os-day" id="os-day">SUNDAY</div><div class="os-date" id="os-date">09.20.26 · WEEK 01</div></div>
-    <details style="margin-bottom:16px"><summary class="os-kicker">Weekly plan · optional focus</summary>
-    <div class="primary-card">
-      <div class="primary-tag" id="primary-tag">COMMAND DAY</div>
-      <div class="primary-project" id="primary-project">WEEKLY OPERATING SYSTEM</div>
-      <div class="primary-title" id="primary-title">LOCK THE WEEK.</div>
-      <div class="primary-done" id="primary-done">Done means: one primary outcome is assigned to every workday before Monday begins.</div>
-      <div class="focus-row"><div><div class="focus-time" id="focus-time">30 MIN</div><div class="focus-label">Focus block</div></div><button class="complete-primary" id="primary-btn" onclick="togglePrimary()">Mark complete</button></div>
+    <header class="star27-top"><div class="star27-brand"><span aria-hidden="true">✳</span> STAR.</div><span class="star27-kicker">PERSONAL OS / 2027</span><span id="sync-today" class="star27-sync" role="status">Connecting…</span></header>
+    <div class="os-hero star27-heading">
+      <div><div class="star27-kicker">TODAY / YOUR COMMAND CENTER</div><div class="os-day" id="os-day">TODAY</div><div class="star27-greeting" id="star27-greeting">Good morning, AR.</div></div>
+      <div class="os-date" id="os-date"></div>
     </div>
-    </details><div class="os-kicker">Today’s commitments</div><div class="timeline42" id="today-timeline42"></div><details id="star-inbox-details" style="margin:18px 0"><summary class="os-kicker" id="star-inbox-summary">Priority inbox</summary><div class="park-box" id="star-priority-inbox">Loading curated alerts…</div></details>
-    <div class="os-kicker">Week at a glance</div>
-    <div class="stats-grid">
-      <div class="stat-card action43" style="display:none" id="integrity-card43" onclick="openWeekFromStat43()"><div class="stat-num yellow" id="integrity-stat">0%</div><div class="stat-lbl">Plan integrity · tap to view</div></div>
-      <div class="stat-card action43" id="outcomes-card43" onclick="openBigRocks49()"><div class="stat-num" id="outcomes-stat">0/3</div><div class="stat-lbl">Weekly big rocks · tap to view</div></div>
-      <div class="stat-card action43" id="revenue-card43" onclick="openRevenue43()"><div class="stat-num green" id="revenue-stat">$0</div><div class="stat-lbl">90-day collected · tap to log</div></div>
-      <div class="stat-card action43" id="workout-card43" onclick="openWorkouts43()"><div class="stat-num" id="workout-stat">0/4</div><div class="stat-lbl">Workouts · tap to log</div></div>
+    <article class="primary-card star27-primary">
+      <div class="primary-tag" id="primary-tag">TODAY'S FINISH LINE</div>
+      <div class="primary-project" id="primary-project"></div>
+      <div class="primary-title" id="primary-title"></div>
+      <div class="primary-done" id="primary-done"></div>
+      <div class="focus-row"><div><div class="focus-time" id="focus-time"></div><div class="focus-label">Focus block</div></div><button class="complete-primary" id="primary-btn" onclick="togglePrimary()">Mark complete</button><button class="star27-edit" type="button" onclick="star27EditToday()">Edit</button></div>
+    </article>
+    <section class="star27-section" aria-labelledby="star27-priority-heading">
+      <div class="star27-section-top"><h2 id="star27-priority-heading">Move the needle</h2><button type="button" class="star27-link" onclick="openWeekFromStat43()">View week →</button></div>
+      <div id="star27-projects" class="star27-projects"></div>
+    </section>
+    <div class="star27-columns">
+      <section class="star27-section"><div class="star27-section-top"><h2>Today's commitments</h2><button type="button" class="star27-link" onclick="openCommitment42(date42(new Date()))">+ Add</button></div><div class="timeline42" id="today-timeline42"></div></section>
+      <section class="star27-section"><div class="star27-section-top"><h2>Revenue</h2><button type="button" class="star27-link" onclick="openRevenue43()">+ Log</button></div><div class="star27-revenue"><div id="revenue-card43" class="star27-metric action43" onclick="openRevenue43()" role="button" tabindex="0"><span>COLLECTED</span><b id="revenue-stat">$0</b></div><div class="star27-metric"><span>CONTRACTED</span><b id="star27-contracted">$0</b></div><div class="star27-metric"><span>PIPELINE</span><b id="star27-pipeline">$0</b></div><div class="star27-revenue-note">Recorded totals. Cash received is not pipeline.</div></div>
+        <div class="stats-grid star27-stats">
+          <div class="stat-card action43" style="display:none" id="integrity-card43" onclick="openWeekFromStat43()"><div class="stat-num yellow" id="integrity-stat">0%</div><div class="stat-lbl">Plan integrity</div></div>
+          <div class="stat-card action43" id="outcomes-card43" onclick="openBigRocks49()"><div class="stat-num" id="outcomes-stat">0/3</div><div class="stat-lbl">Weekly big rocks</div></div>
+          <div class="stat-card action43" id="workout-card43" onclick="openWorkouts43()"><div class="stat-num" id="workout-stat">0/4</div><div class="stat-lbl">Workouts this week</div></div>
+        </div>
+      </section>
     </div>
-    <div class="os-kicker">Daily anchors</div><div class="anchor-list" id="anchor-list"></div><button class="close-day43" id="close-day43" onclick="openCloseDay43()">Close day</button>
-    <details><summary class="os-kicker">Tomorrow preview</summary><div class="next42" id="next42"></div></details>
-    <details><summary class="os-kicker">Idea parking lot</summary>
-    <div class="park-box"><div style="font-size:13px;color:#aaa49d;line-height:1.5">Capture it. Don't reorganize the week for it.</div><input class="idea-input" id="idea-input" placeholder="New idea…"><button class="tiny-btn" onclick="parkIdea()">Park idea</button><div class="park-tags" id="idea-tags"></div></div></details>
+    <section class="star27-section"><div class="star27-section-top"><h2>Take care of yourself</h2><button class="star27-link" id="close-day43" onclick="openCloseDay43()">Close day</button></div><div class="anchor-list" id="anchor-list"></div></section>
+    <details open id="star-inbox-details" class="star27-brief"><summary><span class="star27-brief-icon" aria-hidden="true">✳</span><span><b>Dotty's daily brief</b><small id="star-inbox-summary">Loading priority items…</small></span></summary><div class="park-box" id="star-priority-inbox">Loading curated alerts…</div></details>
+    <details class="star27-fold"><summary>Waiting on Dotty <span>Assignment status</span></summary><div class="park-box" id="star27-dotty-queue">No tracked assignments in STAR yet.</div></details>
+    <details class="star27-fold"><summary>Not today <span>Idea parking lot</span></summary><div class="park-box"><div>Capture it. Don't reorganize the week for it.</div><input class="idea-input" id="idea-input" placeholder="New idea…" aria-label="New idea"><button class="tiny-btn" onclick="parkIdea()">Park idea</button><div class="park-tags" id="idea-tags"></div></div></details>
+    <details class="star27-fold"><summary>Tomorrow <span>Preview</span></summary><div class="next42" id="next42"></div></details>
   </div>
 
   <!-- WEEK V4.1 -->
@@ -585,7 +677,7 @@ button:active{transform:scale(.96);}
 <div class="modal42" id="close-day-modal43" onclick="if(event.target===this)closeModal43('close-day-modal43')"><div class="sheet42"><div class="sheet-title42">CLOSE DAY</div><div id="close-day-body43"></div><button class="save42" onclick="saveCloseDay43()">Close this day</button><button class="cancel42" onclick="closeModal43('close-day-modal43')">Cancel</button></div></div>
 
 
-<div style="position:fixed;bottom:0;left:0;right:0;display:flex;flex-direction:row;background:#1E1E1E;border-top:1px solid rgba(255,255,255,0.08);z-index:9999;padding-bottom:env(safe-area-inset-bottom,0)">
+<div id="star-nav" class="bottom-nav" role="navigation" aria-label="STAR navigation" style="position:fixed;bottom:0;left:0;right:0;display:flex;flex-direction:row;background:#1E1E1E;border-top:1px solid rgba(255,255,255,0.08);z-index:9999;padding-bottom:env(safe-area-inset-bottom,0)">
   <button id="nb-today" onclick="showPanel('today',this)" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;border:none;background:none;cursor:pointer;font-family:monospace;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#DCCE73;min-height:60px">
     <span style="font-size:18px;line-height:1">◎</span>Today
   </button>
@@ -739,7 +831,7 @@ function getTasks(date){
 }
 function setSS(cls,msg,id='sync-today'){
   const el=document.getElementById(id);if(!el)return;
-  el.className='sync-line'+(cls==='ok'?' ok':cls==='go'?' go':cls==='er'?' er':'');
+  el.className=(id==='sync-today'?'star27-sync':'sync-line')+(cls==='ok'?' ok':cls==='go'?' go':cls==='er'?' er':'');
   el.textContent=msg;
 }
 function showKeySetup(){
@@ -1303,7 +1395,7 @@ function saveOS(){localStorage.setItem(OSK,JSON.stringify(os));if(sb)cloudSave(O
 function osDate(d=new Date()){const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
 function osDow(d=new Date()){return DAYS_STR[d.getDay()]}
 function weekKey(d=new Date()){const x=new Date(d);const dow=x.getDay();x.setDate(x.getDate()-(dow===0?6:dow-1));return osDate(x)}
-function anchorDefs(d=new Date()){const arr=[['god','God before feed','Prayer / Scripture before recreational scrolling'],['primary','Primary work first','Complete the day’s primary focus before recreational scrolling']];return arr}
+function anchorDefs(d=new Date()){return [['god','God before feed','Prayer / Scripture'],['primary','Primary work first','Protect the finish line'],['workout','Workout','Train or exercise'],['art','Make art','Protected creative time'],['family','Family','Be present']]}
 function togglePrimary(){const k=osDate();os.primaryDone[k]=!os.primaryDone[k];saveOS()}
 function toggleAnchor(k){const key=osDate()+'_'+k;os.anchors[key]=!os.anchors[key];if(k==='workout')os.workouts[osDate()]=os.anchors[key];saveOS()}
 function parkIdea(){const el=document.getElementById('idea-input');const t=el.value.trim();if(!t)return;os.ideas.unshift({text:t,date:osDate()});el.value='';saveOS()}
@@ -1343,14 +1435,16 @@ function load42(){try{return JSON.parse(localStorage.getItem(OS42K)||'{}')}catch
 let os42=Object.assign({weeks:{},commitments:[],locks:{},reviewNotes:{},drifts:[]},load42());
 function save42(){localStorage.setItem(OS42K,JSON.stringify(os42));if(sb)cloudSave(OS42K,os42);renderOS42()}
 function weekStart42(index){const d=new Date(OS42_START);d.setDate(d.getDate()+index*7);return d}
-function currentWeekIndex42(){const n=new Date();n.setHours(0,0,0,0);const sun=new Date('2026-09-20T00:00:00');if(n<=sun)return 0;return Math.max(0,Math.floor((n-OS42_START)/604800000))}
+function starCalendarDay42(d){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
+function starWeekIndex42(d){return Math.max(0,Math.floor((starCalendarDay42(d)-starCalendarDay42(OS42_START))/604800000))}
+function currentWeekIndex42(){return starWeekIndex42(new Date())}
 function selectedWeekIndex42(){return currentWeekIndex42()+osWeekOffset42}
 function wk42(i=selectedWeekIndex42()){return 'w'+String(i+1).padStart(2,'0')}
 function date42(d){const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
 function fmtRange42(start){const end=new Date(start);end.setDate(end.getDate()+6);const a=start.toLocaleDateString('en-US',{month:'short',day:'numeric'});const b=end.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});return a+'–'+b}
 function cloneOutcomes42(){return JSON.parse(JSON.stringify(DEFAULT_OS.outcomes))}
 function ensureWeek42(i=selectedWeekIndex42()){const k=wk42(i);if(!os42.weeks[k])os42.weeks[k]={outcomes:cloneOutcomes42()};return os42.weeks[k]}
-function outcomeForDate42(d){const idx=Math.max(0,Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-OS42_START)/604800000));const w=ensureWeek42(idx);return w.outcomes[DAYS_STR[d.getDay()]]||DEFAULT_OS.outcomes[DAYS_STR[d.getDay()]]}
+function outcomeForDate42(d){const idx=starWeekIndex42(d);const w=ensureWeek42(idx);return w.outcomes[DAYS_STR[d.getDay()]]||DEFAULT_OS.outcomes[DAYS_STR[d.getDay()]]}
 function commitmentsFor42(ds){return os42.commitments.filter(c=>c.date===ds).sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'))}
 function shiftOSWeek(n){osWeekOffset42+=n;if(selectedWeekIndex42()<0)osWeekOffset42-=n;renderOS42()}
 function saveOutcome42(dow,field,val){const i=selectedWeekIndex42(),w=ensureWeek42(i),old=w.outcomes[dow][field];if(old!==val&&os42.locks[wk42(i)]){const why=prompt('This week is locked. Why are you changing the plan?\n\nNew information / Emergency / Poor original plan / Avoidance / New idea')||'Unspecified';os42.drifts.push({date:new Date().toISOString(),week:wk42(i),day:dow,field,from:old,to:val,why})}w.outcomes[dow][field]=val;save42()}
@@ -1387,7 +1481,7 @@ function saveEditCommit43(){const c=os42.commitments.find(x=>String(x.id)===Stri
 function deleteEditCommit43(){if(editingCommit43==null)return;if(confirm('Delete this item?')){delCommitment42(editingCommit43);closeEditCommit43()}}
 function carryForward43(id){const c=os42.commitments.find(x=>String(x.id)===String(id));if(!c)return;const d=new Date();c.date=date42(d);c.completed=false;c.completedAt=null;save42()}
 function dismissCarry43(id){const c=os42.commitments.find(x=>String(x.id)===String(id));if(!c)return;c.dismissed=true;save42()}
-function unfinishedBeforeToday43(){const today=date42(new Date());return os42.commitments.filter(c=>c.date<today&&!c.completed&&!c.dismissed).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8)}
+function unfinishedBeforeToday43(){const today=date42(new Date());return os42.commitments.filter(c=>c.date<today&&!c.completed&&!c.dismissed).sort((a,b)=>b.date.localeCompare(a.date))}
 
 function weekDates43(){const i=currentWeekIndex42(),start=weekStart42(i);return Array.from({length:7},(_,j)=>{const d=new Date(start);d.setDate(start.getDate()+j);return d})}
 function openWorkouts43(){renderWorkouts43();document.getElementById('workout-modal43').classList.add('open')}
@@ -1757,24 +1851,80 @@ try{renderSettings()}catch(e){}
 </script>
 
 
+
+<script>
+/* STAR 2027: read existing plan and display project next actions without new data categories. */
+function star27EditToday(){
+  osWeekOffset42=0;openWeekFromStat43();
+  const date=date42(new Date());const idx=weekDates43().findIndex(d=>date42(d)===date);
+  const rows=document.querySelectorAll('#outcome-days .outcome-day');
+  if(idx>=0&&rows[idx])rows[idx].scrollIntoView({behavior:'smooth',block:'center'});
+}
+function star27AddProject(label){
+  openCommitment42(date42(new Date()));const category=document.getElementById('cap-cat42');if(category)category.value=label;
+}
+function star27ProjectCard(name,kind,color,rx){
+  const card=document.createElement('article');card.className='star27-project';
+  const glyph=document.createElement('span');glyph.className='star27-glyph '+color;glyph.textContent=color==='yellow'?'↗':'✳';
+  const main=document.createElement('div');main.className='star27-project-main';
+  const h=document.createElement('h3');h.textContent=name;main.append(h);
+  const today=date42(new Date());
+  const entries=commitmentsFor42(today).filter(c=>!c.dismissed&&rx.test(String(c.category||'')+' '+String(c.title||'')));
+  const open=entries.filter(c=>!c.completed),chosen=open[0];
+  const label=document.createElement('p');label.textContent=chosen?chosen.title:entries.length?'All scheduled actions complete.':'No next action scheduled.';main.append(label);
+  const small=document.createElement('small');small.textContent=kind+(open.length>1?' · '+open.length+' OPEN':'');main.append(small);
+  const btn=document.createElement('button');btn.type='button';
+  if(chosen){btn.className='check43';btn.textContent='✓';btn.setAttribute('aria-label','Complete '+name+' next action');btn.onclick=()=>toggleCommit43(chosen.id);}
+  else{btn.className='star27-link';btn.textContent='+ Add';btn.onclick=()=>star27AddProject(name);}
+  card.append(glyph,main,btn);return card;
+}
+function star27Render(){
+  const now=new Date(),plan=outcomeForDate42(now),today=osDate(now);
+  const dateEl=document.getElementById('os-date');dateEl.innerHTML='';
+  const date=document.createElement('b');date.textContent=now.toLocaleDateString('en-US',{month:'short',day:'2-digit'}).toUpperCase();dateEl.append(date);
+  const year=document.createElement('span');year.textContent=now.getFullYear()+' / Q'+(Math.floor(now.getMonth()/3)+1);dateEl.append(year);
+  const greeting=document.getElementById('star27-greeting');greeting.textContent=(now.getHours()<12?'Good morning':now.getHours()<18?'Good afternoon':'Good evening')+', AR.';
+  document.getElementById('primary-tag').textContent="TODAY'S FINISH LINE";
+  document.getElementById('primary-project').textContent=plan.project||'TODAY';
+  document.getElementById('primary-title').textContent=plan.title||'Choose the one thing that makes today count.';
+  document.getElementById('primary-done').textContent='Done means: '+(plan.done||'Set one clear outcome for today.');
+  document.getElementById('focus-time').textContent=plan.focus||'FLEX';
+  document.getElementById('star27-contracted').textContent=money(os.revenue?.contracted);
+  document.getElementById('star27-pipeline').textContent=money(os.revenue?.pipeline);
+  const proj=document.getElementById('star27-projects');
+  proj.replaceChildren(star27ProjectCard('ScalogicAI','REVENUE / CASH ENGINE','yellow',/scalogic|outreach|lead|prospect|client proposal/i),star27ProjectCard('MELANING','VENTURE / PROTECTED FOCUS','purple',/melaning|melanin/i));
+  const box=document.getElementById('star27-dotty-queue');
+  const q=Array.isArray(os42.dottyQueue)?os42.dottyQueue.filter(a=>a&&a.title):[];
+  box.replaceChildren();
+  if(!q.length){box.textContent='No tracked assignments in STAR yet.'}
+  else{q.slice(0,8).forEach(a=>{const r=document.createElement('p');r.textContent=[a.status,a.title].filter(Boolean).join(' · ');box.append(r)});}
+}
+const star27Render42=renderOS42;renderOS42=function(){star27Render42();star27Render()};
+const star27RenderOS=renderOS;renderOS=function(){star27RenderOS();star27Render()};
+document.getElementById('revenue-card43').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRevenue43()}});
+const star27ShowPanel=showPanel;showPanel=function(id,btn){star27ShowPanel(id,btn);window.scrollTo(0,0);};
+star27Render();
+</script>
+
 <script>
 (function(){
 const client=window.supabase.createClient('https://mjsyxnhagremaaxqtute.supabase.co',"sb_publishable_lFrBRJQc8tXlQB6SmWJUpg_RH123YoX",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const keys=['ar_plan_v3','ar_notes_v1','ar_base_sched','ar_os_v41','ar_os_v42','ar_big_rocks_v1'];
 let ready=false,busy=false;
-const gate=document.createElement('div');
-gate.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#111;color:#eee;display:grid;place-items:center;padding:24px';
-gate.innerHTML='<div style="max-width:420px;width:100%"><h1>STAR</h1><p>Turning conversations into action.</p><form><label for="star-email">Your authorized email</label><input id="star-email" type="email" required autocomplete="email" style="display:block;width:100%;padding:12px;margin:12px 0"><button type="submit" style="padding:12px">Send sign-in link</button></form><p id="star-auth-status" role="status"></p></div>';
-document.body.appendChild(gate);
+const gate=document.getElementById('star-auth-gate');
+const form=gate.querySelector('#star-auth-form'),loading=gate.querySelector('#star-auth-loading');
 const status=t=>gate.querySelector('#star-auth-status').textContent=t;
-gate.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;try{const {error}=await client.auth.signInWithOtp({email:gate.querySelector('input').value.trim(),options:{shouldCreateUser:false,emailRedirectTo:'https://ar101280.github.io/arnold-command-center/'}});if(error)throw error;status('Check your email for the sign-in link.')}catch(err){status(err.message)}finally{b.disabled=false}};
+function gateVisible(v){document.body.classList.toggle('star-gated',v);gate.hidden=!v;}
+function loadingView(message='Restoring your secure session…'){gateVisible(true);form.hidden=true;loading.hidden=false;loading.querySelector('p').textContent=message;status('');}
+function loginView(message=''){gateVisible(true);loading.hidden=true;form.hidden=false;status(message);}
+gate.querySelector('#star-email-link').onclick=async()=>{const inp=gate.querySelector('#star-email');if(!inp.reportValidity())return;const b=gate.querySelector('#star-email-link');b.disabled=true;try{const {error}=await client.auth.signInWithOtp({email:inp.value.trim(),options:{shouldCreateUser:false,emailRedirectTo:'https://ar101280.github.io/arnold-command-center/'}});if(error)throw error;status('Check your email for the sign-in link.')}catch(err){status(err.message)}finally{b.disabled=false}};
 async function session(){const {data,error}=await client.auth.getUser();if(error||!data.user)throw Error('Sign in required');return data.user}
 const revisions=new Map(), pending=new Map(), conflicts=new Set();
 async function load(k){await session();const {data,error}=await client.from('ar_data').select('value,updated_at').eq('uid',SHARED_UID45).eq('key',k).maybeSingle();if(error)throw error;revisions.set(k,data?data.updated_at:null);return data?JSON.parse(data.value):null}
 async function save(k,v){if(!ready)throw Error('Cloud not ready');const snapshot=JSON.stringify(v);const previous=pending.get(k)||Promise.resolve();const job=previous.catch(()=>{}).then(async()=>{if(conflicts.has(k))throw Error('Unresolved cloud conflict');await session();if(!revisions.has(k))throw Error('Refresh required before saving');const revision=revisions.get(k);let result;if(revision===null){result=await client.from('ar_data').insert({uid:SHARED_UID45,key:k,value:snapshot,updated_at:new Date().toISOString()}).select('updated_at').single()}else{result=await client.from('ar_data').update({value:snapshot,updated_at:new Date().toISOString()}).eq('uid',SHARED_UID45).eq('key',k).eq('updated_at',revision).select('updated_at').maybeSingle()}if(result.error||!result.data){conflicts.add(k);localStorage.setItem('star_unsynced_'+k,snapshot);throw Error('Cloud changed or save failed. Local edit retained; refresh to reconcile.')}revisions.set(k,result.data.updated_at);return true});pending.set(k,job);try{return await job}finally{if(pending.get(k)===job)pending.delete(k)}}
 function renderPriorityInbox(){const box=document.getElementById('star-priority-inbox'),summary=document.getElementById('star-inbox-summary');if(!box)return;box.replaceChildren();const items=Array.isArray(os42.priorityInbox)?os42.priorityInbox:[],active=items.filter(x=>!x.handledAt);summary.textContent='Priority inbox · '+active.length+' unhandled';if(!active.length)box.textContent='No unhandled priority items.';function row(item,parent){const el=document.createElement('div');el.style.cssText='padding:12px 0;border-bottom:1px solid var(--border)';const a=document.createElement('a');a.textContent=String(item.title||'Priority item');a.style.cssText='color:var(--yellow);font-weight:600';try{const u=new URL(item.url);if(u.protocol==='https:'&&['mail.google.com','calendar.google.com'].includes(u.hostname)){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}}catch(e){}el.appendChild(a);const p=document.createElement('div');p.style.cssText='font-size:12px;color:var(--muted);margin-top:5px';p.textContent=[item.priority==='urgent'?'URGENT':'IMPORTANT',item.account,item.date,item.action].filter(Boolean).join(' · ');el.appendChild(p);const b=document.createElement('button');b.textContent=item.handledAt?'Restore':'Mark handled';b.onclick=async()=>{b.disabled=true;const old=item.handledAt;item.handledAt=old?null:new Date().toISOString();try{await save('ar_os_v42',os42);localStorage.setItem('ar_os_v42',JSON.stringify(os42));renderPriorityInbox()}catch(e){item.handledAt=old;b.disabled=false;alert('Could not save: '+e.message)}};el.appendChild(b);parent.appendChild(el)}active.sort((a,b)=>Number(b.priority==='urgent')-Number(a.priority==='urgent')).forEach(x=>row(x,box));const handled=items.filter(x=>x.handledAt);if(handled.length){const d=document.createElement('details'),t=document.createElement('summary');t.textContent=handled.length+' handled · View';d.appendChild(t);handled.forEach(x=>row(x,d));box.appendChild(d)}}
 async function verify(){await session();if(!await load('ar_plan_v3'))throw Error('Authorized cloud data not found');return true}
-async function pull(){if(busy||pending.size||conflicts.size)return;busy=true;try{await verify();const vals=await Promise.all(keys.map(load));for(let i=0;i<keys.length;i++){if(vals[i]!==null){const old=localStorage.getItem(keys[i]);if(old!==null&&!localStorage.getItem('star_backup_'+keys[i]))localStorage.setItem('star_backup_'+keys[i],old);localStorage.setItem(keys[i],JSON.stringify(vals[i]))}}if(vals[0])app=vals[0];if(vals[3])os=Object.assign({},DEFAULT_OS,vals[3]);if(vals[4])os42=Object.assign({weeks:{},commitments:[],locks:{},reviewNotes:{},drifts:[],revenueLog:[],dayClosures:{}},vals[4]);renderOS();renderOS42();window.starRenderRocks?.();renderPriorityInbox();ready=true;sb=client;gate.style.display='none';setSS('ok','Cloud synced','sync-today')}finally{busy=false}}
+async function pull(){if(busy||pending.size||conflicts.size)return;busy=true;try{await verify();const vals=await Promise.all(keys.map(load));for(let i=0;i<keys.length;i++){if(vals[i]!==null){const old=localStorage.getItem(keys[i]);if(old!==null&&!localStorage.getItem('star_backup_'+keys[i]))localStorage.setItem('star_backup_'+keys[i],old);localStorage.setItem(keys[i],JSON.stringify(vals[i]))}}if(vals[0])app=vals[0];if(vals[3])os=Object.assign({},DEFAULT_OS,vals[3]);if(vals[4])os42=Object.assign({weeks:{},commitments:[],locks:{},reviewNotes:{},drifts:[],revenueLog:[],dayClosures:{}},vals[4]);renderOS();renderOS42();window.starRenderRocks?.();renderPriorityInbox();ready=true;sb=client;gateVisible(false);setSS('ok','Cloud synced','sync-today')}finally{busy=false}}
 window.cloudLoadForUid45=(k,u)=>{if(u&&u!==SHARED_UID45)throw Error('Legacy access disabled');return load(k)};
 window.cloudSaveForUid45=(k,v,u)=>{if(u&&u!==SHARED_UID45)throw Error('Legacy access disabled');return save(k,v)};
 window.cloudLoad=load;window.cloudSave=async(k,v)=>{try{return await save(k,v)}catch(e){setSS('er','Cloud save failed','sync-today');return false}};
@@ -1782,18 +1932,21 @@ window.ARCloud52={load,save,verify};
 window.verifyCloud46=async()=>{try{await verify();return {ok:true}}catch(e){return {ok:false,msg:e.message}}};
 window.manualPull47=window.manualSync46=async()=>{try{await pull()}catch(e){setSS('er','Cloud pull failed','sync-today');status(e.message)}};
 window.manualPush47=()=>alert('Bulk overwrite disabled in STAR beta.');
-window.connectSupabase=()=>{gate.style.display='grid';status('Sign in with your authorized email.')};
+window.connectSupabase=()=>{loginView('Sign in with your authorized email.')};
 window.initSupabase=()=>{sb=ready?client:null;return ready};sb=null;
-const signout=document.createElement('button');signout.textContent='STAR sign out';signout.style.cssText='position:fixed;top:54px;right:12px;z-index:2147483646;padding:8px;background:#222;color:#eee;border:1px solid #555;border-radius:8px;font-size:12px';signout.onclick=async()=>{ready=false;sb=null;gate.style.display='grid';await client.auth.signOut();status('Signed out.')};document.getElementById('star-account-settings').appendChild(signout);signout.style.cssText='padding:10px;background:#222;color:#eee;border:1px solid #555;border-radius:8px;margin:6px';
-const passwordForm=document.createElement('form');
-passwordForm.style.cssText='margin-top:16px';
-passwordForm.innerHTML='<label for="star-password">Password</label><input id="star-password" type="password" autocomplete="current-password" required style="display:block;width:100%;padding:12px;margin:12px 0"><button type="submit" style="padding:12px">Sign in with password</button>';
-gate.querySelector('form').after(passwordForm);
-passwordForm.onsubmit=async e=>{e.preventDefault();const b=passwordForm.querySelector('button');b.disabled=true;try{const {error}=await client.auth.signInWithPassword({email:gate.querySelector('#star-email').value.trim(),password:passwordForm.querySelector('input').value});if(error)throw error;passwordForm.reset();await pull()}catch(err){status(err.message)}finally{b.disabled=false}};
+const signout=document.createElement('button');signout.textContent='STAR sign out';signout.style.cssText='position:fixed;top:54px;right:12px;z-index:2147483646;padding:8px;background:#222;color:#eee;border:1px solid #555;border-radius:8px;font-size:12px';signout.onclick=async()=>{loadingView('Signing out…');ready=false;sb=null;try{const {error}=await client.auth.signOut();if(error)throw error;loginView('Signed out.')}catch(err){loadingView('Could not sign out. Reload to retry.');status(err.message)}};document.getElementById('star-account-settings').appendChild(signout);signout.style.cssText='padding:10px;background:#222;color:#eee;border:1px solid #555;border-radius:8px;margin:6px';
+const passwordForm=form.querySelector('form');
+passwordForm.onsubmit=async e=>{e.preventDefault();const b=passwordForm.querySelector('button');b.disabled=true;try{const {error}=await client.auth.signInWithPassword({email:gate.querySelector('#star-email').value.trim(),password:passwordForm.querySelector('#star-password').value});if(error)throw error;passwordForm.querySelector('#star-password').value='';loadingView('Restoring your private workspace…');await pull()}catch(err){loginView(err.message)}finally{b.disabled=false}};
 const setup=document.createElement('button');setup.textContent='Set STAR password';setup.style.cssText='position:fixed;top:12px;right:12px;z-index:2147483646;padding:10px 14px;background:#e4d66d;color:#111;border:0;border-radius:8px;font-size:12px;cursor:pointer';setup.onclick=()=>{if(!ready)return;const dialog=document.createElement('dialog');dialog.innerHTML='<form><h3>Set STAR password</h3><label>New password (12+ characters)<input type="password" autocomplete="new-password" minlength="12" required style="display:block;padding:12px;margin:12px 0"></label><button type="submit">Save password</button> <button type="button">Cancel</button><p role="status"></p></form>';document.body.appendChild(dialog);dialog.querySelector('button[type=button]').onclick=()=>dialog.close();dialog.onclose=()=>dialog.remove();dialog.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=dialog.querySelector('button[type=submit]');b.disabled=true;try{await session();const {error}=await client.auth.updateUser({password:dialog.querySelector('input').value});if(error)throw error;dialog.close();alert('STAR password saved.')}catch(err){dialog.querySelector('p').textContent=err.message}finally{b.disabled=false}};dialog.showModal()};document.getElementById('star-account-settings').appendChild(setup);setup.style.cssText='padding:10px;background:#e4d66d;color:#111;border:0;border-radius:8px;margin:6px';
 
-client.auth.onAuthStateChange((event,s)=>{if(!s){ready=false;sb=null;gate.style.display='grid'}else if(!ready)setTimeout(()=>pull().catch(e=>status(e.message)),0)});
-client.auth.getSession().then(({data})=>{if(data.session)pull().catch(e=>status(e.message))});
+async function restoreSession(){
+  try{const {data,error}=await client.auth.getSession();if(error)throw error;
+    if(!data.session){ready=false;sb=null;loginView();return;}
+    loadingView('Restoring your private workspace…');await pull();
+  }catch(err){loadingView('Could not connect to STAR. Your saved data has not been changed.');status(err.message);}
+}
+client.auth.onAuthStateChange((event,s)=>{if(event==='SIGNED_OUT'){ready=false;sb=null;loginView('Signed out.')}else if(s&&!ready&&event!=='INITIAL_SESSION')setTimeout(()=>{if(!ready&&!busy)restoreSession()},0)});
+restoreSession();
 async function refreshIfChanged(){if(!ready||busy||pending.size||conflicts.size||document.hidden||document.querySelector('.modal.open')||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;try{const {data,error}=await client.from('ar_data').select('key,updated_at').eq('uid',SHARED_UID45);if(error)throw error;if(data.some(r=>keys.includes(r.key)&&revisions.get(r.key)!==r.updated_at))await pull()}catch(e){console.warn('STAR refresh',e.message)}}
 setInterval(refreshIfChanged,30000);document.addEventListener('visibilitychange',refreshIfChanged);
 
