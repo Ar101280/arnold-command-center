@@ -663,6 +663,11 @@ body,button,input,textarea,select{font-family:var(--star-sans)}
 </div>
 
 <main class="main">
+<div id="star-recovery27" hidden style="border:1px solid var(--yellow);padding:12px;margin:12px 0;border-radius:8px" role="status">
+<p id="star-recovery-text27" style="font-size:13px;margin:0 0 8px"></p>
+<button type="button" class="star27-link" id="star-recovery-retry27">Retry sync</button>
+<button type="button" class="star27-link" id="star-recovery-export27">Download unsynced edits</button>
+</div>
 
   <!-- STAR 2027 · Today · existing operational IDs retained -->
   <div class="panel active" id="panel-today">
@@ -2142,9 +2147,77 @@ function loadingView(message='Restoring your secure session…'){gateVisible(tru
 function loginView(message=''){gateVisible(true);loading.hidden=true;form.hidden=false;status(message);}
 gate.querySelector('#star-email-link').onclick=async()=>{const inp=gate.querySelector('#star-email');if(!inp.reportValidity())return;const b=gate.querySelector('#star-email-link');b.disabled=true;try{const {error}=await client.auth.signInWithOtp({email:inp.value.trim(),options:{shouldCreateUser:false,emailRedirectTo:'https://ar101280.github.io/arnold-command-center/'}});if(error)throw error;status('Check your email for the sign-in link.')}catch(err){status(err.message)}finally{b.disabled=false}};
 async function session(){const {data,error}=await client.auth.getUser();if(error||!data.user)throw Error('Sign in required');return data.user}
-const revisions=new Map(), pending=new Map(), conflicts=new Set();
-async function load(k){await session();const {data,error}=await client.from('ar_data').select('value,updated_at').eq('uid',SHARED_UID45).eq('key',k).maybeSingle();if(error)throw error;revisions.set(k,data?data.updated_at:null);return data?JSON.parse(data.value):null}
-async function save(k,v){if(!ready)throw Error('Cloud not ready');const snapshot=JSON.stringify(v);const previous=pending.get(k)||Promise.resolve();const job=previous.catch(()=>{}).then(async()=>{if(conflicts.has(k))throw Error('Unresolved cloud conflict');await session();if(!revisions.has(k))throw Error('Refresh required before saving');const revision=revisions.get(k);let result;if(revision===null){result=await client.from('ar_data').insert({uid:SHARED_UID45,key:k,value:snapshot,updated_at:new Date().toISOString()}).select('updated_at').single()}else{result=await client.from('ar_data').update({value:snapshot,updated_at:new Date().toISOString()}).eq('uid',SHARED_UID45).eq('key',k).eq('updated_at',revision).select('updated_at').maybeSingle()}if(result.error||!result.data){conflicts.add(k);localStorage.setItem('star_unsynced_'+k,snapshot);throw Error('Cloud changed or save failed. Local edit retained; refresh to reconcile.')}revisions.set(k,result.data.updated_at);return true});pending.set(k,job);try{return await job}finally{if(pending.get(k)===job)pending.delete(k)}}
+// Keep a versioned local edit until the cloud positively confirms it.
+// Three-way merge only independent changes; concurrent edits to arrays or the
+// same value require review rather than overwriting either side.
+const revisions=new Map(), baselines=new Map(), viewBaselines=new Map(), pending=new Map(), queuedSnapshots=new Map(), conflicts=new Set();
+let recoveryOwner=null;
+const clone=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+const plain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+function equal(a,b){
+ if(a===b)return true;
+ if(Array.isArray(a)&&Array.isArray(b))return a.length===b.length&&a.every((v,i)=>equal(v,b[i]));
+ if(plain(a)&&plain(b))return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k]));
+ return false;
+}
+function mergeEdit(base,local,remote){
+ if(equal(local,base))return remote;
+ if(equal(remote,base)||equal(local,remote))return local;
+ if(plain(base)&&plain(local)&&plain(remote)){
+  const entries=[];
+  for(const k of new Set([...Object.keys(base),...Object.keys(local),...Object.keys(remote)])){
+   const get=(obj)=>Object.hasOwn(obj,k)?obj[k]:undefined;
+   const merged=mergeEdit(get(base),get(local),get(remote));
+   if(merged!==undefined)entries.push([k,merged]);
+  }
+  return Object.fromEntries(entries);
+ }
+ throw Error('Both copies changed the same field');
+}
+const recoveryKey=k=>'star_recovery_v2_'+recoveryOwner+'_'+k;
+function readDrafts(k){const raw=localStorage.getItem(recoveryKey(k));return raw?JSON.parse(raw):[]}
+function writeDrafts(k,items){if(items.length)localStorage.setItem(recoveryKey(k),JSON.stringify(items));else localStorage.removeItem(recoveryKey(k));}
+function retain(k,base,value){const records=readDrafts(k);if(!records.some(r=>equal(r.base,base)&&equal(r.value,value)))records.push({id:crypto.randomUUID(),base,value,createdAt:new Date().toISOString()});writeDrafts(k,records);conflicts.add(k);}
+function showRecovery(){
+ const box=document.getElementById('star-recovery27');if(!box)return;
+ const legacy=keys.filter(k=>localStorage.getItem('star_unsynced_'+k)!==null);
+ const saved=recoveryOwner?keys.filter(k=>readDrafts(k).length):[];
+ box.hidden=!ready||(!legacy.length&&!saved.length);
+ if(!box.hidden)document.getElementById('star-recovery-text27').textContent='An edit is saved on this device but not yet synced. Retry sync to merge independent changes. If it still needs review, your draft is safe; newer cloud data will not be overwritten.';
+}
+async function load(k){const user=await session();recoveryOwner=user.id;const {data,error}=await client.from('ar_data').select('value,updated_at').eq('uid',SHARED_UID45).eq('key',k).maybeSingle();if(error)throw error;const value=data?JSON.parse(data.value):null;revisions.set(k,data?data.updated_at:null);baselines.set(k,clone(value));return value}
+async function writeVersion(k,value){
+ const revision=revisions.get(k),snapshot=JSON.stringify(value);
+ const stamp=Math.max(Date.now(),Number.isFinite(Date.parse(revision))?Date.parse(revision)+1:0);
+ const record={value:snapshot,updated_at:new Date(stamp).toISOString()};
+ let result;if(revision===null){result=await client.from('ar_data').insert({uid:SHARED_UID45,key:k,...record}).select('updated_at').single()}else{result=await client.from('ar_data').update(record).eq('uid',SHARED_UID45).eq('key',k).eq('updated_at',revision).select('updated_at').maybeSingle()}
+ if(result.error||!result.data)throw Error('Cloud changed or connection failed');
+ revisions.set(k,result.data.updated_at);baselines.set(k,clone(value));return true;
+}
+async function save(k,v){
+ if(!ready||!recoveryOwner)throw Error('Cloud not ready');const snapshot=JSON.parse(JSON.stringify(v)),base=queuedSnapshots.get(k)??viewBaselines.get(k);const previous=pending.get(k)||Promise.resolve();queuedSnapshots.set(k,snapshot);
+ const job=previous.catch(()=>{}).then(async()=>{
+  if(!revisions.has(k))throw Error('Refresh required before saving');
+  // Do not overwrite an earlier unresolved draft with a second attempt.
+  const olderDrafts=readDrafts(k).length;retain(k,base,snapshot);
+  try{
+   if(busy||olderDrafts||!equal(base,baselines.get(k)))throw Error('Reconciliation needed');
+   await session();await writeVersion(k,snapshot);
+   writeDrafts(k,[]);viewBaselines.set(k,clone(snapshot));conflicts.delete(k);return true;
+  }catch(e){showRecovery();setSS('er','Edit retained · retry sync','sync-today');throw Error('Edit retained on this device. Retry sync to reconcile.')}
+ });
+ pending.set(k,job);try{return await job}finally{if(pending.get(k)===job){pending.delete(k);queuedSnapshots.delete(k);}showRecovery()}
+}
+async function recoverDrafts(k,remote){
+ const drafts=readDrafts(k);
+ for(const d of drafts){
+  let merged;
+  try{merged=mergeEdit(d.base,d.value,remote);if(!equal(merged,remote)){await writeVersion(k,merged);remote=merged;}}
+  catch(e){conflicts.add(k);return remote;}
+  writeDrafts(k,readDrafts(k).filter(r=>r.id!==d.id));
+ }
+ if(readDrafts(k).length)conflicts.add(k);else conflicts.delete(k);return remote;
+}
 // Reading data lives in its own owner-only cloud row so it never rewrites the weekly plan.
 const readingMonths=['January','February','March','April','May','June','July','August','September','October','November','December'];
 let readingState={},readingBusy=false,readingEditing=null,readingTrigger=null;
@@ -2179,13 +2252,19 @@ readingEl('reading-form27').onsubmit=async e=>{e.preventDefault();if(readingEdit
 
 function renderPriorityInbox(){const box=document.getElementById('star-priority-inbox'),summary=document.getElementById('star-inbox-summary');if(!box)return;box.replaceChildren();const items=Array.isArray(os42.priorityInbox)?os42.priorityInbox:[],active=items.filter(x=>!x.handledAt&&!x.archivedAt);const meta=os42.priorityInboxMeta||{};let checked='Not refreshed yet';if(meta.checkedAt&&!isNaN(Date.parse(meta.checkedAt)))checked='Checked '+new Date(meta.checkedAt).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Los_Angeles'})+' PT';summary.textContent='Priority inbox · '+active.length+' unhandled · '+checked+(Array.isArray(meta.accountsChecked)?' · '+meta.accountsChecked.length+'/3 inboxes':'');if(!active.length)box.textContent='No unhandled priority items.';function row(item,parent){const el=document.createElement('div');el.style.cssText='padding:12px 0;border-bottom:1px solid var(--border)';const a=document.createElement('a');a.textContent=String(item.title||'Priority item');a.style.cssText='color:var(--yellow);font-weight:600';try{const u=new URL(item.url);if(u.protocol==='https:'&&['mail.google.com','calendar.google.com'].includes(u.hostname)){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}}catch(e){}el.appendChild(a);const p=document.createElement('div');p.style.cssText='font-size:12px;color:var(--muted);margin-top:5px';p.textContent=[item.priority==='urgent'?'URGENT':'IMPORTANT',item.account,item.date,item.action,item.archivedAt?item.archiveReason||'Archived':null].filter(Boolean).join(' · ');el.appendChild(p);if(!item.archivedAt){const b=document.createElement('button');b.textContent=item.handledAt?'Restore':'Mark handled';b.onclick=async()=>{b.disabled=true;const old=item.handledAt;item.handledAt=old?null:new Date().toISOString();try{await save('ar_os_v42',os42);localStorage.setItem('ar_os_v42',JSON.stringify(os42));renderPriorityInbox()}catch(e){item.handledAt=old;b.disabled=false;alert('Could not save: '+e.message)}};el.appendChild(b)}parent.appendChild(el)}active.sort((a,b)=>Number(b.priority==='urgent')-Number(a.priority==='urgent')).forEach(x=>row(x,box));const handled=items.filter(x=>x.handledAt||x.archivedAt);if(handled.length){const d=document.createElement('details'),t=document.createElement('summary');t.textContent=handled.length+' handled or archived · View';d.appendChild(t);handled.forEach(x=>row(x,d));box.appendChild(d)}}
 async function verify(){await session();if(!await load('ar_plan_v3'))throw Error('Authorized cloud data not found');return true}
-async function pull(){if(busy||pending.size||conflicts.size)return;busy=true;try{await verify();const vals=await Promise.all(keys.map(load));for(let i=0;i<keys.length;i++){if(vals[i]!==null){const old=localStorage.getItem(keys[i]);if(old!==null&&!localStorage.getItem('star_backup_'+keys[i]))localStorage.setItem('star_backup_'+keys[i],old);localStorage.setItem(keys[i],JSON.stringify(vals[i]))}}if(vals[0])app=vals[0];if(vals[3])os=Object.assign({},DEFAULT_OS,vals[3]);if(vals[4])os42=Object.assign({weeks:{},commitments:[],locks:{},reviewNotes:{},drifts:[],revenueLog:[],dayClosures:{}},vals[4]);renderOS();renderOS42();window.starRenderRocks?.();renderPriorityInbox();readingState=vals[6]&&typeof vals[6]==='object'?vals[6]:{};ready=true;sb=client;renderReading();gateVisible(false);setSS('ok','Cloud synced','sync-today')}finally{busy=false}}
+async function pull(){if(busy||pending.size)return;busy=true;try{await verify();const vals=await Promise.all(keys.map(load));for(let i=0;i<keys.length;i++)vals[i]=await recoverDrafts(keys[i],vals[i]);for(let i=0;i<keys.length;i++)viewBaselines.set(keys[i],clone(vals[i]));for(let i=0;i<keys.length;i++){if(vals[i]!==null){const old=localStorage.getItem(keys[i]);if(old!==null&&!localStorage.getItem('star_backup_'+keys[i]))localStorage.setItem('star_backup_'+keys[i],old);localStorage.setItem(keys[i],JSON.stringify(vals[i]))}}if(vals[0])app=vals[0];if(vals[3])os=Object.assign({},DEFAULT_OS,vals[3]);if(vals[4])os42=Object.assign({weeks:{},commitments:[],locks:{},reviewNotes:{},drifts:[],revenueLog:[],dayClosures:{}},vals[4]);renderOS();renderOS42();window.starRenderRocks?.();renderPriorityInbox();readingState=vals[6]&&typeof vals[6]==='object'?vals[6]:{};ready=true;sb=client;renderReading();gateVisible(false);showRecovery();setSS(conflicts.size?'er':'ok',conflicts.size?'Edit retained · retry sync':'Cloud synced','sync-today')}finally{busy=false}}
 window.cloudLoadForUid45=(k,u)=>{if(u&&u!==SHARED_UID45)throw Error('Legacy access disabled');return load(k)};
 window.cloudSaveForUid45=(k,v,u)=>{if(u&&u!==SHARED_UID45)throw Error('Legacy access disabled');return save(k,v)};
 window.cloudLoad=load;window.cloudSave=async(k,v)=>{try{return await save(k,v)}catch(e){setSS('er','Cloud save failed','sync-today');return false}};
 window.ARCloud52={load,save,verify};
 window.verifyCloud46=async()=>{try{await verify();return {ok:true}}catch(e){return {ok:false,msg:e.message}}};
 window.manualPull47=window.manualSync46=async()=>{try{await pull()}catch(e){setSS('er','Cloud pull failed','sync-today');status(e.message)}};
+document.getElementById('star-recovery-retry27').onclick=()=>window.manualPull47();
+document.getElementById('star-recovery-export27').onclick=()=>{
+ if(!ready||!recoveryOwner)return;
+ const saved=Object.fromEntries(keys.map(k=>[k,{drafts:readDrafts(k),legacy:localStorage.getItem('star_unsynced_'+k)}]).filter(([k,v])=>v.drafts.length||v.legacy));
+ const blob=new Blob([JSON.stringify(saved,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='STAR-unsynced-edits.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
 window.manualPush47=()=>alert('Bulk overwrite disabled in STAR beta.');
 window.connectSupabase=()=>{loginView('Sign in with your authorized email.')};
 window.initSupabase=()=>{sb=ready?client:null;return ready};sb=null;
@@ -2202,7 +2281,7 @@ async function restoreSession(){
 }
 client.auth.onAuthStateChange((event,s)=>{if(event==='SIGNED_OUT'){ready=false;sb=null;loginView('Signed out.')}else if(s&&!ready&&event!=='INITIAL_SESSION')setTimeout(()=>{if(!ready&&!busy)restoreSession()},0)});
 restoreSession();
-async function refreshIfChanged(){if(!ready||busy||pending.size||conflicts.size||document.hidden||document.querySelector('.modal.open, #reading-modal27.open')||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;try{const {data,error}=await client.from('ar_data').select('key,updated_at').eq('uid',SHARED_UID45);if(error)throw error;if(data.some(r=>keys.includes(r.key)&&revisions.get(r.key)!==r.updated_at))await pull()}catch(e){console.warn('STAR refresh',e.message)}}
+async function refreshIfChanged(){if(!ready||busy||pending.size||document.hidden||document.querySelector('.modal.open, #reading-modal27.open')||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;try{const {data,error}=await client.from('ar_data').select('key,updated_at').eq('uid',SHARED_UID45);if(error)throw error;if(conflicts.size||data.some(r=>keys.includes(r.key)&&revisions.get(r.key)!==r.updated_at))await pull()}catch(e){console.warn('STAR refresh',e.message)}}
 setInterval(refreshIfChanged,30000);document.addEventListener('visibilitychange',refreshIfChanged);
 
 })();
