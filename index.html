@@ -650,7 +650,31 @@ body,button,input,textarea,select{font-family:var(--star-sans)}
 #reading-modal27 .field42{font-size:16px}#reading-modal27 button{min-height:44px}#reading-modal27 .star27-read-status{margin-bottom:8px}
 @media(max-width:760px){.star27-read-card{padding:15px}.star27-read-months{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.star27-read-month{padding:11px}.star27-read-month .star27-read-actions{gap:3px}.star27-read-month .star27-read-actions button{padding:7px}.star27-read-card h3{font-size:23px}.star27-read-month h3{font-size:17px}}
 @media(max-width:360px){.star27-read-months{grid-template-columns:1fr}}
-</style></head>
+</style>
+<style>
+/* Workout routine: builds on the existing weekly tracker. */
+#workout-card43{color:var(--text);text-align:left;cursor:pointer;width:100%;font:inherit}
+#workout-card43:focus-visible,.workout-detail27:focus-visible,.workout-check27:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#workout-preview27{display:block;font-size:11px;line-height:1.35;color:var(--blue);margin-top:7px}
+.workout-hint27{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 10px}
+.workout-list27{display:flex;flex-direction:column;gap:7px;margin:12px 0 16px}
+.workout-row27{border:1px solid var(--border);background:var(--surface2);border-radius:12px;overflow:hidden}
+.workout-row27.today27{border-color:var(--blue)}
+.workout-head27{display:flex;align-items:center;gap:10px;padding:8px 11px}
+.workout-check27{width:36px;height:36px;min-width:36px;flex-shrink:0}
+.workout-detail27{background:transparent;color:var(--text);border:0;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;width:100%;padding:5px 0;min-height:44px;cursor:pointer}
+.workout-name27{display:block;font-size:14px;line-height:1.35;font-weight:500}
+.workout-date27{font:10px var(--star-mono);color:var(--muted);display:block;margin-bottom:3px}
+.workout-chevron27{color:var(--blue);font-size:16px;flex-shrink:0}
+.workout-content27{padding:3px 12px 14px 12px;border-top:1px solid var(--border)}
+.workout-content27 h4{font:500 12px var(--star-mono);letter-spacing:.04em;color:var(--blue);margin:12px 0 6px}
+.workout-ex27{list-style:none;margin:0;padding:0}
+.workout-ex27 li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.4}
+.workout-ex27 li span:last-child{font:11px var(--star-mono);white-space:nowrap;color:var(--text)}
+.workout-note27{font-size:11px;line-height:1.5;color:var(--muted);margin:11px 0 0}
+@media(max-width:380px){.workout-head27{padding:7px 8px;gap:8px}.workout-content27{padding:3px 9px 12px}.workout-ex27 li{font-size:12px;gap:5px}.workout-ex27 li span:last-child{font-size:10px}}
+</style>
+</head>
 <body class="star-gated">
 <div id="star-auth-gate" class="star27-auth" aria-live="polite">
   <div class="star27-auth-inner">
@@ -688,7 +712,7 @@ body,button,input,textarea,select{font-family:var(--star-sans)}
         <div class="stats-grid star27-stats">
           <div class="stat-card action43" style="display:none" id="integrity-card43" onclick="openWeekFromStat43()"><div class="stat-num yellow" id="integrity-stat">0%</div><div class="stat-lbl">Plan integrity</div></div>
           <div class="stat-card action43" id="outcomes-card43" onclick="openBigRocks49()"><div class="stat-num" id="outcomes-stat">0/3</div><div class="stat-lbl">Weekly big rocks</div></div>
-          <div class="stat-card action43" id="workout-card43" onclick="openWorkouts43()"><div class="stat-num" id="workout-stat">0/4</div><div class="stat-lbl">Workouts this week</div></div>
+          <button type="button" class="stat-card action43" id="workout-card43" onclick="openWorkouts43()" aria-haspopup="dialog"><span class="stat-num" id="workout-stat" style="display:block">0/4</span><span class="stat-lbl" style="display:block">Workouts this week</span><span id="workout-preview27">View routine ›</span></button>
         </div>
       </section>
     </div>
@@ -792,7 +816,7 @@ body,button,input,textarea,select{font-family:var(--star-sans)}
 <div class="modal42" id="review-modal42" onclick="if(event.target===this)closeReview42()"><div class="sheet42"><div class="sheet-title42">SUNDAY REVIEW</div><div id="review-body42"></div><button class="save42" onclick="lockSelectedWeek42()">Lock this week</button><button class="cancel42" onclick="closeReview42()">Cancel</button></div></div>
 <div class="modal42" id="bigrocks-modal49" onclick="if(event.target===this)closeBigRocks49()"><div class="sheet42"><div class="sheet-title42">THIS WEEK'S BIG ROCKS</div><div class="bigrock-meta49" id="bigrocks-count49">0/3 COMPLETE</div><div class="bigrock-full49">Choose up to three outcomes that must be true by the end of this week. Daily Primary Outcomes should move these forward.</div><div class="bigrocks49" id="bigrocks-list49"></div><button class="bigrock-add49" id="bigrocks-add49" onclick="addBigRock49()">+ Add big rock</button><button class="save42" style="margin-top:12px" onclick="saveBigRocks49()">Done</button><button class="cancel42" onclick="closeBigRocks49()">Cancel</button></div></div>
 <div class="modal42" id="edit-commit43" onclick="if(event.target===this)closeEditCommit43()"><div class="sheet42"><div class="sheet-title42">EDIT ITEM</div><div id="edit-commit-body43"></div><button class="save42" onclick="saveEditCommit43()">Save changes</button><button class="cancel42 danger43" onclick="deleteEditCommit43()">Delete item</button><button class="cancel42" onclick="closeEditCommit43()">Cancel</button></div></div>
-<div class="modal42" id="workout-modal43" onclick="if(event.target===this)closeModal43('workout-modal43')"><div class="sheet42"><div class="sheet-title42">WORKOUTS</div><div id="workout-body43"></div><button class="cancel42" onclick="closeModal43('workout-modal43')">Done</button></div></div>
+<div class="modal42" id="workout-modal43" role="dialog" aria-modal="true" aria-labelledby="workout-heading27" onclick="if(event.target===this)closeModal43('workout-modal43')"><div class="sheet42"><div class="sheet-title42" id="workout-heading27">WORKOUTS</div><div id="workout-body43"></div><button class="cancel42" onclick="closeModal43('workout-modal43')">Done</button></div></div>
 <div class="modal42" id="revenue-modal43" onclick="if(event.target===this)closeModal43('revenue-modal43')"><div class="sheet42"><div class="sheet-title42">REVENUE</div><div id="revenue-body43"></div><button class="cancel42" onclick="closeModal43('revenue-modal43')">Done</button></div></div>
 <div class="modal42" id="close-day-modal43" onclick="if(event.target===this)closeModal43('close-day-modal43')"><div class="sheet42"><div class="sheet-title42">CLOSE DAY</div><div id="close-day-body43"></div><button class="save42" onclick="saveCloseDay43()">Close this day</button><button class="cancel42" onclick="closeModal43('close-day-modal43')">Cancel</button></div></div>
 
@@ -1535,13 +1559,13 @@ function renderOS(){
   document.getElementById('primary-done').textContent='Done means: '+plan.done;
   document.getElementById('focus-time').textContent=plan.focus;
   const pb=document.getElementById('primary-btn');pb.classList.toggle('done',!!os.primaryDone[dkey]);pb.textContent=os.primaryDone[dkey]?'Completed ✓':'Mark complete';
-  const wi=weeklyIntegrity();document.getElementById('integrity-stat').textContent=wi.pct+'%';document.getElementById('revenue-stat').textContent=money(os.revenue.collected);document.getElementById('workout-stat').textContent=workoutCount()+'/4';
+  const wi=weeklyIntegrity();document.getElementById('integrity-stat').textContent=wi.pct+'%';document.getElementById('revenue-stat').textContent=money(os.revenue.collected);document.getElementById('workout-stat').textContent=workoutCount()+'/4';renderWorkoutCard27(now);
   const al=document.getElementById('anchor-list');al.innerHTML='';anchorDefs(now).forEach(([k,n,s])=>{const done=!!os.anchors[dkey+'_'+k];al.innerHTML+=`<div class="anchor"><button class="anchor-check ${done?'done':''}" onclick="toggleAnchor('${k}')">${done?'✓':'○'}</button><div class="anchor-body"><div class="anchor-name">${n}</div><div class="anchor-sub">${s}</div></div></div>`});
   const tags=document.getElementById('idea-tags');tags.innerHTML=os.ideas.slice(0,6).map(i=>`<span class="park-tag">${i.text}</span>`).join('');
   renderOutcomeDays();renderQuarter();
 }
 function renderOutcomeDays(){const c=document.getElementById('outcome-days');if(!c)return;c.innerHTML='';['mon','tue','wed','thu','fri','sat','sun'].forEach(d=>{const o=os.outcomes[d];c.innerHTML+=`<div class="outcome-day"><div class="outcome-top"><div class="outcome-dow">${d.toUpperCase()}</div><div class="outcome-proj">${esc42(o.project||'')}</div></div><div class="outcome-text">${esc42(o.title||'')}</div><textarea class="outcome-edit" rows="2" onchange="saveOutcome('${d}','title',this.value)">${esc42(o.title||'')}</textarea><input class="outcome-edit" value="${esc42(o.done||'')}" onchange="saveOutcome('${d}','done',this.value)" aria-label="Done means"></div>`});['collected','contracted','pipeline','target'].forEach(k=>{const el=document.getElementById('rev-'+k);if(el)el.value=os.revenue[k]||0})}
-function renderQuarter(){const c=document.getElementById('star27-archive-plan');if(!c)return;const qs=[['01 · MONEY','STABILIZE MONEY','ScalogicAI gets the majority of commercial effort. Target $15K–$20K Arnold share collected; reconstruct true monthly burn.'],['02 · MARKET','PUT ASSETS IN FRONT OF REALITY','Melanin to public beta. Art Reject gets a bounded purchase test. Curriculum Society stays maintenance.'],['03 · LIFE’S WORK','REESTABLISH ARNOLD THE ARTIST','Begin the SciFrica Scholar curriculum, protect studio time, and keep Art Life + Style culturally alive.'],['04 · CHARACTER','PROVE SELF-GOVERNANCE','Sunday plans the week. One primary outcome per workday. Train 3×/week. God before feed.']];c.innerHTML=qs.map((q,i)=>`<div class="quarter-card"><div class="q-label">${q[0]}</div><div class="q-title">${q[1]}</div><div class="q-copy">${q[2]}</div><div class="q-bar"><div class="q-fill" style="width:${i===0?Math.min(100,(os.revenue.collected/(os.revenue.target||15000))*100):0}%"></div></div></div>`).join('')}
+function renderQuarter(){const c=document.getElementById('star27-archive-plan');if(!c)return;const qs=[['01 · MONEY','STABILIZE MONEY','ScalogicAI gets the majority of commercial effort. Target $15K–$20K Arnold share collected; reconstruct true monthly burn.'],['02 · MARKET','PUT ASSETS IN FRONT OF REALITY','Melanin to public beta. Art Reject gets a bounded purchase test. Curriculum Society stays maintenance.'],['03 · LIFE’S WORK','REESTABLISH ARNOLD THE ARTIST','Begin the SciFrica Scholar curriculum, protect studio time, and keep Art Life + Style culturally alive.'],['04 · CHARACTER','PROVE SELF-GOVERNANCE','Sunday plans the week. One primary outcome per workday. Train 4×/week. God before feed.']];c.innerHTML=qs.map((q,i)=>`<div class="quarter-card"><div class="q-label">${q[0]}</div><div class="q-title">${q[1]}</div><div class="q-copy">${q[2]}</div><div class="q-bar"><div class="q-fill" style="width:${i===0?Math.min(100,(os.revenue.collected/(os.revenue.target||15000))*100):0}%"></div></div></div>`).join('')}
 // Override panel hooks for v4.1 views
 const _showPanelV3=showPanel;showPanel=function(id,btn){_showPanelV3(id,btn);if(id==='today'||id==='week'||id==='ninety')renderOS()}
 renderOS();
@@ -1603,9 +1627,47 @@ function carryForward43(id){const c=os42.commitments.find(x=>String(x.id)===Stri
 function dismissCarry43(id){const c=os42.commitments.find(x=>String(x.id)===String(id));if(!c)return;c.dismissed=true;save42()}
 function unfinishedBeforeToday43(){const today=date42(new Date());return os42.commitments.filter(c=>c.date<today&&!c.completed&&!c.dismissed).sort((a,b)=>b.date.localeCompare(a.date))}
 
-function weekDates43(){const i=currentWeekIndex42(),start=weekStart42(i);return Array.from({length:7},(_,j)=>{const d=new Date(start);d.setDate(start.getDate()+j);return d})}
-function openWorkouts43(){renderWorkouts43();document.getElementById('workout-modal43').classList.add('open')}
-function renderWorkouts43(){const dates=weekDates43();const count=dates.filter(d=>os.workouts[date42(d)]).length;document.getElementById('workout-body43').innerHTML=`<div class="review-grid42"><div class="review-stat42"><b>${count}/4</b><span>This week</span></div><div class="review-stat42"><b>${Math.max(0,4-count)}</b><span>Remaining</span></div></div><div class="log-list43">${dates.map(d=>{const ds=date42(d),done=!!os.workouts[ds];return `<div class="log-row43"><button class="check43 ${done?'done':''}" onclick="toggleWorkout43('${ds}')">✓</button><div class="log-main43"><div class="log-title43">${d.toLocaleDateString('en-US',{weekday:'long'})}</div><div class="log-sub43">${d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div></div></div>`}).join('')}</div>`}
+
+function workoutPlan27(d){
+  switch(d.getDay()){
+    case 1:return {title:'Push · Chest & triceps',short:'Push',gym:[['Plate-loaded chest press','4 × 8–12'],['Pec deck (short range, if comfortable)','3 × 12–15'],['Light cable lateral raise (optional)','2 × 12–15'],['Rope triceps pushdown','3 × 10–15'],['Cable crunch','3 × 15']]};
+    case 3:return {title:'Pull · Back & biceps',short:'Pull',gym:[['Neutral-grip lat pulldown','3 × 10–12'],['Chest-supported row','3 × 8–12'],['Close-grip cable row','2 × 10–12'],['Reverse pec deck (optional)','2 × 12–15'],['Preacher curl','3 × 10–12'],['Hammer curl','3 × 10–12'],['Cable crunch','3 × 15']]};
+    case 5:return {title:'Legs · Lower body',short:'Legs',gym:[['Leg press','4 × 8–12'],['Romanian deadlift','3 × 10–12'],['Leg extension','3 × 12–15'],['Seated hamstring curl','3 × 10–12'],['Calf raise','3 × 15–20'],['Cable crunch','3 × 15']]};
+    case 6:
+    case 0:return {title:'Weekend · Chest & arms',short:'Weekend flex',gym:[['Plate-loaded chest press (Saturday only, if recovered)','3 × 10–12'],['Pec deck (Saturday only, optional)','2 × 12–15'],['Rope triceps pushdown (optional Sunday)','3 × 10–15'],['Preacher curl','3 × 10–12'],['Cable rope curl','3 × 12–15'],['Cable crunch','3 × 15']],home:[['Knee push-up (Saturday only, if comfortable)','2 × 8–12'],['Dumbbell or band curl (if available)','3 × 10–12'],['Hammer curl (if weights available)','3 × 10–12'],['Glute bridge','3 × 12–15'],['Dead bug','3 × 8/side'],['Calf raise','3 × 15–20']]};
+    default:return {title:'Recovery · Rest / walk',short:'Recovery'};
+  }
+}
+function renderWorkoutCard27(d=new Date()){
+  const el=document.getElementById('workout-preview27');if(!el)return;
+  const plan=workoutPlan27(d);
+  el.textContent='Today · '+plan.short+' ›';
+}
+let workoutSelected27=null;
+function weekDates43(){return weekDates(0)}
+function openWorkouts43(){workoutSelected27=date42(new Date());renderWorkouts43();document.getElementById('workout-modal43').classList.add('open')}
+function showWorkoutDay27(ds){workoutSelected27=workoutSelected27===ds?null:ds;renderWorkouts43();document.getElementById('workout-detail27-'+ds)?.focus()}
+function workoutList27(items){return '<ul class="workout-ex27">'+items.map(x=>'<li><span>'+esc42(x[0])+'</span><span>'+esc42(x[1])+'</span></li>').join('')+'</ul>'}
+function workoutContent27(d,plan,weekendDoneElsewhere){
+  if(!plan.gym)return '<p class="workout-note27">No lifting session planned. Rest, mobility or an easy walk.</p>';
+  let html='';
+  if(plan.home){
+    html='<p class="workout-note27">'+(weekendDoneElsewhere?'The other weekend session is already logged. Recovery is the priority.':'Choose Saturday OR Sunday, not both. At the gym or at home.')+'</p><h4>GYM</h4>'+workoutList27(plan.gym)+'<p class="workout-note27">If lifting on Sunday, skip chest and any hard triceps work before Monday push. Keep this session light.</p><h4>HOME · 25–35 MIN</h4>'+workoutList27(plan.home)+'<p class="workout-note27">If no weights or bands are available, do the comfortable bodyweight moves and walk. This still counts as your flexible session.</p>';
+  } else {
+    html='<h4>GYM</h4>'+workoutList27(plan.gym);
+  }
+  return html+'<p class="workout-note27">Warm up first. Finish with 10 min of comfortable walking. Start light, leave 2–3 good reps in reserve and skip any painful movement.</p>';
+}
+function renderWorkouts43(){
+  const dates=weekDates43(),today=date42(new Date()),count=dates.filter(d=>os.workouts[date42(d)]).length;
+  const weekendDates=dates.filter(d=>d.getDay()===0||d.getDay()===6);
+  document.getElementById('workout-body43').innerHTML=`<div class="review-grid42"><div class="review-stat42"><b>${count}/4</b><span>This week</span></div><div class="review-stat42"><b>${Math.max(0,4-count)}</b><span>Remaining</span></div></div><p class="workout-hint27">Mon · Wed · Fri + one weekend session. Tap a day for your routine; tap its circle to log a completed workout.</p><div class="workout-list27">${dates.map(d=>{
+    const ds=date42(d),done=!!os.workouts[ds],plan=workoutPlan27(d),open=workoutSelected27===ds;
+    const label=d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+    const otherWeekendDone=!!plan.home&&weekendDates.some(w=>date42(w)!==ds&&os.workouts[date42(w)]);
+    return `<div class="workout-row27 ${ds===today?'today27':''}"><div class="workout-head27"><button type="button" class="check43 workout-check27 ${done?'done':''}" aria-label="${done?'Unmark':'Log'} workout on ${label}" aria-pressed="${done}" onclick="toggleWorkout43('${ds}')">✓</button><button type="button" id="workout-detail27-${ds}" aria-expanded="${open}" aria-controls="workout-content27-${ds}" class="workout-detail27" onclick="showWorkoutDay27('${ds}')"><span><span class="workout-date27">${label}${ds===today?' · TODAY':''}</span><span class="workout-name27">${plan.title}${otherWeekendDone&&!done?' · Rest option':''}</span></span><span aria-hidden="true" class="workout-chevron27">${open?'−':'+'}</span></button></div><div class="workout-content27" id="workout-content27-${ds}" ${open?'':'hidden'}>${workoutContent27(d,plan,otherWeekendDone)}</div></div>`;
+  }).join('')}</div><p class="workout-note27">Prioritize clean form and recovery. If pain, unusual breathlessness, or dizziness occurs, stop training and seek appropriate medical advice.</p>`;
+}
 function toggleWorkout43(ds){os.workouts[ds]=!os.workouts[ds];const anchorKey=ds+'_workout';os.anchors[anchorKey]=os.workouts[ds];saveOS();renderWorkouts43()}
 
 function recalcRevenue43(){if(!os42.revenueLog.length)return;const sum=t=>os42.revenueLog.filter(x=>x.type===t).reduce((a,x)=>a+(Number(x.amount)||0),0);os.revenue.collected=sum('collected');os.revenue.contracted=sum('contracted');os.revenue.pipeline=sum('pipeline');saveOS()}
