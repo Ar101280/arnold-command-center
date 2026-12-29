@@ -674,6 +674,20 @@ body,button,input,textarea,select{font-family:var(--star-sans)}
 .workout-note27{font-size:11px;line-height:1.5;color:var(--muted);margin:11px 0 0}
 @media(max-width:380px){.workout-head27{padding:7px 8px;gap:8px}.workout-content27{padding:3px 9px 12px}.workout-ex27 li{font-size:12px;gap:5px}.workout-ex27 li span:last-child{font-size:10px}}
 </style>
+<style>
+/* Daily Word — quiet, compact faith card, no new nav or completion requirement. */
+.daily-word27{margin-top:10px;border:1px solid rgba(184,167,216,.28);border-radius:12px;background:linear-gradient(135deg,rgba(184,167,216,.09),var(--surface));padding:17px 19px;color:var(--text);min-width:0;overflow-wrap:anywhere}
+.daily-word-meta27{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.daily-word-meta27 h3{font-family:var(--star-mono);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--purple);margin:0}
+.daily-word-meta27 span{font-family:var(--star-mono);font-size:9px;color:var(--muted);text-align:right}
+#daily-word-title27{font-family:var(--star-sans);font-size:clamp(18px,2.4vw,24px);font-weight:600;line-height:1.15;letter-spacing:-.035em;margin:0 0 9px}
+.daily-word27 blockquote{font-size:clamp(15px,2vw,18px);line-height:1.45;margin:0;color:var(--text);font-weight:500}
+.daily-word27 cite{display:block;color:var(--purple);font:10px var(--star-mono);font-style:normal;margin:6px 0 12px}
+.daily-word27 p{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 9px}
+.daily-word27 p.daily-word-prayer27{color:var(--text);font-style:italic;margin:0}
+#daily-word-status27{font-size:12px;margin:0}
+@media(max-width:480px){.daily-word27{padding:15px}.daily-word-meta27{gap:8px}}
+</style>
 </head>
 <body class="star-gated">
 <div id="star-auth-gate" class="star27-auth" aria-live="polite">
@@ -716,7 +730,18 @@ body,button,input,textarea,select{font-family:var(--star-sans)}
         </div>
       </section>
     </div>
-    <section class="star27-section"><div class="star27-section-top"><h2>Take care of yourself</h2><button class="star27-link" id="close-day43" onclick="openCloseDay43()">Close day</button></div><div class="anchor-list" id="anchor-list"></div></section>
+    <section class="star27-section"><div class="star27-section-top"><h2>Take care of yourself</h2><button class="star27-link" id="close-day43" onclick="openCloseDay43()">Close day</button></div><div class="anchor-list" id="anchor-list"></div>
+      <article id="daily-word27" class="daily-word27" aria-labelledby="daily-word-heading27">
+        <div class="daily-word-meta27"><h3 id="daily-word-heading27">Daily Word</h3><span id="daily-word-date27"></span></div>
+        <div id="daily-word-content27" hidden>
+          <h4 id="daily-word-title27"></h4>
+          <blockquote id="daily-word-verse27"></blockquote><cite id="daily-word-ref27"></cite>
+          <p id="daily-word-reflection27"></p>
+          <p class="daily-word-prayer27" id="daily-word-prayer27"></p>
+        </div>
+        <p id="daily-word-status27" role="status">Preparing today's Daily Word…</p>
+      </article>
+    </section>
     <section class="star27-section" aria-labelledby="star27-read-heading">
       <div class="star27-section-top"><h2 id="star27-read-heading">Reading challenge</h2><span class="star27-kicker">12 BOOKS / 12 MONTHS</span></div>
       <div class="star27-read-card">
@@ -2267,6 +2292,33 @@ restoreSession();
 async function refreshIfChanged(){if(!ready||busy||pending.size||conflicts.size||document.hidden||document.querySelector('.modal.open, #reading-modal27.open')||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;try{const {data,error}=await client.from('ar_data').select('key,updated_at').eq('uid',SHARED_UID45);if(error)throw error;if(data.some(r=>keys.includes(r.key)&&revisions.get(r.key)!==r.updated_at))await pull()}catch(e){console.warn('STAR refresh',e.message)}}
 setInterval(refreshIfChanged,30000);document.addEventListener('visibilitychange',refreshIfChanged);
 
+})();
+</script>
+<script src="daily-word-data.js"></script>
+<script>
+(function(){
+  const elt=id=>document.getElementById(id);
+  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'});
+  function keyFor(now){const p=Object.fromEntries(parts.formatToParts(now).map(e=>[e.type,e.value]));return p.year+'-'+p.month+'-'+p.day}
+  function formatted(key){return new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}).format(new Date(key+'T12:00:00Z'))}
+  let displayedKey='';
+  function renderDailyWord(now=new Date()){
+    const day=keyFor(now);if(displayedKey===day)return;
+    displayedKey=day;const data=window.STAR_DAILY_WORDS||{};
+    const key=Object.hasOwn(data,day)?day:Object.keys(data).filter(k=>k<day).sort().pop();
+    const content=elt('daily-word-content27'),status=elt('daily-word-status27'),label=elt('daily-word-date27');
+    const word=key&&data[key];
+    if(!word){content.hidden=true;status.hidden=false;status.textContent='Today’s Daily Word is not available yet.';label.textContent=formatted(day);return}
+    content.hidden=false;status.hidden=true;label.textContent=(key===day?'':'Most recent · ')+formatted(key);
+    elt('daily-word-title27').textContent=word.title;
+    elt('daily-word-verse27').textContent='“'+word.verse+'”';
+    elt('daily-word-ref27').textContent=word.reference+' · KJV';
+    elt('daily-word-reflection27').textContent=word.reflection;
+    elt('daily-word-prayer27').textContent=word.prayer+' Amen.';
+  }
+  renderDailyWord();
+  window.setInterval(renderDailyWord,60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderDailyWord()});
 })();
 </script>
 </body>
