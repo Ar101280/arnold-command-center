@@ -1,0 +1,22 @@
+name: STAR isolated save recovery verification
+on:
+  push:
+    branches: [star-save-recovery-dec30-qa]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned test dependency
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.51.1
+      - name: Verify isolated logic
+        run: |
+          node tests/save-recovery.cjs
+          node tests/workout-routine.cjs
+      - name: Verify existing browser features
+        run: CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)" node tests/daily-word-browser.cjs
+      - name: Verify save recovery in browser
+        run: CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)" node tests/save-recovery-browser.cjs
