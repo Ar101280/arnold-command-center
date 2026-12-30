@@ -14,11 +14,11 @@ const stub=`(()=>{
  try{for(const viewport of [{width:390,height:844},{width:1280,height:900}]){
  const ctx=await browser.newContext({viewport,timezoneId:'America/Los_Angeles'}),page=await ctx.newPage();
  await page.clock.install({time:new Date('2027-01-04T16:00:00Z')});const errors=[],forbidden=[];
- page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',async r=>{const u=r.request().url();if(u==='http://star-fixture.test/index.html')return r.fulfill({contentType:'text/html',body:html});if(u==='http://star-fixture.test/daily-word-data.js')return r.fulfill({contentType:'application/javascript',body:daily});if(u.includes('cdn.jsdelivr.net/npm/@supabase/supabase-js'))return r.fulfill({contentType:'application/javascript',body:stub});if(u.includes('supabase.co'))forbidden.push(u);return r.abort()});
- await page.goto('http://star-fixture.test/index.html',{waitUntil:'domcontentloaded'});
+ page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',async r=>{const u=r.request().url();if(u==='https://star-fixture.test/index.html')return r.fulfill({contentType:'text/html',body:html});if(u==='https://star-fixture.test/daily-word-data.js')return r.fulfill({contentType:'application/javascript',body:daily});if(u.includes('cdn.jsdelivr.net/npm/@supabase/supabase-js'))return r.fulfill({contentType:'application/javascript',body:stub});if(u.includes('supabase.co'))forbidden.push(u);return r.abort()});
+ await page.goto('https://star-fixture.test/index.html',{waitUntil:'domcontentloaded'});
  const ready=()=>page.locator('#star-auth-gate').waitFor({state:'hidden'});
  const recovery=page.locator('#star-recovery27'),retry=page.locator('#star-recovery-retry27');
- await ready();assert(await page.locator('#daily-word27').isVisible());assert(await recovery.isHidden());
+ await ready();assert(await page.evaluate(()=>window.isSecureContext&&typeof crypto.randomUUID==='function'),'Recovery fixture must use a secure origin');assert(await page.locator('#daily-word27').isVisible());assert(await recovery.isHidden());
  await page.evaluate(()=>fixture.external('ar_os_v42',{...fixture.get('ar_os_v42'),priorityInbox:[{title:'Fresh synthetic brief'}]}));
  await page.locator('#today-timeline42 button.check43').first().click();
  await recovery.waitFor({state:'visible'});assert.equal(await page.evaluate(()=>fixture.get('ar_os_v42').commitments[0].completed),false);
